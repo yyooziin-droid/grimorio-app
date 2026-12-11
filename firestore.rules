@@ -1,0 +1,63 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function logado() { return request.auth != null; }
+    function mesa(m) { return get(/databases/$(database)/documents/mesas/$(m)).data; }
+    function anfitriao(m) { return logado() && mesa(m).hostId == request.auth.uid; }
+
+    // Lista de mesas em que cada pessoa entrou
+    match /users/{u} {
+      allow read, write: if logado() && request.auth.uid == u;
+    }
+
+    match /mesas/{m} {
+      allow read: if logado();
+      allow create: if logado() && request.resource.data.hostId == request.auth.uid;
+      allow update: if anfitriao(m) && request.resource.data.hostId == resource.data.hostId;
+      allow delete: if anfitriao(m);
+
+      // Árvores: só o anfitrião mexe
+      match /arvores/{a} {
+        allow read: if logado();
+        allow write: if anfitriao(m);
+      }
+
+      // Jogadores: cada um registra a própria entrada
+      match /jogadores/{u} {
+        allow read: if logado();
+        allow create, update: if logado() && request.auth.uid == u && request.resource.data.uid == u;
+        allow delete: if anfitriao(m) || (logado() && request.auth.uid == u);
+      }
+
+      // Fichas
+      match /fichas/{f} {
+        allow read: if logado();
+        // O anfitrião faz tudo
+        allow create, update, delete: if anfitriao(m);
+        // Jogador cria a própria ficha só se estiver liberado, começando do zero
+        allow create: if logado()
+          && mesa(m).fichasLiberadas == true
+          && request.resource.data.ownerId == request.auth.uid
+          && request.resource.data.nivel == 1
+          && request.resource.data.xp == 0
+          && request.resource.data.skills.size() == 0
+          && request.resource.data.pontos == mesa(m).pontosPorNivel;
+        // Jogador mexe na própria ficha
+        allow update: if logado()
+          && resource.data.ownerId == request.auth.uid
+          && (
+            // editar informações (só com fichas liberadas)
+            (mesa(m).fichasLiberadas == true
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nome', 'jogador', 'notas', 'campos']))
+            ||
+            // desbloquear uma habilidade gastando pontos
+            (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['skills', 'pontos'])
+              && request.resource.data.pontos <= resource.data.pontos
+              && request.resource.data.pontos >= 0
+              && request.resource.data.skills.size() == resource.data.skills.size() + 1
+              && request.resource.data.skills.hasAll(resource.data.skills))
+          );
+      }
+    }
+  }
+}
