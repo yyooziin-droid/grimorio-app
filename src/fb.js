@@ -8,7 +8,7 @@ import {
 } from 'firebase/auth';
 import {
   initializeFirestore, persistentLocalCache, doc as fdoc, collection as fcol,
-  getDoc, getDocs, setDoc, deleteDoc, onSnapshot, query, where, limit as flimit
+  getDoc, getDocs, setDoc, deleteDoc, onSnapshot, query, where, orderBy as forder, limit as flimit
 } from 'firebase/firestore';
 
 const mapErr = e => {
@@ -18,7 +18,7 @@ const mapErr = e => {
   return { code: 'unavailable', message: (e && e.message) || '' };
 };
 const wrapDoc = s => ({ id: s.id, exists: s.exists(), data: () => s.data(), metadata: s.metadata });
-const wrapQuery = q => ({ docs: q.docs.map(wrapDoc), size: q.size, empty: q.empty, metadata: q.metadata });
+const wrapQuery = q => ({ docs: q.docs.map(wrapDoc), size: q.size, empty: q.empty, metadata: q.metadata, docChanges: () => q.docChanges().map(c => ({ type: c.type, doc: wrapDoc(c.doc) })) });
 
 function makeDb(fs) {
   const docRef = path => {
@@ -34,6 +34,7 @@ function makeDb(fs) {
   };
   const qRef = (path, cons) => ({
     where: (f, op, v) => qRef(path, [...cons, where(f, op, v)]),
+    orderBy: (f, d) => qRef(path, [...cons, forder(f, d || 'asc')]),
     limit: n => qRef(path, [...cons, flimit(n)]),
     get: () => getDocs(query(fcol(fs, path), ...cons)).then(wrapQuery).catch(e => { throw mapErr(e); }),
     onSnapshot: (next, err) => onSnapshot(query(fcol(fs, path), ...cons), q => next(wrapQuery(q)), e => err && err(mapErr(e)))
