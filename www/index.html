@@ -31,6 +31,54 @@ label{display:block;font-size:14px;color:var(--mu);margin:12px 0 5px}
 .tag.a{background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+.mgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
+@media(max-width:760px){.mgrid{grid-template-columns:1fr}}
+.cp{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--ln)}
+.btn.sm2{min-height:36px;padding:4px 12px;font-size:14px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-top:10px}
+.die{position:relative;aspect-ratio:1;border:0;background:none;display:grid;place-items:center;padding:0;color:var(--ink)}
+.die svg{position:absolute;inset:0;width:100%;height:100%;fill:color-mix(in srgb,var(--ac) 16%,var(--pn2));stroke:var(--ac);stroke-width:2}
+.die span{position:relative;font-family:var(--hd);font-weight:700;font-size:17px}
+.die.spin svg{animation:spin .5s ease-out}
+@keyframes spin{from{transform:rotate(0) scale(.8)}to{transform:rotate(360deg) scale(1)}}
+.chatw{display:flex;flex-direction:column;padding:12px}
+.msgs{height:min(52vh,460px);overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px 10px;overscroll-behavior:contain}
+.msgs.tall{height:min(62vh,620px)}
+.msg{display:flex;gap:10px;align-items:flex-start}
+.msg .av{flex:none;width:36px;height:36px;border-radius:50%;background:var(--pn2);display:grid;place-items:center;font-family:var(--hd);font-weight:700;font-size:14px;color:var(--ac)}
+.msg.eu .av{background:var(--ac);color:var(--aci)}
+.mb{flex:1;min-width:0}
+.mh{display:flex;gap:8px;align-items:baseline;font-size:14px}
+.mh .mu{font-size:12px}
+.mx{margin-left:auto;background:none;border:0;color:var(--mu);font-size:18px;width:32px;height:28px;padding:0}
+.mtx{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:2px}
+.mimg{display:block;max-width:min(100%,360px);max-height:360px;border-radius:12px;margin-top:6px;object-fit:cover;background:var(--pn2)}
+.yt{display:block;position:relative;max-width:360px;margin-top:6px;border-radius:12px;overflow:hidden;color:#fff;text-decoration:none}
+.yt img{display:block;width:100%}
+.yt span{position:absolute;left:0;right:0;bottom:0;padding:8px 12px;background:linear-gradient(transparent,rgb(0 0 0/.75));font-weight:600}
+.dado{background:var(--pn2);border-radius:12px;padding:8px 12px;margin-top:4px;display:inline-block}
+.dd{min-width:30px;height:30px;border-radius:8px;border:2px solid var(--ac);display:inline-grid;place-items:center;font-weight:700;padding:0 4px}
+.dt{font-family:var(--hd);font-size:26px;color:var(--ac)}
+.comp{display:flex;gap:8px;align-items:flex-end;border-top:1px solid var(--ln);padding-top:10px;min-height:54px;align-items:center}
+.comp textarea{min-height:44px;max-height:140px;resize:none;flex:1;padding:10px 12px}
+.ib{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--ln);background:var(--pn2);display:grid;place-items:center;cursor:pointer;padding:0}
+.ib svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.loc{position:relative;text-align:start;padding:0;border:1px solid var(--ln);border-radius:16px;overflow:hidden;background:var(--pn);display:flex;flex-direction:column}
+.loc img,.loc .ph{width:100%;height:130px;object-fit:cover;display:block}
+.loc .ph{background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 35%,#0c1015),#0c1015)}
+.loc .lb{padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.loc h3{font-size:21px}
+.loc:hover{border-color:var(--ac)}
+.lhead{position:relative;border-radius:18px;overflow:hidden;margin-bottom:12px;background:#0c1015;color:#e8edf2;min-height:150px}
+.lhead>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.lov{position:relative;padding:14px 16px 18px;background:linear-gradient(transparent 0,rgb(12 16 21/.85) 100%);min-height:150px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.lov h2{font-size:clamp(26px,6vw,38px);margin-top:18px}
+.lov p{margin:0;color:#c9d3dc;max-width:60ch}
+.lov .btn.g{border-color:#3a4652;color:#e8edf2;background:rgb(12 16 21/.5)}
+.tabs{scrollbar-width:none}
+@media(max-width:700px){.tabs{justify-content:flex-start;overflow-x:auto}.tabs button{flex:0 0 auto;min-width:76px}}
+</style>
 </head>
 <body>
 
@@ -145,8 +193,8 @@ const sigla=s=>String(s||'?').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,
 
 let db=null,user=null,room=null,uid=LS.get('rpgf.uid',null),canWrite=false,cloud='wait';
 if(!uid){uid='local-'+rid(12);LS.set('rpgf.uid',uid)}
-const S={view:'home',mesas:[],loading:true,mesa:null,src:null,arvores:[],fichas:[],jogadores:[],hosted:new Set(),tab:'geral',arv:null,ficha:null,unsubs:[]};
-const okImg=s=>typeof s==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s);
+const S={view:'home',mesas:[],loading:true,mesa:null,src:null,arvores:[],fichas:[],jogadores:[],locais:[],localAberto:null,hosted:new Set(),tab:'geral',arv:null,ficha:null,unsubs:[]};
+const okImg=s=>typeof s==='string'&&/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(s);
 function encolher(file,lado,quadrado){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{let sx=0,sy=0,sw=im.width,sh=im.height;if(quadrado){const m=Math.min(sw,sh);sx=(sw-m)/2;sy=(sh-m)/2;sw=sh=m}const k=Math.min(1,lado/Math.max(sw,sh));const c=document.createElement('canvas');c.width=Math.round(sw*k);c.height=Math.round(sh*k);c.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,c.width,c.height);URL.revokeObjectURL(im.src);res(c.toDataURL('image/jpeg',.74))};im.onerror=()=>rej();im.src=URL.createObjectURL(file)})}
 
 /* ---------- toast + sheet ---------- */
@@ -174,13 +222,14 @@ async function refreshHome(){S.mesas=await listMesas();S.loading=false;if(S.view
 function stopSubs(){S.unsubs.forEach(u=>{try{u()}catch{}});S.unsubs=[]}
 function loadLocal(id){const M=loc.all().mesas[id];if(!M)return goHome();S.mesa=M.info;S.arvores=Object.values(M.arvores||{});S.fichas=Object.values(M.fichas||{});fixSel();render()}
 function openMesa(m){
-  stopSubs();S.view='mesa';S.tab='geral';S.src=m._src;S.mesa={...m};S.arvores=[];S.fichas=[];S.arv=null;S.ficha=null;
+  stopSubs();sairCall();fecharChat();S.locais=[];S.localAberto=null;S.view='mesa';S.tab='geral';S.src=m._src;S.mesa={...m};S.arvores=[];S.fichas=[];S.arv=null;S.ficha=null;
   if(m._src==='local'){loadLocal(m.id);return}
   render();
   const base='mesas/'+m.id;
   S.unsubs.push(db.doc(base).onSnapshot(s=>{if(s.exists){S.mesa={...s.data(),id:m.id};render()}else if(!s.metadata.fromCache){toast('Essa mesa foi apagada.');goHome()}},()=>{}));
   S.unsubs.push(db.collection(base+'/arvores').onSnapshot(q=>{S.arvores=q.docs.map(d=>({...d.data(),id:d.id}));fixSel();render()},()=>{}));
   S.unsubs.push(db.collection(base+'/fichas').onSnapshot(q=>{S.fichas=q.docs.map(d=>({...d.data(),id:d.id}));limpaPend();fixSel();render()},()=>{}));
+  S.unsubs.push(db.collection(base+'/locais').onSnapshot(q=>{S.locais=q.docs.map(d=>({...d.data(),id:d.id}));aplicaSil();if(S.tab==='locais'||S.tab==='mesa')render()},()=>{}));
   S.unsubs.push(db.collection(base+'/jogadores').onSnapshot(q=>{S.jogadores=q.docs.map(d=>({...d.data(),id:d.id}));if(S.tab==='jogadores')render()},()=>{}));
   anunciar();
 }
@@ -256,7 +305,7 @@ function fixSel(){
   if(S.ficha&&!S.fichas.find(f=>f.id===S.ficha))S.ficha=null;
   if(!S.ficha&&!isHost()){const me=myFichaId();if(me&&S.fichas.find(f=>f.id===me))S.ficha=me}
 }
-function goHome(){stopSubs();if(room)room.presence({mesa:null,ops:null}).catch(()=>{});S.view='home';S.mesa=null;S.jogadores=[];render();refreshHome()}
+function goHome(){stopSubs();sairCall();fecharChat();S.localAberto=null;if(room)room.presence({mesa:null,ops:null}).catch(()=>{});S.view='home';S.mesa=null;S.jogadores=[];render();refreshHome()}
 $('#goHome').onclick=goHome;
 
 /* ---------- template ---------- */
@@ -281,12 +330,12 @@ function modelo(){
 
 /* ---------- views ---------- */
 const app=$('#app');
-function render(){
+function render(force){
   $('#cloudSt').textContent=me?(nick()||'Minha conta'):cloud==='wait'?'Conectando…':cloud==='on'?'Entrar':'Sem conexão';
   if(S.view==='boot'){app.innerHTML='<div class="empty" style="margin:40px 16px">Carregando…</div>';return}
   if(S.view==='login')return renderLogin();
   if(S.view==='home')return renderHome();
-  renderMesa();
+  renderMesa(force);
 }
 
 function renderHome(){
@@ -346,16 +395,19 @@ function entrar(){
   };
 }
 
-function renderMesa(){
+function renderMesa(force){
   const m=S.mesa;if(!m)return;
-  const tabs=[['geral','Mesa'],['arvores','Árvores'],['fichas','Fichas'],['jogadores','Jogadores'],['sistemas','Sistemas']];
+  const lk=liveKey(),live=$('#live');
+  if(!force&&lk&&live&&live.dataset.key===lk&&live.dataset.m===m.id){atualizaLive();return}
+  if(!lk||(chat&&(lk==='M'?chat.lid!==MESA_LID:chat.lid!==S.localAberto)))fecharChat();
+  const tabs=[['geral','Info'],['mesa','Mesa'],['locais','Locais'],['arvores','Árvores'],['fichas','Fichas'],['jogadores','Jogadores'],['sistemas','Sistemas']];
   app.innerHTML=`<section class="mhead"><div class="wrap">
     <div class="row"><span class="tag a">${isHost()?'Você é o anfitrião':'Jogador'}</span><span class="tag">${S.src==='local'?'Neste aparelho':'Nuvem'}</span></div>
     <h1 style="margin-top:10px">${esc(m.nome)}</h1>
     <nav class="tabs">${tabs.map(([k,t])=>`<button data-tab="${k}" aria-current="${S.tab===k}">${t}</button>`).join('')}</nav>
   </div></section><section class="sec"><div class="wrap" id="tb"></div></section>`;
-  app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;render();scrollTo(0,0)});
-  ({geral:tabGeral,arvores:tabArvores,fichas:tabFichas,jogadores:tabJogadores,sistemas:tabSistemas})[S.tab]();
+  app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;S.localAberto=null;render(true);scrollTo(0,0)});
+  ({geral:tabGeral,mesa:tabMesa,locais:tabLocais,arvores:tabArvores,fichas:tabFichas,jogadores:tabJogadores,sistemas:tabSistemas})[S.tab]();
 }
 
 /* ----- Mesa tab ----- */
@@ -639,6 +691,256 @@ function editModelo(){
   $('#mdOk').onclick=async()=>{sync();
     const limpo=mod.map(s=>({id:s.id,nome:s.nome.trim().slice(0,40)||'Área',campos:s.campos.filter(k=>k.nome.trim()).map(k=>{const t=TIPOS[k.tipo]?k.tipo:'texto',o={id:k.id,nome:k.nome.trim().slice(0,40),tipo:t};if(t==='lista')o.opcoes=k.opcoes||[];if(t==='barra')o.max=num(k.max,100);return o})}));
     if(await put('mesa',{...S.mesa,modeloFicha:limpo})){closeSheet();toast('Modelo da ficha salvo.')}};
+}
+
+/* ================= Mesa (call + dados + chat) e Locais ================= */
+const MESA_LID='_mesa';
+const nuvem=()=>S.src==='cloud'&&!!db&&!!me;
+const localDoc=lid=>S.locais.find(l=>l.id===lid)||{id:lid};
+const banidoEm=(lid,u=uid)=>(localDoc(lid).banidos||[]).includes(u);
+const mutadoEm=(lid,u=uid)=>(localDoc(lid).mutados||[]).includes(u);
+const silenciado=(u=uid)=>(localDoc(MESA_LID).silenciados||[]).includes(u);
+const httpsUrl=s=>typeof s==='string'&&/^https:\/\/[^\s"'<>]+$/.test(s.trim());
+const ytId=u=>{const m=String(u||'').match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);return m?m[1]:null};
+const hora=t=>{try{return new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}catch{return''}};
+async function salvaLocal(lid,patch){
+  const base=S.locais.find(l=>l.id===lid)||{id:lid,nome:lid===MESA_LID?'Mesa':'Local',criado:Date.now()};
+  const obj={...base,...patch};delete obj._src;
+  try{await db.doc('mesas/'+S.mesa.id+'/locais/'+lid).set(JSON.parse(JSON.stringify(obj)));return true}catch(e){toast(errMsg(e));return false}
+}
+const liveKey=()=>S.tab==='mesa'?'M':(S.tab==='locais'&&S.localAberto)?'L:'+S.localAberto:null;
+
+/* ---------- chat ---------- */
+let chat=null;
+function fecharChat(){if(chat){try{chat.unsub()}catch{}chat=null}musica(null)}
+function abrirChat(lid){
+  if(chat&&chat.lid===lid&&chat.mid===S.mesa.id)return;
+  fecharChat();
+  const c={lid,mid:S.mesa.id,msgs:[],unsub:()=>{}};chat=c;
+  if(banidoEm(lid)){renderMsgs();return}
+  c.unsub=db.collection('mesas/'+c.mid+'/locais/'+lid+'/msgs').orderBy('ts','desc').limit(80).onSnapshot(q=>{if(chat!==c)return;c.msgs=q.docs.map(d=>({...d.data(),id:d.id})).reverse();renderMsgs()},()=>{});
+}
+function msgHTML(x){
+  const h=isHost(),meu=x.uid===uid;let corpo='';
+  if(x.tipo==='dado'){const d=x.dado||{};corpo=`<div class="dado"><span class="mu sm">rolou <b>${esc(d.expr)}</b></span><div class="row" style="gap:6px;margin-top:4px">${(d.rolls||[]).map(r=>`<span class="dd">${esc(r)}</span>`).join('')}${num(d.mod)?`<span class="mu">${num(d.mod)>0?'+':''}${esc(d.mod)}</span>`:''}<span class="mu">=</span><b class="dt">${esc(d.total)}</b></div></div>`}
+  else if(x.tipo==='img'){const src=okImg(x.data)?x.data:httpsUrl(x.url)?x.url.trim():'';corpo=src?`<img class="mimg" src="${esc(src)}" alt="" loading="lazy">`:''}
+  else if(x.tipo==='video'){const y=ytId(x.url);if(y)corpo=`<a class="yt" href="https://www.youtube.com/watch?v=${esc(y)}" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/${esc(y)}/hqdefault.jpg" alt=""><span>▶ Assistir no YouTube</span></a>`;else if(httpsUrl(x.url))corpo=`<video class="mimg" src="${esc(x.url.trim())}" controls playsinline preload="metadata"></video>`}
+  const txt=x.txt?`<div class="mtx">${esc(x.txt)}</div>`:'';
+  return`<div class="msg ${meu?'eu':''}" data-mid="${esc(x.id)}"><div class="av">${esc(sigla(x.nick))}</div><div class="mb"><div class="mh"><b>${esc(x.nick||'Jogador')}</b><span class="mu">${esc(hora(x.ts))}</span>${h||meu?`<button class="mx" data-del="${esc(x.id)}" aria-label="Apagar mensagem">×</button>`:''}</div>${txt}${corpo}</div></div>`;
+}
+function renderMsgs(){
+  const box=$('#msgs');if(!box||!chat)return;
+  if(banidoEm(chat.lid)){box.innerHTML='<div class="empty" style="border:0">Você foi banido deste local.</div>';return}
+  const perto=box.scrollHeight-box.scrollTop-box.clientHeight<120;
+  box.innerHTML=chat.msgs.length?chat.msgs.map(msgHTML).join(''):'<div class="empty" style="border:0">Nenhuma mensagem ainda. Comece a cena!</div>';
+  box.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(await ask('Apagar esta mensagem?','Apagar'))db.doc('mesas/'+chat.mid+'/locais/'+chat.lid+'/msgs/'+b.dataset.del).delete().catch(e=>toast(errMsg(e)))});
+  box.querySelectorAll('img.mimg').forEach(i=>i.onclick=()=>sheet(`<img src="${esc(i.src)}" alt="" style="width:100%;border-radius:12px">`));
+  if(perto||!chat.rolou){box.scrollTop=box.scrollHeight;chat.rolou=true}
+}
+function podeEscrever(lid){const l=localDoc(lid);return isHost()||(!banidoEm(lid)&&!mutadoEm(lid)&&!l.bloqueado)}
+function composerHTML(lid){
+  if(!podeEscrever(lid)){const l=localDoc(lid);return`<div class="comp mu sm" style="justify-content:center">${banidoEm(lid)?'Você foi banido deste local.':mutadoEm(lid)?'O anfitrião te mutou neste local.':l.bloqueado?'Só o anfitrião escreve aqui.':''}</div>`}
+  return`<div class="comp"><label class="ib" aria-label="Enviar imagem ou GIF"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 15l5-5 5 5 3-3 3 3"/><circle cx="15.5" cy="8.5" r="1.5"/></svg><input type="file" id="cpF" accept="image/*,video/*" hidden></label><button class="ib" id="cpL" aria-label="Enviar link de vídeo, GIF ou imagem"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button><textarea id="cpT" rows="1" maxlength="2000" placeholder="Escreva… (/r 1d20 rola)"></textarea><button class="btn p" id="cpS" aria-label="Enviar">Enviar</button></div>`;
+}
+async function enviaMsg(lid,extra){
+  if(!podeEscrever(lid))return toast('Você não pode escrever aqui.');
+  const msg={uid,nick:nick()||'Jogador',ts:Date.now(),tipo:'texto',...extra};
+  if(JSON.stringify(msg).length>950000)return toast('Arquivo grande demais.');
+  try{await db.collection('mesas/'+S.mesa.id+'/locais/'+lid+'/msgs').doc(rid(16)).set(msg);return true}catch(e){toast(e&&e.code==='negado'?'Você não pode mandar mensagem aqui.':errMsg(e));return false}
+}
+function rolar(expr){
+  const m=String(expr).replace(/\s/g,'').toLowerCase().match(/^(\d{0,2})d(\d{1,3})([+-]\d{1,4})?$/);if(!m)return null;
+  const q=Math.min(30,Math.max(1,num(m[1]||1))),f=Math.max(2,num(m[2])),mod=num(m[3]||0);
+  const rolls=Array.from(crypto.getRandomValues(new Uint32Array(q)),v=>1+v%f);
+  return{expr:q+'d'+f+(mod?(mod>0?'+':'')+mod:''),rolls,mod,total:rolls.reduce((a,b)=>a+b,0)+mod};
+}
+function ligaComposer(lid){
+  const T=$('#cpT');if(!T)return;
+  const go=async()=>{const t=T.value.trim();if(!t)return;
+    const r=t.match(/^\/r(?:olar)?\s+(.+)$/i);
+    if(r){const d=rolar(r[1]);if(!d)return toast('Use assim: /r 2d6+3');T.value='';await enviaMsg(lid,{tipo:'dado',dado:d});return}
+    T.value='';T.style.height='';if(!await enviaMsg(lid,{txt:t}))T.value=t};
+  $('#cpS').onclick=go;
+  T.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&window.innerWidth>700){e.preventDefault();go()}};
+  T.oninput=()=>{T.style.height='';T.style.height=Math.min(140,T.scrollHeight)+'px'};
+  $('#cpF').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+    if(f.type.startsWith('video/'))return toast('Vídeo: mande pelo botão de link (YouTube ou link .mp4).');
+    try{let data;
+      if(f.type==='image/gif'&&f.size<=750000)data=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
+      else data=await encolher(f,1000,false);
+      toast('Enviando…');await enviaMsg(lid,{tipo:'img',data,txt:T.value.trim()||undefined});T.value='';
+    }catch{toast('Não consegui abrir esse arquivo.')}};
+  $('#cpL').onclick=()=>{sheet(`<h2>Enviar por link</h2><p class="mu sm">Vídeo do YouTube, link direto de .mp4, GIF ou imagem (começando com https://).</p><label for="lkU">Link</label><input id="lkU" inputmode="url" placeholder="https://…"><label for="lkT">Legenda (opcional)</label><input id="lkT" maxlength="300"><div class="acts"><button class="btn g" data-close>Cancelar</button><button class="btn p" id="lkOk">Enviar</button></div>`);
+    $('#lkOk').onclick=async()=>{const u=$('#lkU').value.trim();if(!httpsUrl(u))return toast('O link precisa começar com https://');
+      const tipo=ytId(u)||/\.(mp4|webm|mov)(\?|$)/i.test(u)?'video':'img';closeSheet();await enviaMsg(lid,{tipo,url:u,txt:$('#lkT').value.trim()||undefined})}};
+}
+
+/* ---------- música de fundo ---------- */
+let bgm={url:null,el:null};
+const mudo=()=>!!LS.get('rpgf.mudo',false);
+function musica(url){
+  if(!url||mudo()){if(bgm.el){bgm.el.remove();bgm.el=null}bgm.url=url||null;return}
+  if(bgm.url===url&&bgm.el)return;
+  if(bgm.el)bgm.el.remove();bgm.url=url;const y=ytId(url);
+  if(y){const f=document.createElement('iframe');f.src='https://www.youtube.com/embed/'+y+'?autoplay=1&loop=1&playlist='+y+'&controls=0';f.allow='autoplay';f.style.cssText='position:fixed;width:2px;height:2px;opacity:0;pointer-events:none;bottom:0;left:0';document.body.appendChild(f);bgm.el=f}
+  else{const a=new Audio(url);a.loop=true;a.volume=.45;a.play().catch(()=>{});bgm.el=a;a.remove=()=>{a.pause();a.src=''}}
+}
+
+/* ---------- call de voz ---------- */
+const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},{urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}]};
+const call={on:false,mid:null,stream:null,pcs:{},els:{},parts:[],seen:{},unsubs:[],hb:null,micOff:false,entrou:0};
+async function entrarCall(){
+  if(!nuvem())return toast('A call só funciona em mesas na nuvem.');
+  if(banidoEm(MESA_LID))return toast('Você foi banido desta mesa.');
+  try{call.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false})}
+  catch{return toast('Sem acesso ao microfone. Libere a permissão do app nas configurações do celular.')}
+  call.on=true;call.mid=S.mesa.id;call.entrou=Date.now();call.micOff=false;const base='mesas/'+call.mid;
+  try{const old=await db.collection(base+'/sinais').where('to','==',uid).get();for(const d of old.docs)db.doc(base+'/sinais/'+d.id).delete().catch(()=>{})}catch{}
+  const eu=()=>({uid,nick:nick()||'Jogador',entrou:call.entrou,visto:Date.now(),mic:!call.micOff&&!silenciado()});
+  await db.doc(base+'/call/'+sid(uid)).set(eu()).catch(()=>{});
+  call.hb=setInterval(()=>{if(call.on)db.doc(base+'/call/'+sid(uid)).set(eu()).catch(()=>{})},20000);
+  call.eu=eu;
+  call.unsubs.push(db.collection(base+'/call').onSnapshot(q=>{
+    call.parts=q.docs.map(d=>d.data()).filter(p=>Date.now()-num(p.visto)<75000);
+    for(const p of call.parts){if(p.uid===uid)continue;
+      if(call.seen[p.uid]!==undefined&&call.seen[p.uid]!==p.entrou)fechaPeer(p.uid);
+      call.seen[p.uid]=p.entrou;
+      if(!call.pcs[p.uid]&&uid<p.uid)ligar(p.uid)}
+    for(const id of Object.keys(call.pcs))if(!call.parts.some(p=>p.uid===id))fechaPeer(id);
+    if(!call.parts.some(p=>p.uid===uid)&&call.on&&Date.now()-call.entrou>5000)sairCall(true);
+    renderCall()},()=>{}));
+  call.unsubs.push(db.collection(base+'/sinais').where('to','==',uid).onSnapshot(q=>{(q.docChanges?q.docChanges():[]).forEach(ch=>{if(ch.type==='added')sinal(ch.doc)})},()=>{}));
+  aplicaSil();renderCall();toast('Você entrou na call.');
+}
+function envia(to,type,data){if(!call.on)return;db.doc('mesas/'+call.mid+'/sinais/'+rid(16)).set({from:uid,to,type,data:JSON.parse(JSON.stringify(data)),ts:Date.now()}).catch(()=>{})}
+function peer(id){
+  if(call.pcs[id])return call.pcs[id];
+  const pc=new RTCPeerConnection(ICE);pc._q=[];call.pcs[id]=pc;
+  call.stream.getTracks().forEach(t=>pc.addTrack(t,call.stream));
+  pc.onicecandidate=e=>{if(e.candidate)envia(id,'ice',e.candidate.toJSON())};
+  pc.ontrack=e=>{let a=call.els[id];if(!a){a=document.createElement('audio');a.autoplay=true;a.setAttribute('playsinline','');document.body.appendChild(a);call.els[id]=a}a.srcObject=e.streams[0];a.play().catch(()=>{});aplicaSil()};
+  pc.onconnectionstatechange=()=>{if(pc.connectionState==='failed'){fechaPeer(id);if(uid<id&&call.parts.some(p=>p.uid===id))setTimeout(()=>{if(call.on&&!call.pcs[id])ligar(id)},2000)}renderCall()};
+  return pc;
+}
+async function fluiFila(pc){for(const c of pc._q.splice(0))await pc.addIceCandidate(c).catch(()=>{})}
+async function ligar(id){try{const pc=peer(id);const o=await pc.createOffer();await pc.setLocalDescription(o);envia(id,'offer',{type:o.type,sdp:o.sdp})}catch{}}
+async function sinal(d){
+  const s=d.data();if(!s||!call.on)return;
+  try{
+    if(s.type==='offer'){if(call.pcs[s.from])fechaPeer(s.from);const pc=peer(s.from);await pc.setRemoteDescription(s.data);await fluiFila(pc);const a=await pc.createAnswer();await pc.setLocalDescription(a);envia(s.from,'answer',{type:a.type,sdp:a.sdp})}
+    else if(s.type==='answer'){const pc=call.pcs[s.from];if(pc&&pc.signalingState==='have-local-offer'){await pc.setRemoteDescription(s.data);await fluiFila(pc)}}
+    else if(s.type==='ice'){const pc=call.pcs[s.from];if(pc){if(pc.remoteDescription)await pc.addIceCandidate(s.data).catch(()=>{});else pc._q.push(s.data)}}
+  }catch{}
+  db.doc('mesas/'+call.mid+'/sinais/'+d.id).delete().catch(()=>{});
+}
+function fechaPeer(id){const pc=call.pcs[id];if(pc){try{pc.close()}catch{}delete call.pcs[id]}const a=call.els[id];if(a){a.srcObject=null;a.remove();delete call.els[id]}}
+async function sairCall(expulso){
+  if(!call.on)return;call.on=false;clearInterval(call.hb);
+  call.unsubs.forEach(u=>{try{u()}catch{}});call.unsubs=[];
+  Object.keys(call.pcs).forEach(fechaPeer);call.seen={};
+  if(call.stream)call.stream.getTracks().forEach(t=>t.stop());call.stream=null;
+  db.doc('mesas/'+call.mid+'/call/'+sid(uid)).delete().catch(()=>{});
+  call.parts=[];renderCall();if(expulso)toast('Você foi tirado da call.');
+}
+function aplicaSil(){
+  if(!call.on)return;
+  const eu=silenciado();if(call.stream)call.stream.getAudioTracks().forEach(t=>t.enabled=!eu&&!call.micOff);
+  for(const [id,a] of Object.entries(call.els))a.muted=silenciado(id);
+  if(banidoEm(MESA_LID))sairCall(true);
+}
+function micToggle(){call.micOff=!call.micOff;aplicaSil();if(call.eu)db.doc('mesas/'+call.mid+'/call/'+sid(uid)).set(call.eu()).catch(()=>{});renderCall()}
+function renderCall(){
+  const box=$('#callBox');if(!box)return;const h=isHost();
+  const ps=call.on?call.parts:[];
+  const st=id=>{const pc=call.pcs[id];return id===uid?'você':pc?({connected:'conectado',connecting:'conectando…',new:'conectando…',disconnected:'instável',failed:'falhou'}[pc.connectionState]||'…'):'aguardando…'};
+  box.innerHTML=`<div class="row" style="justify-content:space-between"><h3 style="font-size:20px">Call da mesa</h3><span class="tag ${call.on?'a':''}">${call.on?ps.length+' na call':'Fora da call'}</span></div>
+  ${call.on?`<div class="list" style="margin-top:12px">${ps.map(p=>`<div class="cp"><span class="dot ${p.mic&&!silenciado(p.uid)?'on':''}"></span><b>${esc(p.nick)}</b><span class="mu sm">${silenciado(p.uid)?'silenciado pelo anfitrião':p.mic?st(p.uid):'mic desligado'}</span>${h&&p.uid!==uid?`<span class="row" style="margin-left:auto;gap:6px"><button class="btn g sm2" data-sil="${esc(p.uid)}">${silenciado(p.uid)?'Liberar voz':'Silenciar'}</button><button class="btn g sm2" data-kick="${esc(p.uid)}">Tirar</button></span>`:''}</div>`).join('')}</div>`:'<p class="mu sm">Entre para conversar por voz com quem está na mesa.</p>'}
+  <div class="acts">${call.on?`<button class="btn" id="cMic">${call.micOff?'Ligar microfone':'Desligar microfone'}</button><button class="btn d" id="cOut">Sair da call</button>`:`<button class="btn p" id="cIn">Entrar na call</button>`}</div>`;
+  const on=(i,f)=>{const e=$('#'+i);if(e)e.onclick=f};
+  on('cIn',entrarCall);on('cOut',()=>sairCall());on('cMic',micToggle);
+  box.querySelectorAll('[data-sil]').forEach(b=>b.onclick=()=>{const u=b.dataset.sil,l=localDoc(MESA_LID),s=new Set(l.silenciados||[]);s.has(u)?s.delete(u):s.add(u);salvaLocal(MESA_LID,{silenciados:[...s]})});
+  box.querySelectorAll('[data-kick]').forEach(b=>b.onclick=()=>db.doc('mesas/'+call.mid+'/call/'+sid(b.dataset.kick)).delete().catch(e=>toast(errMsg(e))));
+}
+
+/* ---------- dados ---------- */
+const DADOS=[4,6,8,10,12,20,100];
+function diceHTML(){return`<h3 style="font-size:20px">Dados</h3>
+  <div class="dgrid">${DADOS.map(f=>`<button class="die" data-d="${f}"><svg viewBox="0 0 40 40"><path d="M20 3 36 12v16L20 37 4 28V12z"/></svg><span>d${f}</span></button>`).join('')}</div>
+  <div class="two" style="margin-top:10px"><div><label for="dQ" style="margin-top:0">Quantidade</label><input id="dQ" type="number" min="1" max="30" value="1"></div><div><label for="dM" style="margin-top:0">Bônus</label><input id="dM" type="number" value="0"></div></div>
+  <p class="mu sm" style="margin-bottom:0">Toque num dado para rolar. O resultado aparece no chat para todos.</p>`}
+function ligaDados(lid){document.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{
+  const q=Math.min(30,Math.max(1,num($('#dQ').value,1))),m=num($('#dM').value);const d=rolar(q+'d'+b.dataset.d+(m?(m>0?'+':'')+m:''));
+  b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');await enviaMsg(lid,{tipo:'dado',dado:d})})}
+
+/* ---------- aba Mesa ---------- */
+function tabMesa(){
+  if(!nuvem()){$('#tb').innerHTML='<div class="empty">Call, chat e dados funcionam só em mesas na nuvem.</div>';return}
+  $('#tb').innerHTML=`<div id="live" data-key="M"><div class="mgrid"><section class="card" id="callBox"></section><section class="card" id="diceBox">${diceHTML()}</section></div>
+  <section class="card chatw" style="margin-top:14px"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h3 style="font-size:20px">Chat da mesa</h3>${isHost()?'<button class="btn g sm2" id="modM">Moderar</button>':''}</div><div id="msgs" class="msgs"></div><div id="compBox">${composerHTML(MESA_LID)}</div></section></div>`;
+  $('#live').dataset.m=S.mesa.id;renderCall();ligaDados(MESA_LID);abrirChat(MESA_LID);renderMsgs();ligaComposer(MESA_LID);
+  const md=$('#modM');if(md)md.onclick=()=>moderar(MESA_LID);
+}
+function atualizaLive(){
+  const k=liveKey();
+  if(k==='M'){renderCall();const cb=$('#compBox');if(cb&&cb.dataset.st!==String(podeEscrever(MESA_LID))){cb.dataset.st=String(podeEscrever(MESA_LID));cb.innerHTML=composerHTML(MESA_LID);ligaComposer(MESA_LID)}renderMsgs()}
+  else if(k&&k.startsWith('L:')){const lid=S.localAberto;if(!S.locais.some(l=>l.id===lid)){S.localAberto=null;fecharChat();return render(true)}cabecalhoLocal(lid);const cb=$('#compBox');if(cb&&cb.dataset.st!==String(podeEscrever(lid))){cb.dataset.st=String(podeEscrever(lid));cb.innerHTML=composerHTML(lid);ligaComposer(lid)}renderMsgs()}
+}
+
+/* ---------- aba Locais ---------- */
+function tabLocais(){
+  if(!nuvem()){$('#tb').innerHTML='<div class="empty">Locais funcionam só em mesas na nuvem.</div>';return}
+  if(S.localAberto)return abrirLocal(S.localAberto);
+  fecharChat();
+  const h=isHost();
+  const ls=S.locais.filter(l=>l.id!==MESA_LID&&(h||!banidoEm(l.id))).sort((a,b)=>(b.fixado?1:0)-(a.fixado?1:0)||num(a.criado)-num(b.criado));
+  $('#tb').innerHTML=`<p class="mu" style="margin-top:0;max-width:62ch">Cada local é um chat da história: floresta, taverna, cidade… Entre num deles para fazer sua cena.</p>
+  ${h?'<button class="btn p" id="nL" style="margin-bottom:14px">+ Novo local</button>':''}
+  ${ls.length?`<div class="grid">${ls.map(l=>`<button class="loc" data-loc="${esc(l.id)}">${okImg(l.capa)?`<img src="${esc(l.capa)}" alt="">`:'<div class="ph"></div>'}<div class="lb"><div class="row" style="gap:6px">${l.fixado?'<span class="tag a">Fixado</span>':''}${l.bloqueado?'<span class="tag">Só avisos</span>':''}${l.musica?'<span class="tag">Com música</span>':''}${banidoEm(l.id)?'<span class="tag">Você está banido</span>':''}</div><h3>${esc(l.nome)}</h3><span class="mu sm">${esc(l.desc||'')}</span></div></button>`).join('')}</div>`:`<div class="empty">${h?'Crie o primeiro local, como "Floresta".':'O anfitrião ainda não criou locais.'}</div>`}`;
+  const n=$('#nL');if(n)n.onclick=()=>editLocal(null);
+  document.querySelectorAll('[data-loc]').forEach(b=>b.onclick=()=>{S.localAberto=b.dataset.loc;render(true);scrollTo(0,0)});
+}
+function abrirLocal(lid){
+  if(banidoEm(lid)&&!isHost()){S.localAberto=null;toast('Você foi banido deste local.');return tabLocais()}
+  $('#tb').innerHTML=`<div id="live" data-key="L:${esc(lid)}"><div class="lhead" id="lhead"></div><section class="card chatw"><div id="msgs" class="msgs tall"></div><div id="compBox">${composerHTML(lid)}</div></section></div>`;
+  $('#live').dataset.m=S.mesa.id;cabecalhoLocal(lid);abrirChat(lid);renderMsgs();ligaComposer(lid);
+  const l=localDoc(lid);musica(l.musica||null);
+}
+function cabecalhoLocal(lid){
+  const l=localDoc(lid),el=$('#lhead');if(!el)return;const h=isHost();
+  el.innerHTML=`${okImg(l.capa)?`<img src="${esc(l.capa)}" alt="">`:''}<div class="lov"><div class="row" style="justify-content:space-between"><button class="btn g sm2" id="lBk">← Locais</button><span class="row" style="gap:6px">${l.musica?`<button class="btn g sm2" id="lMu" aria-pressed="${!mudo()}">${mudo()?'Música: desligada':'Música: tocando'}</button>`:''}${h?'<button class="btn g sm2" id="lEd">Editar</button><button class="btn g sm2" id="lMo">Moderar</button>':''}</span></div><h2>${esc(l.nome)}</h2>${l.desc?`<p>${esc(l.desc)}</p>`:''}${l.bloqueado?'<span class="tag">Só o anfitrião escreve aqui</span>':''}</div>`;
+  $('#lBk').onclick=()=>{S.localAberto=null;fecharChat();render(true)};
+  const mu=$('#lMu');if(mu)mu.onclick=()=>{LS.set('rpgf.mudo',!mudo());musica(null);musica(l.musica);cabecalhoLocal(lid)};
+  if(bgm.url!==(l.musica||null)&&!mudo())musica(l.musica||null);
+  const ed=$('#lEd');if(ed)ed.onclick=()=>editLocal(l);
+  const mo=$('#lMo');if(mo)mo.onclick=()=>moderar(lid);
+}
+function editLocal(l){
+  sheet(`<h2>${l?'Editar local':'Novo local'}</h2>
+  <label for="lN">Nome</label><input id="lN" maxlength="40" value="${esc(l?l.nome:'')}" placeholder="Ex.: Floresta">
+  <label for="lD">Breve descrição</label><textarea id="lD" maxlength="500">${esc(l?l.desc:'')}</textarea>
+  ${pickHTML('Imagem do local',l&&l.capa,true)}
+  <label for="lM">Música de fundo (link do YouTube ou link direto .mp3)</label><input id="lM" inputmode="url" value="${esc(l?l.musica||'':'')}" placeholder="https://…">
+  <label class="ck"><input type="checkbox" id="lB" ${l&&l.bloqueado?'checked':''}> Só o anfitrião pode escrever (avisos)</label>
+  <label class="ck"><input type="checkbox" id="lF" ${l&&l.fixado?'checked':''}> Fixar no topo da lista</label>
+  <div class="acts"><button class="btn g" data-close>Cancelar</button>${l?'<button class="btn d" id="lX">Apagar local</button>':''}<button class="btn p" id="lOk">Salvar</button></div>`);
+  const img=pickBind(l&&l.capa,900,false);
+  $('#lOk').onclick=async()=>{const nome=$('#lN').value.trim();if(!nome)return toast('Dê um nome ao local.');const mu=$('#lM').value.trim();if(mu&&!httpsUrl(mu))return toast('O link da música precisa começar com https://');
+    const id=l?l.id:rid(10);const patch={nome,desc:$('#lD').value.trim(),musica:mu||null,bloqueado:$('#lB').checked,fixado:$('#lF').checked};
+    const c=img();if(c)patch.capa=c;else patch.capa=null;
+    if(await salvaLocal(id,patch)){closeSheet();toast('Local salvo.')}};
+  const x=$('#lX');if(x)x.onclick=async()=>{if(!await ask('Apagar o local "'+l.nome+'"? As mensagens somem da lista.','Apagar'))return;
+    try{await db.doc('mesas/'+S.mesa.id+'/locais/'+l.id).delete();S.localAberto=null;fecharChat();closeSheet();render(true)}catch(e){toast(errMsg(e))}};
+}
+function moderar(lid){
+  const l=localDoc(lid),js=S.jogadores.filter(j=>j.uid!==uid);
+  const row=j=>{const b=banidoEm(lid,j.uid),m=mutadoEm(lid,j.uid),s=lid===MESA_LID&&silenciado(j.uid);
+    return`<div class="cp" style="flex-wrap:wrap"><b>${esc(j.nick||'Jogador')}</b><span class="row" style="margin-left:auto;gap:6px"><button class="btn g sm2" data-mt="${esc(j.uid)}">${m?'Desmutar':'Mutar'}</button>${lid===MESA_LID?`<button class="btn g sm2" data-sv="${esc(j.uid)}">${s?'Liberar voz':'Silenciar voz'}</button>`:''}<button class="btn ${b?'g':'d'} sm2" data-bn="${esc(j.uid)}">${b?'Desbanir':'Banir'}</button></span></div>`};
+  sheet(`<h2>Moderar · ${esc(lid===MESA_LID?'Mesa':l.nome||'Local')}</h2><p class="mu sm">Mutar: a pessoa lê mas não escreve. Banir: não entra mais aqui${lid===MESA_LID?' nem na call':''}. Silenciar voz: ninguém ouve a pessoa na call.</p>
+  ${js.length?`<div class="list">${js.map(row).join('')}</div>`:'<p class="mu">Ninguém entrou na mesa ainda.</p>'}`);
+  const tog=(campo,u)=>{const s=new Set(localDoc(lid)[campo]||[]);s.has(u)?s.delete(u):s.add(u);return salvaLocal(lid,{[campo]:[...s]}).then(()=>setTimeout(()=>moderar(lid),300))};
+  $('#shb').querySelectorAll('[data-mt]').forEach(b=>b.onclick=()=>tog('mutados',b.dataset.mt));
+  $('#shb').querySelectorAll('[data-bn]').forEach(b=>b.onclick=()=>tog('banidos',b.dataset.bn));
+  $('#shb').querySelectorAll('[data-sv]').forEach(b=>b.onclick=()=>tog('silenciados',b.dataset.sv));
 }
 
 /* ----- Sistemas tab ----- */
