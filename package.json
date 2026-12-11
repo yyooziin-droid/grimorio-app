@@ -1,0 +1,20 @@
+{
+  "name": "grimorio-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/fb.js --bundle --minify --format=iife --outfile=www/fb.js",
+    "icons": "node scripts/icons.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "firebase": "^11.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.0.0",
+    "esbuild": "^0.24.0",
+    "sharp": "^0.34.0"
+  }
+}
