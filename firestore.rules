@@ -4,6 +4,14 @@ service cloud.firestore {
     function logado() { return request.auth != null; }
     function mesa(m) { return get(/databases/$(database)/documents/mesas/$(m)).data; }
     function anfitriao(m) { return logado() && mesa(m).hostId == request.auth.uid; }
+    function localPath(m, l) { return /databases/$(database)/documents/mesas/$(m)/locais/$(l); }
+    function banido(m, l) { return exists(localPath(m, l)) && request.auth.uid in get(localPath(m, l)).data.get('banidos', []); }
+    function podeEscrever(m, l) {
+      return !exists(localPath(m, l)) || (
+        !(request.auth.uid in get(localPath(m, l)).data.get('banidos', [])) &&
+        !(request.auth.uid in get(localPath(m, l)).data.get('mutados', [])) &&
+        get(localPath(m, l)).data.get('bloqueado', false) != true);
+    }
 
     // Lista de mesas em que cada pessoa entrou
     match /users/{u} {
@@ -27,6 +35,31 @@ service cloud.firestore {
         allow read: if logado();
         allow create, update: if logado() && request.auth.uid == u && request.resource.data.uid == u;
         allow delete: if anfitriao(m) || (logado() && request.auth.uid == u);
+      }
+
+      // Locais (chats) e o chat da Mesa (_mesa)
+      match /locais/{l} {
+        allow read: if logado();
+        allow write: if anfitriao(m);
+        match /msgs/{x} {
+          allow read: if logado() && (anfitriao(m) || !banido(m, l));
+          allow create: if logado()
+            && request.resource.data.uid == request.auth.uid
+            && (anfitriao(m) || podeEscrever(m, l));
+          allow delete: if anfitriao(m) || (logado() && resource.data.uid == request.auth.uid);
+        }
+      }
+
+      // Call de voz: presença e sinais de conexão
+      match /call/{u} {
+        allow read: if logado();
+        allow create, update: if logado() && request.auth.uid == u && request.resource.data.uid == u && !banido(m, '_mesa');
+        allow delete: if anfitriao(m) || (logado() && request.auth.uid == u);
+      }
+      match /sinais/{s} {
+        allow read: if logado() && (resource.data.to == request.auth.uid || resource.data.from == request.auth.uid);
+        allow create: if logado() && request.resource.data.from == request.auth.uid;
+        allow delete: if logado() && (resource.data.to == request.auth.uid || resource.data.from == request.auth.uid);
       }
 
       // Fichas
