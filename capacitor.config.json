@@ -1,0 +1,6 @@
+{
+  "appId": "com.grimorio.rpg",
+  "appName": "Grimório",
+  "webDir": "www",
+  "android": { "backgroundColor": "#0c1015" }
+}
