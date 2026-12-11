@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1015">
+<title>Grimório</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f4,#0c1015);--pn:light-dark(#fff,#151b22);--pn2:light-dark(#e2e7ed,#1d252e);--ink:light-dark(#111820,#e8edf2);--mu:light-dark(#55606c,#93a0ae);--ln:light-dark(#d0d8e0,#29333e);--ac:light-dark(#0a8c83,#3fd8cb);--aci:light-dark(#fff,#03201d);--hot:light-dark(#d33445,#ff6b78);--hd:'Chakra Petch',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:var(--hd);line-height:1.05;margin:0;font-weight:700}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+input,textarea,select{font-size:16px;width:100%;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:11px 12px}
+textarea{min-height:90px;resize:vertical}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+label{display:block;font-size:14px;color:var(--mu);margin:12px 0 5px}
+.btn{min-height:44px;border:0;border-radius:12px;padding:10px 16px;background:var(--pn2);font-weight:600}
+.btn.p{background:var(--ac);color:var(--aci)}
+.btn.d{background:transparent;color:var(--hot);border:1px solid var(--hot)}
+.btn.g{background:transparent;border:1px solid var(--ln)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.mu{color:var(--mu)}.sm{font-size:14px}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:16px}
+.tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--pn2);color:var(--mu)}
+.tag.a{background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{background:#0c1015;color:#e8edf2;border-bottom:1px solid #29333e;padding-top:env(safe-area-inset-top)}
+.lgc .chip[aria-pressed=false]{background:#1d252e;color:#e8edf2;border-color:#29333e}.lgc input{background:#0c1015;border-color:#29333e;color:#e8edf2}
+#top .st{background:none;border:0;color:#93a0ae;min-height:44px}
+#top .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
+#top .lg{font-family:var(--hd);font-weight:700;font-size:21px;letter-spacing:.5px;background:none;border:0;color:inherit;padding:0;display:flex;align-items:center;gap:9px}
+#top .lg svg{width:26px;height:26px}
+#top .st{margin-left:auto;font-size:13px;color:#93a0ae}
+</style>
+<header id="top"><div class="wrap">
+<button class="lg" id="goHome" aria-label="Início"><svg viewBox="0 0 26 26" fill="none" stroke="#3fd8cb" stroke-width="2"><circle cx="13" cy="4" r="3"/><circle cx="5" cy="21" r="3"/><circle cx="21" cy="21" r="3"/><circle cx="13" cy="14" r="2.4" fill="#3fd8cb"/><path d="M13 7v4.6M11.3 15.8 7 18.6M14.7 15.8 19 18.6"/></svg>Grimório</button>
+<button class="st" id="cloudSt">Conectando…</button>
+</div></header>
+
+<style>
+.hero{background:#0c1015;color:#e8edf2;padding:34px 0 40px;overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(34px,7vw,52px)}
+.hero p{color:#b4c0cc;max-width:34em;margin:14px 0 22px}
+.hero .btn.g{border-color:#3a4652;color:#e8edf2}
+.hero svg.art{width:100%;height:auto;max-height:300px}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.hero svg.art{max-height:190px;order:-1}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.mesa{text-align:start;background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;min-height:130px}
+.mesa h3{font-size:21px}
+.mesa:hover{border-color:var(--ac)}
+.sec{padding:26px 0}
+.sec>.wrap>h2{font-size:24px;margin-bottom:14px}
+</style>
+<main id="app"></main>
+
+<style>
+.mhead{background:#0c1015;color:#e8edf2;padding:20px 0 0}
+.mhead h1{font-size:clamp(28px,6vw,42px)}
+.mhead .mu{color:#93a0ae}
+.tabs{display:flex;gap:4px;margin-top:16px;overflow-x:auto}
+.tabs button{flex:none;background:none;border:0;color:#93a0ae;padding:12px 14px;min-height:44px;font-weight:600;border-bottom:3px solid transparent}
+.tabs button[aria-current=true]{color:#3fd8cb;border-color:#3fd8cb}
+@media(max-width:700px){.tabs{position:fixed;bottom:0;left:0;right:0;z-index:20;background:#0c1015;border-top:1px solid #29333e;margin:0;justify-content:space-around;padding-bottom:env(safe-area-inset-bottom)}.tabs button{border-bottom:0;border-top:3px solid transparent;flex:1;font-size:13px;padding:10px 2px}.tabs button[aria-current=true]{border-color:#3fd8cb}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chip{flex:none;min-height:40px;border-radius:99px;border:1px solid var(--ln);background:var(--pn);padding:6px 14px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--ac);color:var(--aci);border-color:var(--ac)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stats div{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:12px}
+.stats b{display:block;font-family:var(--hd);font-size:30px;color:var(--ac)}
+.code{font-family:var(--hd);font-size:28px;letter-spacing:4px;color:var(--ac)}
+.bar{height:8px;border-radius:9px;background:var(--pn2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac)}
+.list{display:grid;gap:10px}
+.item{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:14px;text-align:start;width:100%}
+.item h3{font-size:19px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.empty{border:1px dashed var(--ln);border-radius:16px;padding:26px;text-align:center;color:var(--mu)}
+</style>
+
+<style>
+.tree{position:relative;background:var(--pn);border:1px solid var(--ln);border-radius:18px;overflow:hidden;margin-top:12px;background-image:radial-gradient(color-mix(in srgb,var(--ln) 70%,transparent) 1px,transparent 1px);background-size:22px 22px}
+.tree svg{position:absolute;inset:0;width:100%;pointer-events:none}
+.tree path{fill:none;stroke:var(--ln);stroke-width:3}
+.tree path.on{stroke:var(--ac)}
+.nd{position:absolute;transform:translateX(-50%);width:96px;display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:0}
+.nd .o img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.nd.off .o img,.nd.nivel .o img,.nd.caro .o img{filter:grayscale(1)}
+.cover{width:100%;max-height:220px;object-fit:cover;border-radius:16px;display:block;margin-top:12px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ln);margin-inline-end:6px}.dot.on{background:var(--ac);box-shadow:0 0 8px var(--ac)}
+.imgpick{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.imgpick img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid var(--ac)}.imgpick img.w{width:140px;height:72px;border-radius:12px}
+.nd .o{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;overflow:hidden;font-family:var(--hd);font-weight:700;font-size:19px;background:var(--pn2);border:3px solid var(--ln);color:var(--mu);transition:transform .15s}
+.nd:hover .o{transform:scale(1.07)}
+.nd .t{font-size:13px;line-height:1.2;text-align:center;font-weight:600}
+.nd .c{font-size:12px;color:var(--mu)}
+.nd.on .o{background:var(--ac);border-color:var(--ac);color:var(--aci);box-shadow:0 0 18px color-mix(in srgb,var(--ac) 55%,transparent)}
+.nd.pode .o{border-color:var(--ac);color:var(--ac);animation:pulse 1.8s infinite}
+.nd.off .o,.nd.nivel .o,.nd.caro .o{opacity:.55}
+.nd.neutro .o{border-color:color-mix(in srgb,var(--ac) 45%,var(--ln));color:var(--ink)}
+@keyframes pulse{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--ac) 20%,transparent)}}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mu);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-inline-end:5px;border:2px solid var(--ln)}
+.pts{font-family:var(--hd);font-size:22px;color:var(--ac)}
+</style>
+
+<style>
+#sh{position:fixed;inset:0;z-index:50;display:none}
+#sh.o{display:block}
+#sh .bk{position:absolute;inset:0;background:rgb(0 0 0/.55)}
+#sh .pnl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,94vw);max-height:88vh;overflow:auto;background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:20px}
+#sh h2{font-size:24px;margin-bottom:6px}
+#sh .x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;background:none;font-size:24px;color:var(--mu)}
+@media(max-width:600px){#sh .pnl{top:auto;bottom:0;left:0;transform:none;width:100%;border-radius:18px 18px 0 0;max-height:90vh;padding-bottom:calc(20px + env(safe-area-inset-bottom))}}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.acts .btn{flex:1 1 140px}
+.ck{display:flex;gap:10px;align-items:center;margin:8px 0;color:var(--ink);font-size:15px}
+.ck input{width:22px;height:22px;flex:none}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) 90px 44px;gap:8px;margin-bottom:8px}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#0c1015;color:#e8edf2;border:1px solid #3fd8cb;border-radius:12px;padding:10px 16px;z-index:60;display:none;max-width:90vw}
+</style>
+<div id="sh"><div class="bk" data-close></div><div class="pnl" role="dialog" aria-modal="true"><button class="x" data-close aria-label="Fechar">×</button><div id="shb"></div></div></div>
+<div id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script src="fb.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rid=(n=10)=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const num=(v,d=0)=>{const n=Number(v);return Number.isFinite(n)?n:d};
+const sigla=s=>String(s||'?').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase()||'?';
+
+let db=null,user=null,room=null,uid=LS.get('rpgf.uid',null),canWrite=false,cloud='wait';
+if(!uid){uid='local-'+rid(12);LS.set('rpgf.uid',uid)}
+const S={view:'home',mesas:[],loading:true,mesa:null,src:null,arvores:[],fichas:[],jogadores:[],hosted:new Set(),tab:'geral',arv:null,ficha:null,unsubs:[]};
+const okImg=s=>typeof s==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s);
+function encolher(file,lado,quadrado){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{let sx=0,sy=0,sw=im.width,sh=im.height;if(quadrado){const m=Math.min(sw,sh);sx=(sw-m)/2;sy=(sh-m)/2;sw=sh=m}const k=Math.min(1,lado/Math.max(sw,sh));const c=document.createElement('canvas');c.width=Math.round(sw*k);c.height=Math.round(sh*k);c.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,c.width,c.height);URL.revokeObjectURL(im.src);res(c.toDataURL('image/jpeg',.74))};im.onerror=()=>rej();im.src=URL.createObjectURL(file)})}
+
+/* ---------- toast + sheet ---------- */
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3200)}
+function sheet(html){$('#shb').innerHTML=html;$('#sh').classList.add('o');const f=$('#shb input,#shb textarea');if(f&&window.innerWidth>600)f.focus()}
+function closeSheet(){$('#sh').classList.remove('o');$('#shb').innerHTML=''}
+function ask(msg,ok='Confirmar'){return new Promise(r=>{sheet(`<h2>Tem certeza?</h2><p>${esc(msg)}</p><div class="acts"><button class="btn g" id="aN">Cancelar</button><button class="btn d" id="aY">${esc(ok)}</button></div>`);$('#aN').onclick=()=>{closeSheet();r(false)};$('#aY').onclick=()=>{closeSheet();r(true)}})}
+document.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+
+/* ---------- storage ---------- */
+const loc={all(){return LS.get('rpgf.local',{mesas:{}})},save(d){LS.set('rpgf.local',d)}};
+function errMsg(e){const c=e&&e.code;if(c==='negado')return 'Sem permissão pra isso (fichas trancadas ou não é sua).';if(c==='invalid_argument'){canWrite=false;return 'Você só pode ver esta mesa: quem edita é o anfitrião.'}if(c==='quota_exceeded')return 'O espaço da nuvem encheu. Apague algo antigo.';return 'Não deu para salvar agora. Tente de novo.'}
+async function listMesas(){
+  const out=[];const L=loc.all();
+  for(const m of Object.values(L.mesas))out.push({...m.info,_src:'local'});
+  if(db){
+    const seen=new Set();
+    try{const q=await db.collection('mesas').where('hostId','==',uid).get();q.docs.forEach(d=>{seen.add(d.id);S.hosted.add(d.id);out.push({...d.data(),id:d.id,_src:'cloud'})})}catch{}
+    for(const id of LS.get('rpgf.joined',[])){if(seen.has(id))continue;try{const s=await db.doc('mesas/'+id).get();if(s.exists)out.push({...s.data(),id,_src:'cloud',_joined:true})}catch{}}
+  }
+  return out;
+}
+async function refreshHome(){S.mesas=await listMesas();S.loading=false;if(S.view==='home')render()}
+function stopSubs(){S.unsubs.forEach(u=>{try{u()}catch{}});S.unsubs=[]}
+function loadLocal(id){const M=loc.all().mesas[id];if(!M)return goHome();S.mesa=M.info;S.arvores=Object.values(M.arvores||{});S.fichas=Object.values(M.fichas||{});fixSel();render()}
+function openMesa(m){
+  stopSubs();S.view='mesa';S.tab='geral';S.src=m._src;S.mesa={...m};S.arvores=[];S.fichas=[];S.arv=null;S.ficha=null;
+  if(m._src==='local'){loadLocal(m.id);return}
+  render();
+  const base='mesas/'+m.id;
+  S.unsubs.push(db.doc(base).onSnapshot(s=>{if(s.exists){S.mesa={...s.data(),id:m.id};render()}else if(!s.metadata.fromCache){toast('Essa mesa foi apagada.');goHome()}},()=>{}));
+  S.unsubs.push(db.collection(base+'/arvores').onSnapshot(q=>{S.arvores=q.docs.map(d=>({...d.data(),id:d.id}));fixSel();render()},()=>{}));
+  S.unsubs.push(db.collection(base+'/fichas').onSnapshot(q=>{S.fichas=q.docs.map(d=>({...d.data(),id:d.id}));limpaPend();fixSel();render()},()=>{}));
+  S.unsubs.push(db.collection(base+'/jogadores').onSnapshot(q=>{S.jogadores=q.docs.map(d=>({...d.data(),id:d.id}));if(S.tab==='jogadores')render()},()=>{}));
+  anunciar();
+}
+/* ---------- jogadores / pedidos ---------- */
+const sid=s=>String(s||'').replace(/[^A-Za-z0-9_\-.~:@+]/g,'_').slice(0,120)||'x';
+const nick=()=>LS.get('rpgf.nick','');
+const pend=()=>LS.get('rpgf.pend',{});
+const pendM=()=>(S.mesa&&pend()[S.mesa.id])||[];
+function setPendM(ops){const P=pend();if(ops.length)P[S.mesa.id]=ops;else delete P[S.mesa.id];LS.set('rpgf.pend',P);anunciar()}
+function limpaPend(){if(!S.mesa||S.src!=='cloud')return;const ops=pendM();if(!ops.length)return;const left=ops.filter(o=>{if(o.t==='ficha')return!S.fichas.some(f=>f.id===o.f.id);if(o.t==='unlock'){const f=S.fichas.find(x=>x.id===o.f);return f&&!(f.skills||[]).includes(o.a+':'+o.n)}if(o.t==='edit'){const f=S.fichas.find(x=>x.id===o.f.id);return f&&f.ultimaEdicao!==o.f.e}return false});if(left.length!==ops.length)setPendM(left)}
+let pv=0;
+async function anunciar(){
+  if(!S.mesa||S.src!=='cloud')return;
+  if(canWrite&&db&&S.mesa.hostId!==uid){try{const r=db.doc('mesas/'+S.mesa.id+'/jogadores/'+sid(uid));const s=await r.get();if(!s.exists||s.data().nick!==nick()||Date.now()-num(s.data().visto)>300000)await r.set({uid,nick:nick()||'Jogador',entrou:s.exists?s.data().entrou:Date.now(),visto:Date.now()})}catch{}}
+  if(room&&S.mesa.hostId!==uid){pv++;room.presence({mesa:S.mesa.id,nick:nick()||'Jogador',uid,v:pv,ops:pendM()}).catch(()=>{})}
+}
+function enviar(op){
+  const ops=pendM().filter(o=>JSON.stringify(o)!==JSON.stringify(op)&&!(op.t==='edit'&&o.t==='edit'&&o.f.id===op.f.id));ops.push(op);setPendM(ops);
+  if(JSON.stringify(ops).length>3500){toast('Pedido grande demais pra enviar sozinho: use "Copiar código da ficha".');render();return}
+  toast(room?'Pedido enviado. Ele entra assim que o anfitrião estiver com o app aberto.':'Pedido guardado. Mande o código da ficha pro anfitrião.');render();
+}
+const hostDone=new Set();let hq=Promise.resolve();
+function hostOuvir(p){
+  if(!canWrite||!db||p.isMe)return;const pr=p.presence||{};const mid=pr.mesa;
+  if(typeof mid!=='string'||!S.hosted.has(mid))return;
+  const who=p.by||(typeof pr.uid==='string'?pr.uid:null);if(!who||who===uid)return;
+  const key=p.peer+'|'+pr.v;if(hostDone.has(key))return;hostDone.add(key);
+  hq=hq.then(()=>hostAplicar(mid,who,pr)).catch(()=>{});
+}
+async function hostAplicar(mid,who,pr){
+  const base='mesas/'+mid,nk=String(pr.nick||'Jogador').slice(0,40);
+  const jr=db.doc(base+'/jogadores/'+sid(who));const js=await jr.get();
+  if(!js.exists||js.data().nick!==nk)await jr.set({uid:who,nick:nk,entrou:js.exists?js.data().entrou:Date.now()});
+  const ops=Array.isArray(pr.ops)?pr.ops.slice(0,12):[];
+  const ms=await db.doc(base).get();if(!ms.exists)return;const M=ms.data();
+  for(const o of ops){
+    if(o&&o.t==='edit'&&o.f&&M.fichasLiberadas){const fr=db.doc(base+'/fichas/'+sid(o.f.id));const fs=await fr.get();if(!fs.exists)continue;const f={...fs.data()};if(f.ownerId!==who)continue;const c=limpaFicha(o.f,who,M);await fr.set({...f,nome:c.nome,jogador:c.jogador,notas:c.notas,campos:c.campos,ultimaEdicao:String(o.f.e||'').slice(0,20)})}
+    if(o&&o.t==='ficha'&&o.f&&M.fichasLiberadas){const fr=db.doc(base+'/fichas/'+sid(o.f.id));if((await fr.get()).exists)continue;await fr.set(limpaFicha(o.f,who,M))}
+    if(o&&o.t==='unlock'){const fr=db.doc(base+'/fichas/'+sid(o.f));const fs=await fr.get();if(!fs.exists)continue;const f={...fs.data(),id:fs.id};if(f.ownerId!==who)continue;
+      const as=await db.doc(base+'/arvores/'+sid(o.a)).get();if(!as.exists)continue;const a={...as.data(),id:as.id};const n=(a.nos||[]).find(x=>x.id===o.n);if(!n||estado(a,n,f)!=='pode')continue;
+      delete f.id;f.skills=[...(f.skills||[]),a.id+':'+n.id];f.pontos=num(f.pontos)-num(n.custo,1);await fr.set(f)}
+  }
+}
+function limpaFicha(f,owner,M){
+  const at={};(M.atributos||[]).forEach(x=>{at[x.id]=Math.min(num(x.max,100),Math.max(0,num((f.attrs||{})[x.id])))});
+  return{id:sid(f.id),nome:String(f.nome||'Sem nome').slice(0,40),jogador:String(f.jogador||'').slice(0,40),notas:String(f.notas||'').slice(0,600),nivel:1,xp:0,pontos:num(M.pontosPorNivel,2),attrs:at,campos:limpaCampos(f.campos,M),skills:[],ownerId:owner,criado:Date.now()};
+}
+const TIPOS={texto:'Texto curto',longo:'Texto longo',numero:'Número',lista:'Lista de opções',barra:'Barra (valor / máximo)',check:'Sim ou não'};
+const liberada=()=>!!(S.mesa&&S.mesa.fichasLiberadas);
+function limpaCampos(c,M){const out={};for(const sec of (M.modeloFicha||[]))for(const k of (sec.campos||[])){const v=(c||{})[k.id];if(v==null)continue;
+  if(k.tipo==='longo')out[k.id]=String(v).slice(0,600);else if(k.tipo==='numero')out[k.id]=num(v);else if(k.tipo==='lista'){if((k.opcoes||[]).includes(v))out[k.id]=v}
+  else if(k.tipo==='barra')out[k.id]=Math.min(num(k.max,100),Math.max(0,num(v)));else if(k.tipo==='check')out[k.id]=!!v;else out[k.id]=String(v).slice(0,80)}return out}
+const codFicha=f=>'GRIM1:'+btoa(unescape(encodeURIComponent(JSON.stringify(f))));
+function lerCod(s){try{s=String(s).trim();if(!s.startsWith('GRIM1:'))return null;return JSON.parse(decodeURIComponent(escape(atob(s.slice(6)))))}catch{return null}}
+async function put(kind,obj){
+  const body=JSON.parse(JSON.stringify(obj));delete body._src;delete body._joined;
+  if(kind==='arvores'&&JSON.stringify(body).length>250000){toast('Árvore pesada demais: use menos imagens ou imagens menores.');return false}
+  if(S.src==='local'){const L=loc.all();const M=L.mesas[S.mesa.id];if(!M)return;if(kind==='mesa')M.info=body;else{M[kind]=M[kind]||{};M[kind][body.id]=body}loc.save(L);loadLocal(S.mesa.id);return true}
+  const path=kind==='mesa'?'mesas/'+body.id:'mesas/'+S.mesa.id+'/'+kind+'/'+body.id;
+  try{await db.doc(path).set(body);return true}catch(e){toast(errMsg(e));render();return false}
+}
+async function del(kind,id){
+  if(S.src==='local'){const L=loc.all();const M=L.mesas[S.mesa.id];if(M&&M[kind])delete M[kind][id];loc.save(L);loadLocal(S.mesa.id);return}
+  try{await db.doc('mesas/'+S.mesa.id+'/'+kind+'/'+id).delete()}catch(e){toast(errMsg(e))}
+}
+
+/* ---------- roles ---------- */
+const isHost=()=>S.src==='local'||(canWrite&&S.mesa&&S.mesa.hostId===uid);
+const myFichaId=()=>{const own=S.fichas.find(f=>f.ownerId&&f.ownerId===uid);return own?own.id:LS.get('rpgf.me.'+(S.mesa&&S.mesa.id),null)};
+const canPlay=f=>!!f&&(isHost()||f.ownerId===uid);
+function fixSel(){
+  if(!S.arvores.find(a=>a.id===S.arv))S.arv=S.arvores[0]?S.arvores[0].id:null;
+  if(S.ficha&&!S.fichas.find(f=>f.id===S.ficha))S.ficha=null;
+  if(!S.ficha&&!isHost()){const me=myFichaId();if(me&&S.fichas.find(f=>f.id===me))S.ficha=me}
+}
+function goHome(){stopSubs();if(room)room.presence({mesa:null,ops:null}).catch(()=>{});S.view='home';S.mesa=null;S.jogadores=[];render();refreshHome()}
+$('#goHome').onclick=goHome;
+
+/* ---------- template ---------- */
+function modelo(){
+  const n=(id,nome,desc,custo,nivel,req)=>({id,nome,desc,custo,nivel,req,sig:sigla(nome)});
+  return{
+    atributos:[{id:'for',nome:'Força',max:100},{id:'agi',nome:'Agilidade',max:100},{id:'int',nome:'Inteligência',max:100},{id:'vit',nome:'Vitalidade',max:100}],
+    sistemas:[
+      {id:rid(),nome:'Raças',itens:[{id:rid(),titulo:'Humano',texto:'Versátil. +5 em um atributo à escolha.',secreto:false},{id:rid(),titulo:'Elfo',texto:'+10 Agilidade, -5 Vitalidade.',secreto:false}]},
+      {id:rid(),nome:'Ranks',itens:[{id:rid(),titulo:'Rank E → S',texto:'Sobe de rank completando missões do rank atual.',secreto:false}]}
+    ],
+    arvore:{id:rid(),nome:'Guerreiro',desc:'Árvore de exemplo: troque à vontade.',nos:[
+      n('a','Golpe Firme','Ataque básico mais forte.',1,1,[]),
+      n('b','Postura de Defesa','Reduz o dano recebido no turno.',1,2,['a']),
+      n('c','Investida','Avança e golpeia de uma vez.',2,3,['a']),
+      n('d','Muralha','Protege um aliado próximo.',2,5,['b']),
+      n('e','Fúria','Dobra o dano por um turno.',3,6,['c']),
+      n('f','Lâmina Lendária','Golpe final que exige as duas linhas.',5,10,['d','e'])
+    ]}
+  };
+}
+
+/* ---------- views ---------- */
+const app=$('#app');
+function render(){
+  $('#cloudSt').textContent=me?(nick()||'Minha conta'):cloud==='wait'?'Conectando…':cloud==='on'?'Entrar':'Sem conexão';
+  if(S.view==='boot'){app.innerHTML='<div class="empty" style="margin:40px 16px">Carregando…</div>';return}
+  if(S.view==='login')return renderLogin();
+  if(S.view==='home')return renderHome();
+  renderMesa();
+}
+
+function renderHome(){
+  const cards=S.mesas.map((m,i)=>`<button class="mesa" data-open="${i}"><span class="row"><span class="tag ${m._src==='cloud'?'a':''}">${m._src==='cloud'?(m._joined?'Convidado':'Nuvem · anfitrião'):'Neste aparelho'}</span></span><h3>${esc(m.nome)}</h3><span class="mu sm">${esc(m.desc||'Sem descrição')}</span></button>`).join('');
+  app.innerHTML=`
+  <section class="hero"><div class="wrap">
+    <div><h1>Seu RPG, seus sistemas, suas árvores.</h1>
+    <p>Crie uma mesa, vire o anfitrião e chame os jogadores com um código. Monte atributos, sistemas, fichas e árvores de habilidades para eles upar.</p>
+    <div class="row"><button class="btn p" id="nova">Criar RPG</button><button class="btn g" id="entrar">Entrar com código</button></div></div>
+    ${heroArt()}
+  </div></section>
+  <section class="sec"><div class="wrap"><h2>Minhas mesas</h2>
+    ${S.mesas.length?`<div class="grid">${cards}</div>`:`<div class="empty">${S.loading?'Carregando suas mesas…':'Nenhuma mesa ainda. Toque em <b>Criar RPG</b> para começar.'}</div>`}
+  </div></section>`;
+  $('#nova').onclick=novaMesa;$('#entrar').onclick=entrar;
+  app.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openMesa(S.mesas[+b.dataset.open]));
+}
+function heroArt(){
+  const P=[[200,30],[110,110],[290,110],[60,200],[160,200],[290,200],[200,280]];
+  const E=[[0,1],[0,2],[1,3],[1,4],[2,5],[4,6],[5,6]];const on=[0,1,2,4];
+  return `<svg class="art" viewBox="0 0 400 310" aria-hidden="true">${E.map(([a,b])=>`<path d="M${P[a][0]} ${P[a][1]}L${P[b][0]} ${P[b][1]}" stroke="${on.includes(a)&&on.includes(b)?'#3fd8cb':'#33404c'}" stroke-width="4"/>`).join('')}${P.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="22" fill="${on.includes(i)?'#3fd8cb':'#1d252e'}" stroke="${on.includes(i)?'#3fd8cb':'#3a4652'}" stroke-width="4"/>`).join('')}<circle cx="290" cy="200" r="30" fill="none" stroke="#3fd8cb" stroke-width="2" opacity=".6"/></svg>`;
+}
+
+function novaMesa(){
+  const nuvem=db&&canWrite;
+  sheet(`<h2>Criar RPG</h2><p class="mu sm">Você será o anfitrião desta mesa.</p>
+  <label for="nNome">Nome do RPG</label><input id="nNome" maxlength="60" placeholder="Ex.: Crônicas de Aether">
+  <label for="nDesc">Descrição</label><textarea id="nDesc" maxlength="400" placeholder="Do que se trata a história?"></textarea>
+  <label class="ck"><input type="checkbox" id="nMod" checked> Começar com um modelo (atributos, raças, ranks e uma árvore de exemplo)</label>
+  ${nuvem?`<label for="nOnde">Onde salvar</label><select id="nOnde"><option value="cloud">Na nuvem (jogadores entram pelo código)</option><option value="local">Só neste aparelho</option></select>`:`<p class="mu sm">${db?'Esta mesa fica salva neste aparelho: na sua conta só o dono deste app grava na nuvem.':'Sem conexão com a nuvem: a mesa fica salva neste aparelho.'}</p>`}
+  <div class="acts"><button class="btn g" data-close>Cancelar</button><button class="btn p" id="nOk">Criar mesa</button></div>`);
+  $('#nOk').onclick=async()=>{
+    const nome=$('#nNome').value.trim();if(!nome)return toast('Dê um nome ao RPG.');
+    const onde=nuvem?$('#nOnde').value:'local';
+    const m={id:rid(),nome,desc:$('#nDesc').value.trim(),codigo:rid(6).toUpperCase(),hostId:uid,criado:Date.now(),pontosPorNivel:2,moeda:'Pontos',atributos:[],sistemas:[]};
+    let arv=null;if($('#nMod').checked){const t=modelo();m.atributos=t.atributos;m.sistemas=t.sistemas;arv=t.arvore}
+    $('#nOk').disabled=true;
+    if(onde==='local'){const L=loc.all();L.mesas[m.id]={info:m,arvores:arv?{[arv.id]:arv}:{},fichas:{}};loc.save(L)}
+    else{S.hosted.add(m.id);try{await db.doc('mesas/'+m.id).set(m);if(arv)await db.doc('mesas/'+m.id+'/arvores/'+arv.id).set(arv)}catch(e){$('#nOk').disabled=false;return toast(errMsg(e))}}
+    closeSheet();openMesa({...m,_src:onde});refreshHome();
+  };
+}
+function entrar(){
+  sheet(`<h2>Entrar com código</h2><p class="mu sm">Peça o código de 6 letras ao anfitrião.</p>
+  <label for="cNk">Seu nome de jogador</label><input id="cNk" maxlength="30" value="${esc(nick())}" placeholder="Como o anfitrião vai te ver">
+  <label for="cIn">Código</label><input id="cIn" maxlength="6" autocomplete="off" style="text-transform:uppercase;font-family:var(--hd);font-size:22px;letter-spacing:4px">
+  <div class="acts"><button class="btn g" data-close>Cancelar</button><button class="btn p" id="cOk">Entrar</button></div>`);
+  $('#cOk').onclick=async()=>{
+    const nk=$('#cNk').value.trim();if(!nk)return toast('Coloque seu nome de jogador.');LS.set('rpgf.nick',nk);
+    const c=$('#cIn').value.trim().toUpperCase();if(c.length<6)return toast('O código tem 6 caracteres.');
+    if(!db)return toast('Sem conexão com a nuvem agora.');
+    try{const q=await db.collection('mesas').where('codigo','==',c).limit(1).get();
+      if(q.empty)return toast('Nenhuma mesa com esse código.');
+      const d=q.docs[0];const j=LS.get('rpgf.joined',[]);if(!j.includes(d.id)){j.push(d.id);LS.set('rpgf.joined',j)}salvaJoined();
+      closeSheet();openMesa({...d.data(),id:d.id,_src:'cloud',_joined:true});
+    }catch{toast('Não deu para buscar agora.')}
+  };
+}
+
+function renderMesa(){
+  const m=S.mesa;if(!m)return;
+  const tabs=[['geral','Mesa'],['arvores','Árvores'],['fichas','Fichas'],['jogadores','Jogadores'],['sistemas','Sistemas']];
+  app.innerHTML=`<section class="mhead"><div class="wrap">
+    <div class="row"><span class="tag a">${isHost()?'Você é o anfitrião':'Jogador'}</span><span class="tag">${S.src==='local'?'Neste aparelho':'Nuvem'}</span></div>
+    <h1 style="margin-top:10px">${esc(m.nome)}</h1>
+    <nav class="tabs">${tabs.map(([k,t])=>`<button data-tab="${k}" aria-current="${S.tab===k}">${t}</button>`).join('')}</nav>
+  </div></section><section class="sec"><div class="wrap" id="tb"></div></section>`;
+  app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;render();scrollTo(0,0)});
+  ({geral:tabGeral,arvores:tabArvores,fichas:tabFichas,jogadores:tabJogadores,sistemas:tabSistemas})[S.tab]();
+}
+
+/* ----- Mesa tab ----- */
+function tabGeral(){
+  const m=S.mesa,h=isHost(),me=myFichaId();
+  const nos=S.arvores.reduce((s,a)=>s+(a.nos||[]).length,0);
+  $('#tb').innerHTML=`
+  <p style="max-width:60ch;margin-top:0">${esc(m.desc||'Sem descrição.')}</p>
+  <div class="stats"><div><b>${S.fichas.length}</b><span class="mu sm">fichas</span></div><div><b>${S.arvores.length}</b><span class="mu sm">árvores · ${nos} habilidades</span></div><div><b>${(m.sistemas||[]).length}</b><span class="mu sm">sistemas</span></div></div>
+  ${S.src==='cloud'?`<div class="card" style="margin-top:14px"><span class="mu sm">Código da mesa para os jogadores</span><div class="row" style="justify-content:space-between"><span class="code">${esc(m.codigo)}</span><button class="btn g" id="cp">Copiar</button></div></div>`:`<div class="card mu sm" style="margin-top:14px">Esta mesa está só neste aparelho, então não tem código de convite.</div>`}
+  ${!h&&S.fichas.length?`<div class="card" style="margin-top:14px"><label for="meSel" style="margin-top:0">Qual ficha é a sua?</label><select id="meSel"><option value="">— escolher —</option>${S.fichas.map(f=>`<option value="${esc(f.id)}" ${f.id===me?'selected':''}>${esc(f.nome)}</option>`).join('')}</select><p class="mu sm" style="margin-bottom:0">Assim a árvore já abre mostrando o seu progresso.</p></div>`:''}
+  ${!h&&S.src==='cloud'&&!S.fichas.some(f=>f.ownerId===uid)&&!pendM().some(o=>o.t==='ficha')&&liberada()?`<button class="btn p" id="minha" style="margin-top:14px">Criar minha ficha</button>`:''}
+  <h2 style="font-size:22px;margin:26px 0 10px">Atributos</h2>
+  ${(m.atributos||[]).length?`<div class="row">${m.atributos.map(a=>`<span class="tag">${esc(a.nome)} · máx ${esc(a.max)}</span>`).join('')}</div>`:'<p class="mu">Nenhum atributo definido.</p>'}
+  <p class="mu sm">Cada nível dá <b>${esc(m.pontosPorNivel??2)}</b> ${esc(m.moeda||'Pontos')} de habilidade.</p>
+  ${h?`<div class="acts" style="max-width:640px"><button class="btn" id="edM">Editar mesa e atributos</button><button class="btn d" id="dlM">Apagar mesa</button></div>`:''}`;
+  const cp=$('#cp');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(m.codigo);toast('Código copiado.')}catch{toast('Copie à mão: '+m.codigo)}};
+  const ms=$('#meSel');if(ms)ms.onchange=()=>{LS.set('rpgf.me.'+m.id,ms.value||null);S.ficha=ms.value||null;toast('Ficha escolhida.')};
+  const mn=$('#minha');if(mn)mn.onclick=()=>editFicha(null,true);
+  if(h){$('#edM').onclick=editMesa;$('#dlM').onclick=apagarMesa}
+}
+function editMesa(){
+  const m=S.mesa;let at=(m.atributos||[]).map(a=>({...a}));
+  const rows=()=>at.map((a,i)=>`<div class="ed"><input data-an="${i}" value="${esc(a.nome)}" aria-label="Nome do atributo"><input data-am="${i}" type="number" min="1" value="${esc(a.max)}" aria-label="Máximo"><button class="btn g" data-ad="${i}" aria-label="Remover">×</button></div>`).join('');
+  sheet(`<h2>Editar mesa</h2>
+  <label for="eN">Nome</label><input id="eN" maxlength="60" value="${esc(m.nome)}">
+  <label for="eD">Descrição</label><textarea id="eD" maxlength="400">${esc(m.desc)}</textarea>
+  <div class="two"><div><label for="eP">Pontos por nível</label><input id="eP" type="number" min="0" value="${esc(m.pontosPorNivel??2)}"></div><div><label for="eM">Nome dos pontos</label><input id="eM" maxlength="20" value="${esc(m.moeda||'Pontos')}"></div></div>
+  <label>Atributos (nome e valor máximo)</label><div id="atL">${rows()}</div><button class="btn g" id="atA">+ Atributo</button>
+  <div class="acts"><button class="btn g" data-close>Cancelar</button><button class="btn p" id="eOk">Salvar</button></div>`);
+  const sync=()=>{at=at.map((a,i)=>({...a,nome:$(`[data-an="${i}"]`).value,max:num($(`[data-am="${i}"]`).value,100)}))};
+  const bind=()=>{document.querySelectorAll('[data-ad]').forEach(b=>b.onclick=()=>{sync();at.splice(+b.dataset.ad,1);$('#atL').innerHTML=rows();bind()})};bind();
+  $('#atA').onclick=()=>{sync();at.push({id:rid(6),nome:'',max:100});$('#atL').innerHTML=rows();bind()};
+  $('#eOk').onclick=async()=>{sync();const nome=$('#eN').value.trim();if(!nome)return toast('A mesa precisa de nome.');
+    await put('mesa',{...m,nome,desc:$('#eD').value.trim(),pontosPorNivel:num($('#eP').value,2),moeda:$('#eM').value.trim()||'Pontos',atributos:at.filter(a=>a.nome.trim())});closeSheet()};
+}
+async function apagarMesa(){
+  if(!await ask('Apagar "'+S.mesa.nome+'" com todas as fichas e árvores? Não tem volta.','Apagar mesa'))return;
+  const id=S.mesa.id;
+  if(S.src==='local'){const L=loc.all();delete L.mesas[id];loc.save(L)}
+  else{stopSubs();try{for(const f of S.fichas)await db.doc('mesas/'+id+'/fichas/'+f.id).delete();for(const a of S.arvores)await db.doc('mesas/'+id+'/arvores/'+a.id).delete();await db.doc('mesas/'+id).delete()}catch(e){toast(errMsg(e))}}
+  toast('Mesa apagada.');goHome();
+}
+
+/* ----- Árvores tab ----- */
+function depthMap(nos){
+  const by=Object.fromEntries(nos.map(n=>[n.id,n])),d={};
+  const f=(id,seen=new Set())=>{if(d[id]!=null)return d[id];if(seen.has(id))return 0;seen.add(id);const n=by[id];const r=(n.req||[]).filter(x=>by[x]);d[id]=r.length?1+Math.max(...r.map(x=>f(x,seen))):0;return d[id]};
+  nos.forEach(n=>f(n.id));return d;
+}
+function descend(nos,id){const out=new Set();let add=true;while(add){add=false;for(const n of nos)if(!out.has(n.id)&&(n.req||[]).some(r=>r===id||out.has(r))){out.add(n.id);add=true}}return out}
+function estado(a,n,f){
+  if(!f)return'neutro';const has=f.skills||[];
+  if(has.includes(a.id+':'+n.id))return'on';
+  if(!(n.req||[]).every(r=>has.includes(a.id+':'+r)))return'off';
+  if(num(f.nivel,1)<num(n.nivel,1))return'nivel';
+  return num(f.pontos)>=num(n.custo,1)?'pode':'caro';
+}
+function tabArvores(){
+  const h=isHost(),a=S.arvores.find(x=>x.id===S.arv),f=S.fichas.find(x=>x.id===S.ficha);
+  const moeda=S.mesa.moeda||'Pontos';
+  $('#tb').innerHTML=`
+  <div class="chips">${S.arvores.map(x=>`<button class="chip" data-arv="${esc(x.id)}" aria-pressed="${x.id===S.arv}">${esc(x.nome)}</button>`).join('')}${h?'<button class="chip" id="nArv">+ Nova árvore</button>':''}</div>
+  ${!a?`<div class="empty" style="margin-top:14px">${h?'Crie a primeira árvore de habilidades.':'O anfitrião ainda não criou árvores.'}</div>`:`
+  <div class="row" style="margin-top:14px;justify-content:space-between">
+    <div style="flex:1 1 240px"><label for="fSel" style="margin-top:0">Ver progresso da ficha</label><select id="fSel"><option value="">${h?'Nenhuma (modo edição)':'— escolher ficha —'}</option>${S.fichas.map(x=>`<option value="${esc(x.id)}" ${x.id===S.ficha?'selected':''}>${esc(x.nome)} · nv ${esc(x.nivel??1)}</option>`).join('')}</select></div>
+    ${f?`<div style="text-align:end"><span class="mu sm">${esc(moeda)} livres</span><div class="pts" id="ptsN">${esc(num(f.pontos))}</div></div>`:''}
+  </div>
+  ${okImg(a.capa)?`<img class="cover" src="${esc(a.capa)}" alt="">`:''}
+  ${a.desc?`<p class="mu sm" style="margin:10px 0 0">${esc(a.desc)}</p>`:''}
+  <div class="tree" id="tree"></div>
+  <div class="legend">${f?'<span><i style="background:var(--ac);border-color:var(--ac)"></i>Desbloqueada</span><span><i style="border-color:var(--ac)"></i>Pode desbloquear</span><span><i style="opacity:.5"></i>Bloqueada</span>':'<span>Toque numa habilidade para ver os detalhes'+(h?' ou editar':'')+'.</span>'}</div>
+  ${h?`<div class="acts" style="max-width:640px"><button class="btn p" id="nNo">+ Habilidade</button><button class="btn" id="eArv">Editar árvore</button><button class="btn d" id="dArv">Apagar árvore</button></div>`:''}`}`;
+  document.querySelectorAll('[data-arv]').forEach(b=>b.onclick=()=>{S.arv=b.dataset.arv;render()});
+  const na=$('#nArv');if(na)na.onclick=()=>editArvore(null);
+  if(!a)return;
+  $('#fSel').onchange=e=>{S.ficha=e.target.value||null;if(!h&&S.ficha)LS.set('rpgf.me.'+S.mesa.id,S.ficha);render()};
+  drawTree(a,f);
+  if(h){$('#nNo').onclick=()=>editNo(a,null);$('#eArv').onclick=()=>editArvore(a);$('#dArv').onclick=async()=>{if(await ask('Apagar a árvore "'+a.nome+'"?','Apagar'))del('arvores',a.id)}}
+}
+function drawTree(a,f){
+  const nos=a.nos||[],el=$('#tree');
+  if(!nos.length){el.innerHTML='<div class="empty" style="border:0">Árvore vazia.</div>';return}
+  const d=depthMap(nos),rows=[];nos.forEach(n=>{(rows[d[n.id]]=rows[d[n.id]]||[]).push(n)});
+  const RH=132,TOP=24,H=TOP+rows.length*RH,pos={};
+  rows.forEach((r,y)=>r.forEach((n,i)=>pos[n.id]={x:(i+1)/(r.length+1)*100,y:TOP+y*RH+31}));
+  const has=f?f.skills||[]:[];
+  const lines=nos.flatMap(n=>(n.req||[]).filter(r=>pos[r]).map(r=>{const A=pos[r],B=pos[n.id],m=(A.y+B.y)/2;const on=has.includes(a.id+':'+r)&&has.includes(a.id+':'+n.id);return`<path class="${on?'on':''}" vector-effect="non-scaling-stroke" d="M${A.x} ${A.y}C${A.x} ${m} ${B.x} ${m} ${B.x} ${B.y}"/>`})).join('');
+  el.style.height=H+'px';
+  el.innerHTML=`<svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" style="height:${H}px">${lines}</svg>`+nos.map(n=>{const p=pos[n.id],st=estado(a,n,f);return`<button class="nd ${st}" data-no="${esc(n.id)}" style="left:${p.x}%;top:${p.y-31}px"><span class="o">${okImg(n.img)?`<img src="${esc(n.img)}" alt="">`:esc((n.sig||sigla(n.nome)).slice(0,3))}</span><span class="t">${esc(n.nome)}</span><span class="c">${esc(num(n.custo,1))} pt · nv ${esc(num(n.nivel,1))}</span></button>`}).join('');
+  el.querySelectorAll('[data-no]').forEach(b=>b.onclick=()=>verNo(a,b.dataset.no));
+}
+function verNo(a,id){
+  const n=(a.nos||[]).find(x=>x.id===id);if(!n)return;
+  const f=S.fichas.find(x=>x.id===S.ficha),st=estado(a,n,f),h=isHost();
+  const nome=r=>{const x=(a.nos||[]).find(y=>y.id===r);return x?x.nome:'?'};
+  const msg={on:'Desbloqueada nesta ficha.',pode:'Pronta para desbloquear.',off:'Precisa das habilidades anteriores.',nivel:'Precisa de nível '+num(n.nivel,1)+'.',caro:'Faltam pontos.'}[st]||'';
+  const pedido=f&&pendM().some(o=>o.t==='unlock'&&o.f===f.id&&o.a===a.id&&o.n===n.id);
+  sheet(`${okImg(n.img)?`<img src="${esc(n.img)}" alt="" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--ac);display:block;margin-bottom:12px">`:''}<h2>${esc(n.nome)}</h2><p>${esc(n.desc||'Sem descrição.')}</p>
+  <div class="row"><span class="tag a">Custo ${esc(num(n.custo,1))}</span><span class="tag">Nível mínimo ${esc(num(n.nivel,1))}</span></div>
+  ${(n.req||[]).length?`<p class="sm mu">Requer: ${n.req.map(r=>esc(nome(r))).join(', ')}</p>`:'<p class="sm mu">Habilidade inicial, sem requisito.</p>'}
+  ${f?`<p class="sm"><b>${esc(f.nome)}:</b> ${esc(msg)}</p>`:''}
+  <div class="acts">
+    ${f&&canPlay(f)&&st==='pode'?(pedido?'<button class="btn" disabled>Pedido enviado, aguardando anfitrião</button>':'<button class="btn p" id="up">Desbloquear</button>'):''}
+    ${f&&h&&st==='on'?'<button class="btn d" id="rm">Remover e devolver pontos</button>':''}
+    ${h?'<button class="btn" id="fi">+ Habilidade depois desta</button><button class="btn" id="ed">Editar</button><button class="btn d" id="dl">Apagar</button>':''}
+    ${!f&&!h?'<button class="btn g" data-close>Fechar</button>':''}
+  </div>
+  ${f&&!canPlay(f)&&st==='pode'?'<p class="mu sm">Essa ficha não é sua: só o dono dela ou o anfitrião desbloqueiam.</p>':''}`);
+  const up=$('#up');if(up)up.onclick=async()=>{if(!h&&!canWrite){closeSheet();enviar({t:'unlock',f:f.id,a:a.id,n:n.id});return}up.disabled=true;const nf={...f,skills:[...(f.skills||[]),a.id+':'+n.id],pontos:num(f.pontos)-num(n.custo,1)};if(await put('fichas',nf)){closeSheet();toast(n.nome+' desbloqueada!')}else up.disabled=false};
+  const rm=$('#rm');if(rm)rm.onclick=async()=>{const ds=descend(a.nos,n.id);const tira=[n.id,...ds].filter(x=>(f.skills||[]).includes(a.id+':'+x));const dev=tira.reduce((s,x)=>s+num(((a.nos||[]).find(y=>y.id===x)||{}).custo,1),0);
+    await put('fichas',{...f,skills:(f.skills||[]).filter(k=>!tira.map(x=>a.id+':'+x).includes(k)),pontos:num(f.pontos)+dev});closeSheet();toast('Devolvidos '+dev+' pontos.')};
+  if(h){$('#fi').onclick=()=>editNo(a,null,n.id);$('#ed').onclick=()=>editNo(a,n);
+    $('#dl').onclick=async()=>{if(!await ask('Apagar a habilidade "'+n.nome+'"?','Apagar'))return;await put('arvores',{...a,nos:a.nos.filter(x=>x.id!==n.id).map(x=>({...x,req:(x.req||[]).filter(r=>r!==n.id)}))})}}
+}
+function editArvore(a){
+  sheet(`<h2>${a?'Editar árvore':'Nova árvore'}</h2>
+  <label for="aN">Nome</label><input id="aN" maxlength="40" value="${esc(a?a.nome:'')}" placeholder="Ex.: Mago de Fogo, Classe Ladino…">
+  <label for="aD">Descrição</label><textarea id="aD" maxlength="300">${esc(a?a.desc:'')}</textarea>
+  ${pickHTML('Imagem de capa da árvore',a&&a.capa,true)}
+  <div class="acts"><button class="btn g" data-close>Cancelar</button><button class="btn p" id="aOk">Salvar</button></div>`);
+  const img=pickBind(a&&a.capa,480,false);
+  $('#aOk').onclick=async()=>{const nome=$('#aN').value.trim();if(!nome)return toast('Dê um nome à árvore.');const obj=a?{...a,nome,desc:$('#aD').value.trim()}:{id:rid(),nome,desc:$('#aD').value.trim(),nos:[]};if(img())obj.capa=img();else delete obj.capa;S.arv=obj.id;await put('arvores',obj);closeSheet();render()};
+}
+function editNo(a,n,pai){
+  const nos=a.nos||[],bloq=n?descend(nos,n.id):new Set();
+  const opts=nos.filter(x=>(!n||x.id!==n.id)&&!bloq.has(x.id));
+  const req=n?(n.req||[]):pai?[pai]:[];
+  sheet(`<h2>${n?'Editar habilidade':'Nova habilidade'}</h2>
+  <label for="kN">Nome</label><input id="kN" maxlength="40" value="${esc(n?n.nome:'')}">
+  <label for="kD">Descrição / efeito</label><textarea id="kD" maxlength="500">${esc(n?n.desc:'')}</textarea>
+  <div class="two"><div><label for="kC">Custo em pontos</label><input id="kC" type="number" min="0" value="${esc(n?num(n.custo,1):1)}"></div><div><label for="kL">Nível mínimo</label><input id="kL" type="number" min="1" value="${esc(n?num(n.nivel,1):1)}"></div></div>
+  ${pickHTML('Imagem da habilidade (aparece no círculo)',n&&n.img,false)}
+  <label for="kS">Sigla no círculo, se não tiver imagem (até 3 letras)</label><input id="kS" maxlength="3" value="${esc(n?n.sig||'':'')}" placeholder="Automática">
+  <label>Requisitos (precisa ter antes)</label>${opts.length?opts.map(x=>`<label class="ck"><input type="checkbox" value="${esc(x.id)}" data-rq ${req.includes(x.id)?'checked':''}>${esc(x.nome)}</label>`).join(''):'<p class="mu sm">Nenhuma outra habilidade ainda: esta será inicial.</p>'}
+  <div class="acts"><button class="btn g" data-close>Cancelar</button><button class="btn p" id="kOk">Salvar</button></div>`);
+  const img=pickBind(n&&n.img,96,true);
+  $('#kOk').onclick=async()=>{const nome=$('#kN').value.trim();if(!nome)return toast('Dê um nome à habilidade.');
+    const obj={id:n?n.id:rid(8),nome,desc:$('#kD').value.trim(),custo:Math.max(0,num($('#kC').value,1)),nivel:Math.max(1,num($('#kL').value,1)),sig:$('#kS').value.trim().toUpperCase()||sigla(nome),req:[...document.querySelectorAll('[data-rq]:checked')].map(c=>c.value)};
+    if(img())obj.img=img();
+    await put('arvores',{...a,nos:n?nos.map(x=>x.id===n.id?obj:x):[...nos,obj]});closeSheet()};
+}
+
+function pickHTML(rot,atual,larga){
+  return `<label>${esc(rot)}</label><div class="imgpick"><img id="pkV" class="${larga?'w':''}" alt="" ${okImg(atual)?`src="${esc(atual)}"`:'hidden'}><label class="btn g" style="margin:0;display:inline-flex;align-items:center;color:var(--ink)">Escolher imagem<input type="file" id="pkF" accept="image/*" hidden></label><button class="btn g" id="pkX" ${okImg(atual)?'':'hidden'}>Tirar imagem</button></div>`;
+}
+function pickBind(atual,lado,quad){
+  let v=okImg(atual)?atual:null;const V=$('#pkV'),X=$('#pkX');
+  $('#pkF').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{v=await encolher(f,lado,quad);V.src=v;V.hidden=false;X.hidden=false}catch{toast('Não consegui abrir essa imagem.')}};
+  X.onclick=()=>{v=null;V.hidden=true;X.hidden=true};
+  return()=>v;
+}
+
+/* ----- Jogadores tab ----- */
+function tabJogadores(){
+  const h=isHost(),on=new Set();
+  S.jogadores.forEach(j=>{if(Date.now()-num(j.visto)<600000)on.add(j.uid)});
+  let lista;
+  if(S.src==='local')lista=[...new Set(S.fichas.map(f=>f.jogador).filter(Boolean))].map(n=>({nick:n,local:true}));
+  else lista=S.jogadores.slice().sort((a,b)=>num(a.entrou)-num(b.entrou));
+  const fichasDe=j=>S.fichas.filter(f=>j.local?f.jogador===j.nick:f.ownerId===j.uid);
+  const dt=t=>{try{return new Date(t).toLocaleDateString('pt-BR')}catch{return''}};
+  $('#tb').innerHTML=`<p class="mu" style="margin-top:0;max-width:62ch">${S.src==='local'?'Jogadores tirados das fichas desta mesa.':'Todo mundo que entrou nesta mesa com o código.'}</p>
+  <div class="card" style="margin-bottom:10px"><div class="row" style="justify-content:space-between"><b>Anfitrião</b><span class="tag a">${S.mesa.hostId===uid||S.src==='local'?'Você':'Dono da mesa'}</span></div></div>
+  ${lista.length?`<div class="list">${lista.map(j=>{const fs=fichasDe(j);return`<div class="item"><div class="row" style="justify-content:space-between"><h3><span class="dot ${on.has(j.uid)?'on':''}"></span>${esc(j.nick||'Jogador')}${j.uid===uid?' (você)':''}</h3>${h&&!j.local?`<button class="btn g" data-rmj="${esc(j.id)}" style="min-height:36px;padding:4px 12px">Remover</button>`:''}</div>
+    <span class="mu sm">${j.local?'':(on.has(j.uid)?'Ativo agora · ':'')+'Entrou em '+esc(dt(j.entrou))+' · '}${fs.length?'Ficha: '+fs.map(f=>esc(f.nome)+' (nv '+esc(num(f.nivel,1))+')').join(', '):'Sem ficha ainda'}</span></div>`}).join('')}</div>`:`<div class="empty">Ninguém entrou ainda.${S.src==='cloud'?' Passe o código <b>'+esc(S.mesa.codigo)+'</b> pros jogadores.':''}</div>`}`;
+  document.querySelectorAll('[data-rmj]').forEach(b=>b.onclick=async()=>{const j=S.jogadores.find(x=>x.id===b.dataset.rmj);if(j&&await ask('Tirar '+(j.nick||'este jogador')+' da lista? A ficha dele continua.','Remover'))del('jogadores',j.id)});
+}
+
+/* ----- Fichas tab ----- */
+function tabFichas(){
+  const h=isHost(),at=S.mesa.atributos||[],me=myFichaId(),lib=liberada();
+  const minhaPend=pendM().find(o=>o.t==='ficha');
+  const podeCriar=!h&&S.src==='cloud'&&lib&&!S.fichas.some(f=>f.ownerId===uid)&&!minhaPend;
+  $('#tb').innerHTML=`
+  ${h?`<div class="card" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><div><b>Modelo da ficha</b><div class="mu sm">${(S.mesa.modeloFicha||[]).length} áreas extras · ${(S.mesa.modeloFicha||[]).reduce((n,x)=>n+(x.campos||[]).length,0)} campos</div></div><button class="btn" id="mdl">Editar modelo</button></div>
+    ${S.src==='cloud'?`<div class="row" style="justify-content:space-between;border-top:1px solid var(--ln);margin-top:12px;padding-top:12px"><div><b>Fichas dos jogadores</b><div class="sm" style="color:${lib?'var(--ac)':'var(--hot)'}">${lib?'Liberadas: jogadores podem criar e editar':'Trancadas: ninguém cria nem edita'}</div></div><button class="btn ${lib?'d':'p'}" id="lock">${lib?'Trancar':'Liberar'}</button></div>`:''}</div>`:''}
+  ${!h&&S.src==='cloud'&&!lib?`<div class="card" style="margin-bottom:14px;border-color:var(--hot)"><b>Fichas trancadas</b><p class="mu sm" style="margin:4px 0 0">O anfitrião ainda não liberou a criação e a edição de fichas. Assim que ele liberar, o botão aparece aqui.</p></div>`:''}
+  <div class="row" style="margin-bottom:14px">${h?'<button class="btn p" id="nF">+ Nova ficha</button>':''}${h&&S.src==='cloud'?'<button class="btn g" id="imp">Importar por código</button>':''}${podeCriar?'<button class="btn p" id="nMinha">+ Criar minha ficha</button>':''}</div>
+  ${minhaPend?`<div class="card" style="margin-bottom:14px;border-color:var(--ac)"><div class="row" style="justify-content:space-between"><h3 style="font-size:19px">${esc(minhaPend.f.nome)}</h3><span class="tag a">Aguardando anfitrião</span></div><p class="mu sm">Sua ficha entra na mesa assim que o anfitrião estiver com o app aberto. Se demorar, mande o código pra ele importar.</p><div class="row"><button class="btn" id="cpF">Copiar código da ficha</button><button class="btn g" id="cxF">Cancelar pedido</button></div></div>`:''}
+  ${S.fichas.length?`<div class="list">${S.fichas.map(f=>`<button class="item" data-f="${esc(f.id)}"><div class="row" style="justify-content:space-between"><h3>${esc(f.nome)}</h3><span class="tag a">Nível ${esc(num(f.nivel,1))}</span></div><span class="mu sm">${esc(f.jogador||'Sem jogador')}${f.id===me?' · sua ficha':''} · ${esc(num(f.pontos))} ${esc(S.mesa.moeda||'Pontos')} · ${(f.skills||[]).length} habilidades</span>${at.length?`<div style="display:grid;gap:5px;margin-top:10px">${at.slice(0,4).map(x=>{const v=num((f.attrs||{})[x.id]);return`<div class="row sm" style="gap:8px;flex-wrap:nowrap"><span style="width:7.5em;flex:none" class="mu">${esc(x.nome)}</span><div class="bar" style="flex:1"><i style="width:${Math.min(100,v/num(x.max,100)*100)}%"></i></div><b style="width:3em;text-align:end">${esc(v)}</b></div>`}).join('')}</div>`:''}</button>`).join('')}</div>`:`<div class="empty">${h?'Crie fichas ou libere pra os jogadores criarem as deles.':'Nenhuma ficha ainda.'}</div>`}`;
+  const on=(id,fn)=>{const e=$('#'+id);if(e)e.onclick=fn};
+  on('nF',()=>editFicha(null));on('nMinha',()=>editFicha(null,true));on('imp',importar);on('mdl',editModelo);
+  on('lock',async()=>{await put('mesa',{...S.mesa,fichasLiberadas:!lib});toast(lib?'Fichas trancadas.':'Fichas liberadas pros jogadores.')});
+  on('cpF',async()=>{const c=codFicha({...minhaPend.f,ownerId:uid});try{await navigator.clipboard.writeText(c);toast('Código copiado. Mande pro anfitrião.')}catch{sheet(`<h2>Código da ficha</h2><textarea readonly style="min-height:120px">${esc(c)}</textarea>`)}});
+  on('cxF',()=>{setPendM(pendM().filter(o=>o.t!=='ficha'));render()});
+  document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>verFicha(b.dataset.f));
+}
+function importar(){
+  sheet(`<h2>Importar ficha</h2><p class="mu sm">Cole o código que o jogador te mandou (começa com GRIM1:).</p><textarea id="icd" style="min-height:120px"></textarea><div class="acts"><button class="btn g" data-close>Cancelar</button><button class="btn p" id="iok">Importar</button></div>`);
+  $('#iok').onclick=async()=>{const f=lerCod($('#icd').value);if(!f||!f.nome)return toast('Código inválido.');
+    const ex=S.fichas.find(x=>x.id===sid(f.id));const nf=limpaFicha(f,typeof f.ownerId==='string'?f.ownerId:null,S.mesa);if(!nf.ownerId)delete nf.ownerId;
+    const fin=ex?{...ex,nome:nf.nome,jogador:nf.jogador,notas:nf.notas,campos:nf.campos}:nf;
+    if(await put('fichas',fin)){closeSheet();toast('Ficha de '+nf.nome+(ex?' atualizada.':' importada.'))}};
+}
+function campoInput(k,v){
+  const id='cf_'+esc(k.id),d=`data-cf="${esc(k.id)}"`,L=`<label for="${id}">${esc(k.nome)}${k.tipo==='barra'?' (máx '+esc(k.max)+')':''}</label>`;
+  if(k.tipo==='longo')return L+`<textarea id="${id}" ${d} maxlength="600">${esc(v??'')}</textarea>`;
+  if(k.tipo==='numero')return L+`<input id="${id}" ${d} type="number" value="${esc(v??'')}">`;
+  if(k.tipo==='barra')return L+`<input id="${id}" ${d} type="number" min="0" max="${esc(k.max)}" value="${esc(v??0)}">`;
+  if(k.tipo==='lista')return L+`<select id="${id}" ${d}><option value="">—</option>${(k.opcoes||[]).map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+  if(k.tipo==='check')return`<label class="ck"><input type="checkbox" ${d} ${v?'checked':''}>${esc(k.nome)}</label>`;
+  return L+`<input id="${id}" ${d} maxlength="80" value="${esc(v??'')}">`;
+}
+const camposHTML=f=>(S.mesa.modeloFicha||[]).map(sec=>`<h3 style="margin:20px 0 0;font-size:18px">${esc(sec.nome)}</h3>${(sec.campos||[]).map(k=>campoInput(k,((f&&f.campos)||{})[k.id])).join('')||'<p class="mu sm">Sem campos.</p>'}`).join('');
+function lerCampos(){const o={};$('#shb').querySelectorAll('[data-cf]').forEach(i=>{o[i.dataset.cf]=i.type==='checkbox'?i.checked:i.value});return limpaCampos(o,S.mesa)}
+function camposVer(f){return(S.mesa.modeloFicha||[]).map(sec=>{const rows=(sec.campos||[]).map(k=>{const v=(f.campos||{})[k.id];
+  if(k.tipo==='barra'){const n=num(v);return`<div class="row sm" style="gap:8px;flex-wrap:nowrap;margin:5px 0"><span style="width:7.5em;flex:none">${esc(k.nome)}</span><div class="bar" style="flex:1"><i style="width:${Math.min(100,n/num(k.max,100)*100)}%"></i></div><b style="width:4.5em;text-align:end">${esc(n)}/${esc(k.max)}</b></div>`}
+  const t=k.tipo==='check'?(v?'Sim':'Não'):(v===''||v==null?'—':v);return`<div class="sm" style="margin:5px 0"><span class="mu">${esc(k.nome)}:</span> <span style="white-space:pre-wrap">${esc(t)}</span></div>`}).join('');
+  return`<h3 style="margin:16px 0 6px;font-size:18px">${esc(sec.nome)}</h3>${rows||'<p class="mu sm">Sem campos.</p>'}`}).join('')}
+function verFicha(id){
+  const f=S.fichas.find(x=>x.id===id);if(!f)return;const h=isHost(),at=S.mesa.atributos||[];
+  const skills=S.arvores.map(a=>({a,l:(a.nos||[]).filter(n=>(f.skills||[]).includes(a.id+':'+n.id))})).filter(x=>x.l.length);
+  const editPend=pendM().some(o=>o.t==='edit'&&o.f.id===f.id);
+  sheet(`<h2>${esc(f.nome)}</h2><p class="mu sm" style="margin-top:0">${esc(f.jogador||'Sem jogador')} · Nível ${esc(num(f.nivel,1))} · XP ${esc(num(f.xp))}</p>
+  <div class="card" style="padding:12px"><span class="mu sm">${esc(S.mesa.moeda||'Pontos')} livres</span><div class="pts">${esc(num(f.pontos))}</div></div>
+  ${at.length?`<h3 style="margin:16px 0 8px;font-size:18px">Atributos</h3><div style="display:grid;gap:7px">${at.map(x=>{const v=num((f.attrs||{})[x.id]);return`<div class="row sm" style="gap:8px;flex-wrap:nowrap"><span style="width:7.5em;flex:none">${esc(x.nome)}</span><div class="bar" style="flex:1"><i style="width:${Math.min(100,v/num(x.max,100)*100)}%"></i></div><b style="width:4.5em;text-align:end">${esc(v)}/${esc(x.max)}</b></div>`}).join('')}</div>`:''}
+  ${camposVer(f)}
+  <h3 style="margin:16px 0 8px;font-size:18px">Habilidades</h3>${skills.length?skills.map(s=>`<p class="sm" style="margin:4px 0"><b>${esc(s.a.nome)}:</b> ${s.l.map(n=>esc(n.nome)).join(', ')}</p>`).join(''):'<p class="mu sm">Nenhuma ainda.</p>'}
+  ${f.notas?`<h3 style="margin:16px 0 8px;font-size:18px">Anotações</h3><p class="sm" style="white-space:pre-wrap">${esc(f.notas)}</p>`:''}
+  ${editPend?'<p class="sm" style="color:var(--ac)">Sua edição foi enviada e entra quando o anfitrião estiver online.</p>':''}
+  ${!h&&canPlay(f)&&!liberada()?'<p class="mu sm">Edição trancada pelo anfitrião.</p>':''}
+  <div class="acts"><button class="btn" id="vA">Ver na árvore</button>${h?`<button class="btn p" id="lv">Subir de nível (+${esc(S.mesa.pontosPorNivel??2)} pts)</button><button class="btn" id="eF">Editar</button><button class="btn d" id="dF">Apagar</button>`:''}${!h&&canPlay(f)&&liberada()?'<button class="btn" id="eF">Editar minha ficha</button>':''}</div>`);
+  $('#vA').onclick=()=>{S.ficha=f.id;S.tab='arvores';closeSheet();render()};
+  const lv=$('#lv');if(lv)lv.onclick=async()=>{lv.disabled=true;await put('fichas',{...f,nivel:num(f.nivel,1)+1,pontos:num(f.pontos)+num(S.mesa.pontosPorNivel,2)});closeSheet();toast(f.nome+' subiu para o nível '+(num(f.nivel,1)+1)+'!')};
+  const eF=$('#eF');if(eF)eF.onclick=()=>editFicha(f);
+  const dF=$('#dF');if(dF)dF.onclick=async()=>{if(await ask('Apagar a ficha de "'+f.nome+'"?','Apagar'))del('fichas',f.id)};
+}
+function editFicha(f,minha){
+  const at=S.mesa.atributos||[],h=isHost(),livre=h||(minha&&!f);
+  if(!h&&!liberada())return toast('O anfitrião trancou as fichas por enquanto.');
+  const relay=!h&&!canWrite;
+  sheet(`<h2>${f?'Editar ficha':minha?'Criar minha ficha':'Nova ficha'}</h2>
+  <div class="two"><div><label for="fN">Personagem</label><input id="fN" maxlength="40" value="${esc(f?f.nome:'')}"></div><div><label for="fJ">Jogador</label><input id="fJ" maxlength="40" value="${esc(f?f.jogador:minha?nick():'')}"></div></div>
+  ${h?`<div class="two"><div><label for="fL">Nível</label><input id="fL" type="number" min="1" value="${esc(f?num(f.nivel,1):1)}"></div><div><label for="fX">XP</label><input id="fX" type="number" min="0" value="${esc(f?num(f.xp):0)}"></div></div>
+  <label for="fP">${esc(S.mesa.moeda||'Pontos')} livres</label><input id="fP" type="number" min="0" value="${esc(f?num(f.pontos):num(S.mesa.pontosPorNivel,2))}">`:''}
+  ${livre&&at.length?`<h3 style="margin:20px 0 0;font-size:18px">Atributos</h3><div class="two">${at.map(x=>`<div><label for="at_${esc(x.id)}">${esc(x.nome)} (máx ${esc(x.max)})</label><input id="at_${esc(x.id)}" data-at="${esc(x.id)}" type="number" min="0" max="${esc(x.max)}" value="${esc(f?num((f.attrs||{})[x.id]):0)}"></div>`).join('')}</div>`:''}
+  ${camposHTML(f)}
+  <label for="fO">Anotações / história</label><textarea id="fO" maxlength="${h?2000:600}">${esc(f?f.notas:'')}</textarea>
+  <div class="acts"><button class="btn g" data-close>Cancelar</button><button class="btn p" id="fOk">${relay?'Enviar pro anfitrião':'Salvar'}</button></div>`);
+  $('#fOk').onclick=async()=>{const nome=$('#fN').value.trim();if(!nome)return toast('Dê um nome ao personagem.');
+    const base=f?{...f}:{id:rid(),nivel:1,xp:0,pontos:num(S.mesa.pontosPorNivel,2),attrs:{},skills:[],criado:Date.now()};
+    base.nome=nome;base.jogador=$('#fJ').value.trim();base.notas=$('#fO').value.trim();base.campos=lerCampos();
+    if(minha&&!f)base.ownerId=uid;
+    if(h){base.nivel=Math.max(1,num($('#fL').value,1));base.xp=num($('#fX').value);base.pontos=Math.max(0,num($('#fP').value))}
+    if(livre){const A={};$('#shb').querySelectorAll('[data-at]').forEach(i=>{const x=at.find(y=>y.id===i.dataset.at);A[i.dataset.at]=Math.min(num(x&&x.max,100),Math.max(0,num(i.value)))});base.attrs=A}
+    if(relay){closeSheet();if(!f){LS.set('rpgf.me.'+S.mesa.id,base.id);enviar({t:'ficha',f:{id:base.id,nome:base.nome,jogador:base.jogador,notas:base.notas,attrs:base.attrs,campos:base.campos}})}else enviar({t:'edit',f:{id:f.id,nome:base.nome,jogador:base.jogador,notas:base.notas,campos:base.campos,e:rid(8)}});return}
+    if(await put('fichas',base)){closeSheet();if(minha){LS.set('rpgf.me.'+S.mesa.id,base.id);S.ficha=base.id}}};
+}
+const PRESETS={
+  'Identidade':[['Raça','texto'],['Classe','texto'],['Idade','numero'],['Aparência','longo']],
+  'Status':[['Vida','barra',100],['Mana','barra',100],['Estamina','barra',100]],
+  'Inventário':[['Itens','longo'],['Dinheiro','numero']],
+  'Personalidade':[['Objetivo','texto'],['Medos','texto'],['História','longo']]
+};
+function editModelo(){
+  let mod=JSON.parse(JSON.stringify(S.mesa.modeloFicha||[]));
+  const Q=x=>$('#shb').querySelectorAll(x),ij=v=>v.split(':').map(Number);
+  const sync=()=>{Q('[data-sn]').forEach(e=>mod[+e.dataset.sn].nome=e.value);
+    Q('[data-kn]').forEach(e=>{const[i,j]=ij(e.dataset.kn);mod[i].campos[j].nome=e.value});
+    Q('[data-kt]').forEach(e=>{const[i,j]=ij(e.dataset.kt);mod[i].campos[j].tipo=e.value});
+    Q('[data-ko]').forEach(e=>{const[i,j]=ij(e.dataset.ko);mod[i].campos[j].opcoes=e.value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,40)});
+    Q('[data-km]').forEach(e=>{const[i,j]=ij(e.dataset.km);mod[i].campos[j].max=Math.max(1,num(e.value,100))})};
+  const draw=()=>{
+    $('#mdL').innerHTML=mod.map((s,i)=>`<div class="card" style="padding:12px;margin-bottom:10px;background:var(--bg)"><div class="row" style="flex-wrap:nowrap"><input data-sn="${i}" value="${esc(s.nome)}" placeholder="Nome da área" aria-label="Nome da área" style="font-weight:600"><button class="btn g" data-sx="${i}" aria-label="Apagar área">×</button></div>
+      ${s.campos.map((k,j)=>`<div style="border-top:1px solid var(--ln);margin-top:10px;padding-top:10px"><div class="row" style="flex-wrap:nowrap"><input data-kn="${i}:${j}" value="${esc(k.nome)}" placeholder="Nome do campo" aria-label="Nome do campo"><button class="btn g" data-kx="${i}:${j}" aria-label="Apagar campo">×</button></div>
+      <div class="two" style="margin-top:8px"><select data-kt="${i}:${j}" aria-label="Tipo">${Object.entries(TIPOS).map(([t,n])=>`<option value="${t}" ${k.tipo===t?'selected':''}>${n}</option>`).join('')}</select>${k.tipo==='lista'?`<input data-ko="${i}:${j}" value="${esc((k.opcoes||[]).join(', '))}" placeholder="Opções, separadas por vírgula" aria-label="Opções">`:k.tipo==='barra'?`<input data-km="${i}:${j}" type="number" min="1" value="${esc(k.max??100)}" aria-label="Máximo">`:'<span></span>'}</div></div>`).join('')}
+      <button class="btn g" data-ka="${i}" style="margin-top:10px">+ Campo</button></div>`).join('')||'<p class="mu sm">Nenhuma área extra ainda. Crie uma ou use um atalho acima.</p>';
+    Q('[data-sx]').forEach(b=>b.onclick=()=>{sync();mod.splice(+b.dataset.sx,1);draw()});
+    Q('[data-ka]').forEach(b=>b.onclick=()=>{sync();mod[+b.dataset.ka].campos.push({id:rid(6),nome:'',tipo:'texto'});draw()});
+    Q('[data-kx]').forEach(b=>b.onclick=()=>{sync();const[i,j]=ij(b.dataset.kx);mod[i].campos.splice(j,1);draw()});
+    Q('[data-kt]').forEach(e=>e.onchange=()=>{sync();draw()});
+  };
+  sheet(`<h2>Modelo da ficha</h2><p class="mu sm">Crie as áreas e os campos que toda ficha desta mesa vai ter. Personagem, jogador, nível, pontos e atributos já vêm sempre.</p>
+  <label>Atalhos de área</label><div class="chips">${Object.keys(PRESETS).map(k=>`<button class="chip" data-pr="${esc(k)}">+ ${esc(k)}</button>`).join('')}</div>
+  <div id="mdL" style="margin-top:14px"></div><button class="btn g" id="mdA">+ Área em branco</button>
+  <div class="acts"><button class="btn g" data-close>Cancelar</button><button class="btn p" id="mdOk">Salvar modelo</button></div>`);
+  draw();
+  Q('[data-pr]').forEach(b=>b.onclick=()=>{sync();mod.push({id:rid(6),nome:b.dataset.pr,campos:PRESETS[b.dataset.pr].map(([n,t,m])=>({id:rid(6),nome:n,tipo:t,...(m?{max:m}:{})}))});draw()});
+  $('#mdA').onclick=()=>{sync();mod.push({id:rid(6),nome:'Nova área',campos:[]});draw()};
+  $('#mdOk').onclick=async()=>{sync();
+    const limpo=mod.map(s=>({id:s.id,nome:s.nome.trim().slice(0,40)||'Área',campos:s.campos.filter(k=>k.nome.trim()).map(k=>{const t=TIPOS[k.tipo]?k.tipo:'texto',o={id:k.id,nome:k.nome.trim().slice(0,40),tipo:t};if(t==='lista')o.opcoes=k.opcoes||[];if(t==='barra')o.max=num(k.max,100);return o})}));
+    if(await put('mesa',{...S.mesa,modeloFicha:limpo})){closeSheet();toast('Modelo da ficha salvo.')}};
+}
+
+/* ----- Sistemas tab ----- */
+function tabSistemas(){
+  const h=isHost(),ss=S.mesa.sistemas||[];
+  $('#tb').innerHTML=`<p class="mu" style="margin-top:0;max-width:62ch">Raças, classes, elementos, ranks, mercado, regras… cada sistema é uma seção com suas entradas.</p>
+  ${h?'<button class="btn p" id="nS" style="margin-bottom:14px">+ Novo sistema</button>':''}
+  ${ss.length?`<div class="list">${ss.map((s,i)=>{const it=(s.itens||[]).filter(x=>h||!x.secreto);return`<div class="card"><div class="row" style="justify-content:space-between"><h3 style="font-size:21px">${esc(s.nome)}</h3>${h?`<div class="row"><button class="btn g" data-si="${i}">+ Entrada</button><button class="btn g" data-se="${i}">Renomear</button><button class="btn g" data-sd="${i}" aria-label="Apagar sistema">Apagar</button></div>`:''}</div>
+    ${it.length?it.map(x=>`<div style="border-top:1px solid var(--ln);padding:12px 0 4px;margin-top:10px"><div class="row" style="justify-content:space-between"><b>${esc(x.titulo)}${x.secreto?' <span class="tag">oculto dos jogadores</span>':''}</b>${h?`<button class="btn g" data-ie="${i}:${esc(x.id)}" style="min-height:36px;padding:4px 12px">Editar</button>`:''}</div><p class="sm" style="white-space:pre-wrap;margin:6px 0 0">${esc(x.texto)}</p></div>`).join(''):'<p class="mu sm">Sem entradas.</p>'}</div>`}).join('')}</div>`:`<div class="empty">${h?'Nenhum sistema. Crie o primeiro (ex.: Raças).':'O anfitrião ainda não criou sistemas.'}</div>`}`;
+  if(!h)return;
+  const save=nss=>put('mesa',{...S.mesa,sistemas:nss});
+  $('#nS').onclick=()=>nomeSist(null,nome=>save([...ss,{id:rid(),nome,itens:[]}]));
+  document.querySelectorAll('[data-se]').forEach(b=>b.onclick=()=>{const i=+b.dataset.se;nomeSist(ss[i].nome,nome=>save(ss.map((s,j)=>j===i?{...s,nome}:s)))});
+  document.querySelectorAll('[data-sd]').forEach(b=>b.onclick=async()=>{const i=+b.dataset.sd;if(await ask('Apagar o sistema "'+ss[i].nome+'" e suas entradas?','Apagar'))save(ss.filter((_,j)=>j!==i))});
+  document.querySelectorAll('[data-si]').forEach(b=>b.onclick=()=>editItem(+b.dataset.si,null));
+  document.querySelectorAll('[data-ie]').forEach(b=>b.onclick=()=>{const[i,id]=b.dataset.ie.split(':');editItem(+i,id)});
+}
+function nomeSist(atual,cb){
+  sheet(`<h2>${atual?'Renomear sistema':'Novo sistema'}</h2><label for="sN">Nome</label><input id="sN" maxlength="40" value="${esc(atual||'')}" placeholder="Ex.: Elementos"><div class="acts"><button class="btn g" data-close>Cancelar</button><button class="btn p" id="sOk">Salvar</button></div>`);
+  $('#sOk').onclick=async()=>{const n=$('#sN').value.trim();if(!n)return toast('Dê um nome.');await cb(n);closeSheet()};
+}
+function editItem(i,id){
+  const ss=S.mesa.sistemas||[],s=ss[i];if(!s)return;const x=id?(s.itens||[]).find(y=>y.id===id):null;
+  sheet(`<h2>${x?'Editar entrada':'Nova entrada'} · ${esc(s.nome)}</h2>
+  <label for="iT">Título</label><input id="iT" maxlength="60" value="${esc(x?x.titulo:'')}">
+  <label for="iX">Texto</label><textarea id="iX" maxlength="3000" style="min-height:150px">${esc(x?x.texto:'')}</textarea>
+  <label class="ck"><input type="checkbox" id="iS" ${x&&x.secreto?'checked':''}> Esconder dos jogadores na tela</label>
+  <div class="acts"><button class="btn g" data-close>Cancelar</button>${x?'<button class="btn d" id="iD">Apagar</button>':''}<button class="btn p" id="iOk">Salvar</button></div>`);
+  const save=its=>put('mesa',{...S.mesa,sistemas:ss.map((q,j)=>j===i?{...q,itens:its}:q)});
+  $('#iOk').onclick=async()=>{const t=$('#iT').value.trim();if(!t)return toast('Dê um título.');const o={id:x?x.id:rid(),titulo:t,texto:$('#iX').value.trim(),secreto:$('#iS').checked};await save(x?s.itens.map(y=>y.id===x.id?o:y):[...(s.itens||[]),o]);closeSheet()};
+  const d=$('#iD');if(d)d.onclick=async()=>{await save(s.itens.filter(y=>y.id!==x.id));closeSheet()};
+}
+
+/* ---------- login / conta ---------- */
+let api=null,me=null;
+async function salvaJoined(){if(!db||!me)return;try{await db.doc('users/'+me.uid).set({mesas:LS.get('rpgf.joined',[]),nick:nick()})}catch{}}
+async function puxaJoined(){if(!db||!me)return;try{const s=await db.doc('users/'+me.uid).get();if(s.exists){const d=s.data();const j=[...new Set([...(LS.get('rpgf.joined',[])),...(Array.isArray(d.mesas)?d.mesas:[])])];LS.set('rpgf.joined',j);if(!nick()&&d.nick)LS.set('rpgf.nick',d.nick)}}catch{}}
+function renderLogin(){
+  const cad=S.cad;
+  app.innerHTML=`<section class="hero" style="min-height:calc(100vh - 60px)"><div class="wrap">
+    <div><h1>Seu RPG, seus sistemas, suas árvores.</h1><p>Entre para criar mesas, chamar jogadores e montar suas árvores de habilidades.</p>
+    <div class="card lgc" style="background:#151b22;border-color:#29333e;color:#e8edf2;max-width:440px">
+      <div class="chips" style="margin-bottom:6px"><button class="chip" id="lgE" aria-pressed="${!cad}">Entrar</button><button class="chip" id="lgC" aria-pressed="${!!cad}">Criar conta</button></div>
+      ${cad?`<label for="lgN" style="color:#93a0ae">Nome de jogador</label><input id="lgN" maxlength="30" autocomplete="nickname">`:''}
+      <label for="lgM" style="color:#93a0ae">E-mail</label><input id="lgM" type="email" autocomplete="email" inputmode="email">
+      <label for="lgS" style="color:#93a0ae">Senha</label><input id="lgS" type="password" autocomplete="${cad?'new-password':'current-password'}">
+      <div class="acts"><button class="btn p" id="lgOk">${cad?'Criar conta':'Entrar'}</button></div>
+      ${cad?'':'<button class="btn g" id="lgR" style="margin-top:10px;border:0;color:#93a0ae;padding-left:0">Esqueci a senha</button>'}
+    </div></div>${heroArt()}</div></section>`;
+  $('#lgE').onclick=()=>{S.cad=false;render()};$('#lgC').onclick=()=>{S.cad=true;render()};
+  $('#lgOk').onclick=async()=>{const m=$('#lgM').value.trim(),p=$('#lgS').value;const b=$('#lgOk');b.disabled=true;
+    try{if(cad){const n=$('#lgN').value.trim();if(!n){b.disabled=false;return toast('Coloque um nome de jogador.')}LS.set('rpgf.nick',n);await api.cadastrar(m,p,n)}else await api.entrar(m,p)}
+    catch(e){toast(e.message);b.disabled=false}};
+  const r=$('#lgR');if(r)r.onclick=async()=>{const m=$('#lgM').value.trim();if(!m)return toast('Digite seu e-mail primeiro.');try{await api.recuperar(m);toast('Mandamos um link pro seu e-mail.')}catch(e){toast(e.message)}};
+}
+$('#cloudSt').onclick=()=>{
+  if(!me){if(api){S.view='login';render()}return}
+  sheet(`<h2>Sua conta</h2><p class="mu sm">${esc(me.email||'')}</p>
+  <label for="ckN">Nome de jogador</label><input id="ckN" maxlength="30" value="${esc(nick())}">
+  <div class="acts"><button class="btn d" id="ckS">Sair</button><button class="btn p" id="ckOk">Salvar</button></div>`);
+  $('#ckOk').onclick=()=>{const n=$('#ckN').value.trim();if(!n)return toast('Coloque um nome.');LS.set('rpgf.nick',n);salvaJoined();if(S.view==='mesa')anunciar();closeSheet();render()};
+  $('#ckS').onclick=async()=>{closeSheet();stopSubs();LS.set('rpgf.joined',[]);await api.sair()};
+};
+
+/* ---------- start ---------- */
+S.mesas=Object.values(loc.all().mesas).map(m=>({...m.info,_src:'local'}));
+S.view='boot';render();
+try{api=window.FB.init(window.FIREBASE_CONFIG);db=api.db;cloud='on'}catch(e){api=null;db=null;cloud='off';S.view='home';S.loading=false;render()}
+if(api)api.onUser(async u=>{
+  me=u;
+  if(!u){stopSubs();uid=LS.get('rpgf.uid',uid);canWrite=false;S.hosted=new Set();S.view='login';render();return}
+  uid=u.uid;canWrite=true;S.hosted=new Set();
+  if(!nick()&&u.displayName)LS.set('rpgf.nick',u.displayName);
+  await puxaJoined();salvaJoined();
+  S.view='home';S.loading=true;render();refreshHome();
+});
+}
+</script>
+</body>
+</html>
