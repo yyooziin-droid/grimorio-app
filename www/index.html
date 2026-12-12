@@ -403,6 +403,75 @@ hr.sep{height:12px;background:var(--div) center/240px 12px no-repeat;opacity:.9}
 :root[data-theme=light] body{background:radial-gradient(1100px 520px at 50% -8%,rgb(255 250 235/.7),transparent 70%),var(--tex),var(--bg)}
 @media(max-width:600px){.hero{padding:26px 0 34px}.stats b{font-size:26px!important}.mtit .seal{width:44px;height:44px;font-size:15px}}
 </style>
+<style id="tema-rpg-2">
+.ics{width:15px;height:15px;vertical-align:-3px}
+.ib2{flex:none;width:38px;height:38px;border-radius:8px;border:1px solid var(--ln);background:color-mix(in srgb,var(--pn2) 70%,transparent);color:var(--ink);display:inline-grid;place-items:center;padding:0;cursor:pointer}
+.ib2 .ic{width:20px;height:20px}.ib2:hover{border-color:var(--ac)}
+.mhead .ib2{background:rgb(255 230 180/.05);border-color:#4d3a24;color:#e9c46e}
+.acts .mnb{flex:0 0 44px;width:44px;height:44px}
+.menu{display:flex;flex-direction:column;gap:6px}
+.mi{display:flex;align-items:center;gap:12px;text-align:start;min-height:48px;padding:10px 14px;border-radius:8px;border:1px solid var(--ln);background:rgb(255 250 238/.55);font-weight:600;color:var(--ink)}
+.mi:hover{border-color:var(--ac)}.mi .ic{color:var(--ac)}
+.mi.perigo{color:var(--hot);border-color:color-mix(in srgb,var(--hot) 45%,transparent);background:color-mix(in srgb,var(--hot) 6%,transparent)}
+.mi[aria-pressed=true]{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
+.msep{border:0;height:1px;background:var(--ln);margin:8px 0}
+.cav{width:40px;height:40px;border-radius:50%;overflow:hidden;display:grid;place-items:center;flex:none;background:var(--pn2);font-family:var(--hd);font-weight:700;color:var(--ac)}.cav img{width:100%;height:100%;object-fit:cover}
+.tbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.seg{display:flex;gap:4px;padding:4px;border:1px solid var(--ln);border-radius:10px;background:color-mix(in srgb,var(--pn) 80%,transparent);margin:12px 0 4px;max-width:520px}
+.seg button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border:0;border-radius:7px;background:none;color:var(--mu);font-weight:600;font-size:14px}
+.seg button[aria-pressed=true]{background:linear-gradient(180deg,#e9c46e,#b8872f);color:#21160a}
+.rl{flex:none;width:34px;height:34px;border-radius:8px;border:1px solid var(--ln);background:var(--pn2);color:var(--ac);display:grid;place-items:center;padding:0}.rl .ic{width:18px;height:18px}
+.noimg{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--ac);display:block;margin-bottom:12px}
+.cdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+.ed4{grid-template-columns:minmax(0,1fr) 80px 46px 44px!important}
+input.cor{padding:3px;height:44px;cursor:pointer}
+/* resumo do início */
+.resumo{display:block;width:100%;text-align:start;margin-top:4px}
+.resumo.minha{display:flex;align-items:center;gap:14px;color:var(--ink)}
+.resumo .fav{width:56px;height:56px}.nmf{display:block;font-family:var(--hd);font-size:20px;margin:2px 0}
+.rsm{display:flex;align-items:baseline;gap:10px;margin-top:4px}.rsm b{font-family:var(--hd);font-size:32px;color:var(--ac);line-height:1}
+@media(min-width:701px){.mob{display:none}}
+/* badges */
+.bdg{display:none;position:absolute;top:4px;right:calc(50% - 22px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#c0392b;color:#fff;font:700 11px/18px Inter,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px #120d09}
+.bdg.on{display:block}.tabs button{position:relative}.tabs .bdg{top:2px;right:0}
+.loc .lb2{top:10px;right:10px;z-index:2;min-width:24px;height:24px;line-height:24px;border-radius:12px;font-size:12px}
+/* cabeçalho */
+#top{transition:transform .25s}body.hdOff #top{transform:translateY(-100%)}
+.mhead.mini .mtit{display:none}.mhead.mini{padding-bottom:2px}
+@media(max-width:700px){.mhead.mini{padding-bottom:4px}}
+/* chat */
+.msgs .mais{align-self:center;margin-bottom:4px}
+.msg .av{overflow:hidden}.msg .av img{width:100%;height:100%;object-fit:cover}
+.msg.npc .av{border:2px solid #8e44ad}.msg.npc .mh b{color:#c39bd3}
+.msg.pers .av{border:2px solid var(--ac)}
+.ib.como{border-radius:50%;overflow:hidden;padding:0}.ib.como img{width:100%;height:100%;object-fit:cover}.ib.como .eu,.ib.como{font-family:var(--hd);font-weight:700;font-size:13px;color:var(--ac)}
+.ib .ic{width:22px;height:22px;stroke:var(--ink)}
+.snd{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid #6e4f18;display:grid;place-items:center;padding:0;color:#21160a;background:linear-gradient(180deg,#f0cf7c,#d1a046 55%,#a97a2c);box-shadow:inset 0 1px 0 rgb(255 248 220/.7),0 3px 10px rgb(0 0 0/.3)}
+.snd .ic{width:22px;height:22px;stroke:#21160a;margin-left:-2px}
+@media(max-width:600px){
+ .comp{display:grid!important;grid-template-columns:repeat(5,40px) 1fr;grid-template-areas:"t t t t t s" "a b c d e .";gap:8px!important;align-items:end}
+ .comp textarea{grid-area:t;order:0!important;width:100%}.comp .snd{grid-area:s;justify-self:end}
+}
+/* inventário */
+.inv .ouro{font-family:var(--hd);color:var(--ac)}.inv .ouro b{font-size:18px}
+.ivl{display:grid;gap:6px;margin-top:8px}
+.ivi{display:flex;align-items:center;gap:10px;text-align:start;padding:8px 10px;border-radius:8px;border:1px solid var(--ln);background:rgb(255 250 238/.55);color:var(--ink)}
+.ivi img,.ivs{width:40px;height:40px;border-radius:6px;object-fit:cover;flex:none;display:grid;place-items:center;background:var(--pn2);font-family:var(--hd);font-weight:700;color:var(--ac)}
+.ivt{flex:1;display:flex;flex-direction:column}.ivq{font-family:var(--hd);font-weight:700;color:var(--ac)}
+/* sessão */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.scard{display:flex;flex-direction:column;gap:8px}
+.snm{flex:1;display:flex;flex-direction:column;text-align:start;background:none;border:0;padding:0;color:var(--ink)}.snm b{font-family:var(--hd);font-size:17px}
+.sat{display:grid;grid-template-columns:6.5em 30px 1fr 30px 4.2em;gap:6px;align-items:center}
+.sb{width:30px;height:30px;border-radius:6px;border:1px solid var(--ln);background:var(--pn2);color:var(--ink);font-weight:700;padding:0}.sb:active{transform:scale(.92)}
+.sv{text-align:end;font-size:13px}
+.npcs{display:flex;flex-wrap:wrap;gap:10px}
+.npcb{display:flex;flex-direction:column;align-items:center;gap:6px;width:86px;background:none;border:0;color:var(--ink);font-size:13px;font-weight:600;padding:0}
+.npcb .fav{width:62px;height:62px;overflow:hidden;border:2px solid #8e44ad;font-size:18px}.npcb .fav img{width:100%;height:100%;object-fit:cover}
+.npcb.nv .fav{border:2px dashed var(--ln);color:var(--mu);font-size:26px}
+.fav img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.dia .rico{margin-top:6px}
+</style>
 <script src="config.js"></script>
 <script src="fb.js"></script>
 <script>
@@ -418,11 +487,12 @@ let db=null,user=null,room=null,uid=LS.get('rpgf.uid',null),canWrite=false,cloud
 if(!uid){uid='local-'+rid(12);LS.set('rpgf.uid',uid)}
 const S={view:'home',mesas:[],loading:true,mesa:null,src:null,arvores:[],fichas:[],jogadores:[],locais:[],localAberto:null,hosted:new Set(),tab:'geral',arv:null,ficha:null,unsubs:[]};
 const okImg=s=>typeof s==='string'&&/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(s);
-function encolher(file,lado,quadrado){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{let sx=0,sy=0,sw=im.width,sh=im.height;if(quadrado){const m=Math.min(sw,sh);sx=(sw-m)/2;sy=(sh-m)/2;sw=sh=m}const k=Math.min(1,lado/Math.max(sw,sh));const c=document.createElement('canvas');c.width=Math.round(sw*k);c.height=Math.round(sh*k);c.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,c.width,c.height);URL.revokeObjectURL(im.src);res(c.toDataURL('image/jpeg',.74))};im.onerror=()=>rej();im.src=URL.createObjectURL(file)})}
+function encolher(file,lado,quadrado,qual){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{let sx=0,sy=0,sw=im.width,sh=im.height;if(quadrado){const m=Math.min(sw,sh);sx=(sw-m)/2;sy=(sh-m)/2;sw=sh=m}const k=Math.min(1,lado/Math.max(sw,sh));const c=document.createElement('canvas');c.width=Math.round(sw*k);c.height=Math.round(sh*k);c.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,c.width,c.height);URL.revokeObjectURL(im.src);res(c.toDataURL('image/jpeg',qual||.74))};im.onerror=()=>rej();im.src=URL.createObjectURL(file)})}
 
-const IC={geral:'<path d="M4 21V9.5l2-1V5h2.4v2h2.2V5h2.8v2h2.2V5H18v3.5l2 1V21z"/><path d="M10 21v-3.5a2 2 0 0 1 4 0V21"/>',mesa:'<path d="M12 2.6l8.2 4.7v9.4L12 21.4l-8.2-4.7V7.3z"/><path d="M12 7.2l4.8 8.3H7.2z"/><path d="M3.8 7.3 12 7.2l8.2.1M7.2 15.5l-3.4 1.2M16.8 15.5l3.4 1.2M12 21.4v0"/>',locais:'<path d="M3 6.2 9 4l6 2.2L21 4v13.8L15 20l-6-2.2L3 20z"/><path d="M9 4v13.8M15 6.2V20"/>',arvores:'<circle cx="12" cy="5" r="2.3"/><circle cx="6" cy="18.5" r="2.3"/><circle cx="18" cy="18.5" r="2.3"/><circle cx="12" cy="12" r="1.6"/><path d="M12 7.3v3.1M10.9 13.2l-3.6 3.4M13.1 13.2l3.6 3.4"/>',fichas:'<rect x="4.5" y="3" width="15" height="18" rx="2"/><circle cx="12" cy="10" r="2.8"/><path d="M7.8 17.6c.9-2.3 2.4-3.3 4.2-3.3s3.3 1 4.2 3.3"/>',jogadores:'<circle cx="9" cy="8.5" r="3"/><path d="M3.5 20c.7-3.4 2.8-5.2 5.5-5.2s4.8 1.8 5.5 5.2"/><circle cx="17" cy="9.3" r="2.4"/><path d="M16.2 14.7c2.4.2 4 1.9 4.6 4.8"/>',sistemas:'<path d="M4 4.6h5.6A2.4 2.4 0 0 1 12 7v13a1.8 1.8 0 0 0-1.8-1.8H4z"/><path d="M20 4.6h-5.6A2.4 2.4 0 0 0 12 7v13a1.8 1.8 0 0 1 1.8-1.8H20z"/>',mais:'<circle cx="5.5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18.5" cy="12" r="1.5"/>',seta:'<path d="M9 5l7 7-7 7"/>',volta:'<path d="M15 5l-7 7 7 7"/>',xp:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>'};
+const IC={geral:'<path d="M4 21V9.5l2-1V5h2.4v2h2.2V5h2.8v2h2.2V5H18v3.5l2 1V21z"/><path d="M10 21v-3.5a2 2 0 0 1 4 0V21"/>',mesa:'<path d="M12 2.6l8.2 4.7v9.4L12 21.4l-8.2-4.7V7.3z"/><path d="M12 7.2l4.8 8.3H7.2z"/><path d="M3.8 7.3 12 7.2l8.2.1M7.2 15.5l-3.4 1.2M16.8 15.5l3.4 1.2M12 21.4v0"/>',locais:'<path d="M3 6.2 9 4l6 2.2L21 4v13.8L15 20l-6-2.2L3 20z"/><path d="M9 4v13.8M15 6.2V20"/>',arvores:'<circle cx="12" cy="5" r="2.3"/><circle cx="6" cy="18.5" r="2.3"/><circle cx="18" cy="18.5" r="2.3"/><circle cx="12" cy="12" r="1.6"/><path d="M12 7.3v3.1M10.9 13.2l-3.6 3.4M13.1 13.2l3.6 3.4"/>',fichas:'<rect x="4.5" y="3" width="15" height="18" rx="2"/><circle cx="12" cy="10" r="2.8"/><path d="M7.8 17.6c.9-2.3 2.4-3.3 4.2-3.3s3.3 1 4.2 3.3"/>',jogadores:'<circle cx="9" cy="8.5" r="3"/><path d="M3.5 20c.7-3.4 2.8-5.2 5.5-5.2s4.8 1.8 5.5 5.2"/><circle cx="17" cy="9.3" r="2.4"/><path d="M16.2 14.7c2.4.2 4 1.9 4.6 4.8"/>',sistemas:'<path d="M4 4.6h5.6A2.4 2.4 0 0 1 12 7v13a1.8 1.8 0 0 0-1.8-1.8H4z"/><path d="M20 4.6h-5.6A2.4 2.4 0 0 0 12 7v13a1.8 1.8 0 0 1 1.8-1.8H20z"/>',mais:'<circle cx="5.5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18.5" cy="12" r="1.5"/>',seta:'<path d="M9 5l7 7-7 7"/>',volta:'<path d="M15 5l-7 7 7 7"/>',xp:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',sessao:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/><circle cx="4" cy="8" r="1.6"/><circle cx="16" cy="11" r="1.6"/>',diario:'<path d="M6 3h11a2 2 0 0 1 2 2v16H8a2 2 0 0 1-2-2z"/><path d="M6 17a2 2 0 0 1 2-2h11M10 7h6M10 10h4"/>',busca:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/>',engrenagem:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',cadeado:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',aberto:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/>',enviar:'<path d="M4 12l16-8-6 16-2.5-6.5z"/><path d="M11.5 13.5 20 4"/>',sino:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',pts:'<circle cx="12" cy="5.5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="18.5" r="1.6"/>',bau:'<path d="M3 10h18v10H3z"/><path d="M3 10a9 5 0 0 1 18 0"/><path d="M10 13h4v3h-4z"/>'};
 const ic=(k,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]||''}</svg>`;
-const TABS=[['geral','Início','Visão geral da mesa'],['mesa','Mesa','Call, chat e dados'],['locais','Locais','Cenas e ambientes'],['arvores','Árvores','Habilidades para upar'],['fichas','Fichas','Personagens'],['jogadores','Jogadores','Quem está na mesa'],['sistemas','Sistemas','Regras e compêndio']];
+const TABS=[['geral','Início','Visão geral da mesa'],['mesa','Mesa','Call e chat geral'],['locais','Locais','Cenas e ambientes'],['arvores','Árvores','Habilidades para upar'],['fichas','Fichas','Personagens'],['sessao','Sessão','Painel do mestre',1],['diario','Diário','Histórico da campanha'],['jogadores','Jogadores','Quem está na mesa'],['sistemas','Sistemas','Regras e compêndio']];
+const tabsVis=()=>TABS.filter(t=>!t[3]||isHost());
 const NAVM=['geral','mesa','locais','fichas'];
 const ttl=t=>`<h2 class="tt">${t}</h2>`;
 /* ---------- toast + sheet ---------- */
@@ -447,59 +517,30 @@ async function listMesas(){
   return out;
 }
 async function refreshHome(){S.mesas=await listMesas();S.loading=false;if(S.view==='home')render()}
-function stopSubs(){S.unsubs.forEach(u=>{try{u()}catch{}});S.unsubs=[]}
+function stopSubs(){S.unsubs.forEach(u=>{try{u()}catch{}});S.unsubs=[];if(S.vig){for(const v of Object.values(S.vig))try{v.unsub()}catch{}}S.vig={};S.fprev={};clearInterval(S.hb)}
 function loadLocal(id){const M=loc.all().mesas[id];if(!M)return goHome();S.mesa=M.info;S.arvores=Object.values(M.arvores||{});S.fichas=Object.values(M.fichas||{});fixSel();render()}
 function openMesa(m){
-  stopSubs();sairCall();fecharChat();S.locais=[];S.localAberto=null;S.view='mesa';S.tab='geral';S.src=m._src;S.mesa={...m};S.arvores=[];S.fichas=[];S.arv=null;S.ficha=null;
+  if(m._src==='local')return migrarLocal(m);
+  stopSubs();S.notasRasc=null;sairCall();fecharChat();S.locais=[];S.localAberto=null;S.view='mesa';S.tab='geral';S.src=m._src;S.mesa={...m};S.arvores=[];S.fichas=[];S.arv=null;S.ficha=null;
   if(m._src==='local'){loadLocal(m.id);return}
   render();
   const base='mesas/'+m.id;
   S.unsubs.push(db.doc(base).onSnapshot(s=>{if(s.exists){S.mesa={...s.data(),id:m.id};render()}else if(!s.metadata.fromCache){toast('Essa mesa foi apagada.');goHome()}},()=>{}));
   S.unsubs.push(db.collection(base+'/arvores').onSnapshot(q=>{S.arvores=q.docs.map(d=>({...d.data(),id:d.id}));fixSel();render()},()=>{}));
-  S.unsubs.push(db.collection(base+'/fichas').onSnapshot(q=>{S.fichas=q.docs.map(d=>({...d.data(),id:d.id}));limpaPend();fixSel();render()},()=>{}));
-  S.unsubs.push(db.collection(base+'/locais').onSnapshot(q=>{S.locais=q.docs.map(d=>({...d.data(),id:d.id}));aplicaSil();if(S.tab==='locais'||S.tab==='mesa')render()},()=>{}));
-  S.unsubs.push(db.collection(base+'/jogadores').onSnapshot(q=>{S.jogadores=q.docs.map(d=>({...d.data(),id:d.id}));if(S.tab==='jogadores')render()},()=>{}));
+  S.unsubs.push(db.collection(base+'/fichas').onSnapshot(q=>{S.fichas=q.docs.map(d=>({...d.data(),id:d.id}));fixSel();vigiaFicha();render()},()=>{}));
+  S.unsubs.push(db.collection(base+'/locais').onSnapshot(q=>{S.locais=q.docs.map(d=>({...d.data(),id:d.id}));aplicaSil();vigiaLocais();if(S.tab==='locais'||S.tab==='mesa')render()},()=>{}));
+  S.diario=[];S.unsubs.push(db.collection(base+'/diario').onSnapshot(q=>{S.diario=q.docs.map(d=>({...d.data(),id:d.id}));if(S.tab==='diario')render(true)},()=>{}));
+  vigiaLocais();S.hb=setInterval(()=>{if(!document.hidden)anunciar()},60000);
+  S.unsubs.push(db.collection(base+'/jogadores').onSnapshot(q=>{S.jogadores=q.docs.map(d=>({...d.data(),id:d.id}));if(['jogadores','geral','sessao'].includes(S.tab)&&!S.localAberto)render(true)},()=>{}));
   anunciar();
 }
 /* ---------- jogadores / pedidos ---------- */
 const sid=s=>String(s||'').replace(/[^A-Za-z0-9_\-.~:@+]/g,'_').slice(0,120)||'x';
 const nick=()=>LS.get('rpgf.nick','');
-const pend=()=>LS.get('rpgf.pend',{});
-const pendM=()=>(S.mesa&&pend()[S.mesa.id])||[];
-function setPendM(ops){const P=pend();if(ops.length)P[S.mesa.id]=ops;else delete P[S.mesa.id];LS.set('rpgf.pend',P);anunciar()}
-function limpaPend(){if(!S.mesa||S.src!=='cloud')return;const ops=pendM();if(!ops.length)return;const left=ops.filter(o=>{if(o.t==='ficha')return!S.fichas.some(f=>f.id===o.f.id);if(o.t==='unlock'){const f=S.fichas.find(x=>x.id===o.f);return f&&!(f.skills||[]).includes(o.a+':'+o.n)}if(o.t==='edit'){const f=S.fichas.find(x=>x.id===o.f.id);return f&&f.ultimaEdicao!==o.f.e}return false});if(left.length!==ops.length)setPendM(left)}
-let pv=0;
 async function anunciar(){
-  if(!S.mesa||S.src!=='cloud')return;
-  if(canWrite&&db&&S.mesa.hostId!==uid){try{const r=db.doc('mesas/'+S.mesa.id+'/jogadores/'+sid(uid));const s=await r.get();if(!s.exists||s.data().nick!==nick()||Date.now()-num(s.data().visto)>300000)await r.set({uid,nick:nick()||'Jogador',entrou:s.exists?s.data().entrou:Date.now(),visto:Date.now()})}catch{}}
-  if(room&&S.mesa.hostId!==uid){pv++;room.presence({mesa:S.mesa.id,nick:nick()||'Jogador',uid,v:pv,ops:pendM()}).catch(()=>{})}
-}
-function enviar(op){
-  const ops=pendM().filter(o=>JSON.stringify(o)!==JSON.stringify(op)&&!(op.t==='edit'&&o.t==='edit'&&o.f.id===op.f.id));ops.push(op);setPendM(ops);
-  if(JSON.stringify(ops).length>3500){toast('Pedido grande demais pra enviar sozinho: use "Copiar código da ficha".');render();return}
-  toast(room?'Pedido enviado. Ele entra assim que o anfitrião estiver com o app aberto.':'Pedido guardado. Mande o código da ficha pro anfitrião.');render();
-}
-const hostDone=new Set();let hq=Promise.resolve();
-function hostOuvir(p){
-  if(!canWrite||!db||p.isMe)return;const pr=p.presence||{};const mid=pr.mesa;
-  if(typeof mid!=='string'||!S.hosted.has(mid))return;
-  const who=p.by||(typeof pr.uid==='string'?pr.uid:null);if(!who||who===uid)return;
-  const key=p.peer+'|'+pr.v;if(hostDone.has(key))return;hostDone.add(key);
-  hq=hq.then(()=>hostAplicar(mid,who,pr)).catch(()=>{});
-}
-async function hostAplicar(mid,who,pr){
-  const base='mesas/'+mid,nk=String(pr.nick||'Jogador').slice(0,40);
-  const jr=db.doc(base+'/jogadores/'+sid(who));const js=await jr.get();
-  if(!js.exists||js.data().nick!==nk)await jr.set({uid:who,nick:nk,entrou:js.exists?js.data().entrou:Date.now()});
-  const ops=Array.isArray(pr.ops)?pr.ops.slice(0,12):[];
-  const ms=await db.doc(base).get();if(!ms.exists)return;const M=ms.data();
-  for(const o of ops){
-    if(o&&o.t==='edit'&&o.f&&M.fichasLiberadas){const fr=db.doc(base+'/fichas/'+sid(o.f.id));const fs=await fr.get();if(!fs.exists)continue;const f={...fs.data()};if(f.ownerId!==who)continue;const c=limpaFicha(o.f,who,M);await fr.set({...f,nome:c.nome,jogador:c.jogador,notas:c.notas,campos:c.campos,ultimaEdicao:String(o.f.e||'').slice(0,20)})}
-    if(o&&o.t==='ficha'&&o.f&&M.fichasLiberadas){const fr=db.doc(base+'/fichas/'+sid(o.f.id));if((await fr.get()).exists)continue;await fr.set(limpaFicha(o.f,who,M))}
-    if(o&&o.t==='unlock'){const fr=db.doc(base+'/fichas/'+sid(o.f));const fs=await fr.get();if(!fs.exists)continue;const f={...fs.data(),id:fs.id};if(f.ownerId!==who)continue;
-      const as=await db.doc(base+'/arvores/'+sid(o.a)).get();if(!as.exists)continue;const a={...as.data(),id:as.id};const n=(a.nos||[]).find(x=>x.id===o.n);if(!n||estado(a,n,f)!=='pode')continue;
-      delete f.id;f.skills=[...(f.skills||[]),a.id+':'+n.id];f.pontos=num(f.pontos)-num(n.custo,1);await fr.set(f)}
-  }
+  if(!S.mesa||S.src!=='cloud'||!canWrite||!db)return;
+  try{const r=db.doc('mesas/'+S.mesa.id+'/jogadores/'+sid(uid));const s=await r.get();const d=s.exists?s.data():{};
+    await r.set({uid,nick:nick()||'Jogador',entrou:d.entrou||Date.now(),visto:Date.now(),onde:S.localAberto||S.tab||'',host:S.mesa.hostId===uid})}catch{}
 }
 function limpaFicha(f,owner,M){
   const at={};(M.atributos||[]).forEach(x=>{at[x.id]=Math.min(num(x.max,100),Math.max(0,num((f.attrs||{})[x.id])))});
@@ -510,8 +551,6 @@ const liberada=()=>!!(S.mesa&&S.mesa.fichasLiberadas);
 function limpaCampos(c,M){const out={};for(const sec of (M.modeloFicha||[]))for(const k of (sec.campos||[])){const v=(c||{})[k.id];if(v==null)continue;
   if(k.tipo==='longo')out[k.id]=String(v).slice(0,600);else if(k.tipo==='numero')out[k.id]=num(v);else if(k.tipo==='lista'){if((k.opcoes||[]).includes(v))out[k.id]=v}
   else if(k.tipo==='barra')out[k.id]=Math.min(num(k.max,100),Math.max(0,num(v)));else if(k.tipo==='check')out[k.id]=!!v;else out[k.id]=String(v).slice(0,80)}return out}
-const codFicha=f=>'GRIM1:'+btoa(unescape(encodeURIComponent(JSON.stringify(f))));
-function lerCod(s){try{s=String(s).trim();if(!s.startsWith('GRIM1:'))return null;return JSON.parse(decodeURIComponent(escape(atob(s.slice(6)))))}catch{return null}}
 async function put(kind,obj){
   const body=JSON.parse(JSON.stringify(obj));delete body._src;delete body._joined;
   if(kind==='arvores'&&JSON.stringify(body).length>250000){toast('Árvore pesada demais: use menos imagens ou imagens menores.');return false}
@@ -525,15 +564,17 @@ async function del(kind,id){
 }
 
 /* ---------- roles ---------- */
-const isHost=()=>S.src==='local'||(canWrite&&S.mesa&&S.mesa.hostId===uid);
-const myFichaId=()=>{const own=S.fichas.find(f=>f.ownerId&&f.ownerId===uid);return own?own.id:LS.get('rpgf.me.'+(S.mesa&&S.mesa.id),null)};
+const isDono=()=>S.src==='local'||(canWrite&&S.mesa&&S.mesa.hostId===uid);
+const isHost=()=>isDono()||(canWrite&&S.mesa&&(S.mesa.coHosts||[]).includes(uid));
+const myFichaId=()=>{const own=S.fichas.find(f=>f.ownerId&&f.ownerId===uid);return own?own.id:null};
+const minhasFichas=()=>S.fichas.filter(f=>f.ownerId===uid);
 const canPlay=f=>!!f&&(isHost()||f.ownerId===uid);
 function fixSel(){
   if(!S.arvores.find(a=>a.id===S.arv))S.arv=S.arvores[0]?S.arvores[0].id:null;
   if(S.ficha&&!S.fichas.find(f=>f.id===S.ficha))S.ficha=null;
   if(!S.ficha&&!isHost()){const me=myFichaId();if(me&&S.fichas.find(f=>f.id===me))S.ficha=me}
 }
-function goHome(){stopSubs();sairCall();fecharChat();S.localAberto=null;if(room)room.presence({mesa:null,ops:null}).catch(()=>{});S.view='home';S.mesa=null;S.jogadores=[];render();refreshHome()}
+function goHome(){stopSubs();sairCall();fecharChat();S.localAberto=null;S.view='home';S.mesa=null;S.jogadores=[];render();refreshHome()}
 $('#goHome').onclick=goHome;
 
 /* ---------- template ---------- */
@@ -579,7 +620,7 @@ function renderHome(){
     ${S.mesas.length?`<div class="grid">${cards}</div>`:`<div class="empty">${S.loading?'<span class="rune sm"></span>Carregando suas mesas…':`${ic('sistemas','big')}<b>Nenhuma mesa ainda</b><span>Crie sua primeira mesa ou entre na de um amigo com o código.</span>`}</div>`}
     <div class="feat">${[['arvores','Árvores de habilidades','Nós com imagem, custo e requisitos para os jogadores upar.'],['locais','Locais com clima','Chats de cena com capa de fundo e música ambiente.'],['fichas','Fichas sob medida','Você monta o modelo; cada jogador cria a sua.']].map(([k,a,b])=>`<div>${ic(k)}<span class="ft"><b>${a}</b><span>${b}</span></span></div>`).join('')}</div>
   </div></section>`;
-  $('#nova').onclick=novaMesa;$('#entrar').onclick=entrar;
+  $('#nova').onclick=novaMesa;$('#entrar').onclick=()=>entrar();
   app.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openMesa(S.mesas[+b.dataset.open]));
 }
 function heroArt(){
@@ -602,11 +643,12 @@ function novaMesa(){
   <label for="nNome">Nome do RPG</label><input id="nNome" maxlength="60" placeholder="Ex.: Crônicas de Aether">
   <label for="nDesc">Descrição</label><textarea id="nDesc" maxlength="400" placeholder="Do que se trata a história?"></textarea>
   <label class="ck"><input type="checkbox" id="nMod" checked> Começar com um modelo (atributos, raças, ranks e uma árvore de exemplo)</label>
-  ${nuvem?`<label for="nOnde">Onde salvar</label><select id="nOnde"><option value="cloud">Na nuvem (jogadores entram pelo código)</option><option value="local">Só neste aparelho</option></select>`:`<p class="mu sm">${db?'Esta mesa fica salva neste aparelho: na sua conta só o dono deste app grava na nuvem.':'Sem conexão com a nuvem: a mesa fica salva neste aparelho.'}</p>`}
+  <label class="ck"><input type="file" id="nImp" accept=".json,application/json" hidden><span class="btn g sm2" style="pointer-events:none">Importar backup (.json)</span> <span class="mu sm">em vez de começar do zero</span></label>
   <div class="acts"><button class="btn g" data-close>Cancelar</button><button class="btn p" id="nOk">Criar mesa</button></div>`);
+  $('#nImp').onchange=e=>{const f=e.target.files[0];if(f)importarMesa(f)};
   $('#nOk').onclick=async()=>{
     const nome=$('#nNome').value.trim();if(!nome)return toast('Dê um nome ao RPG.');
-    const onde=nuvem?$('#nOnde').value:'local';
+    if(!nuvem)return toast('Sem conexão com a nuvem agora.');const onde='cloud';
     const m={id:rid(),nome,desc:$('#nDesc').value.trim(),codigo:rid(6).toUpperCase(),hostId:uid,criado:Date.now(),pontosPorNivel:2,moeda:'Pontos',atributos:[],sistemas:[]};
     let arv=null;if($('#nMod').checked){const t=modelo();m.atributos=t.atributos;m.sistemas=t.sistemas;arv=t.arvore}
     $('#nOk').disabled=true;
@@ -615,10 +657,10 @@ function novaMesa(){
     closeSheet();openMesa({...m,_src:onde});refreshHome();
   };
 }
-function entrar(){
+function entrar(pre){
   sheet(`<h2>Entrar com código</h2><p class="mu sm">Peça o código de 6 letras ao anfitrião.</p>
   <label for="cNk">Seu nome de jogador</label><input id="cNk" maxlength="30" value="${esc(nick())}" placeholder="Como o anfitrião vai te ver">
-  <label for="cIn">Código</label><input id="cIn" maxlength="6" autocomplete="off" style="text-transform:uppercase;font-family:var(--hd);font-size:22px;letter-spacing:4px">
+  <label for="cIn">Código</label><input id="cIn" maxlength="6" autocomplete="off" value="${esc(pre||'')}" style="text-transform:uppercase;font-family:var(--hd);font-size:22px;letter-spacing:4px">
   <div class="acts"><button class="btn g" data-close>Cancelar</button><button class="btn p" id="cOk">Entrar</button></div>`);
   $('#cOk').onclick=async()=>{
     const nk=$('#cNk').value.trim();if(!nk)return toast('Coloque seu nome de jogador.');LS.set('rpgf.nick',nk);
@@ -632,68 +674,85 @@ function entrar(){
   };
 }
 
-function irTab(k){S.tab=k;S.localAberto=null;S.sisAberto=null;render(true);scrollTo(0,0)}
+function irTab(k){S.tab=k;S.localAberto=null;S.sisAberto=null;render(true);scrollTo(0,0);anunciar()}
 function renderMesa(force){
   const m=S.mesa;if(!m)return;
   const lk=liveKey(),live=$('#live');
   if(!force&&lk&&live&&live.dataset.key===lk&&live.dataset.m===m.id){atualizaLive();return}
   if(!lk||(chat&&(lk==='M'?chat.lid!==MESA_LID:chat.lid!==S.localAberto)))fecharChat();
-  const cur=TABS.find(t=>t[0]===S.tab)||TABS[0],noMais=!NAVM.includes(S.tab);
-  app.innerHTML=`<section class="mhead"><div class="wrap">
-    <div class="mtop"><button class="bkh" id="bkH">${ic('volta')}<span>Mesas</span></button><span class="row" style="gap:6px"><span class="tag a">${isHost()?'Anfitrião':'Jogador'}</span><span class="tag">${S.src==='local'?'Neste aparelho':'Nuvem'}</span></span></div>
+  if(!tabsVis().some(t=>t[0]===S.tab))S.tab='geral';
+  const cur=TABS.find(t=>t[0]===S.tab)||TABS[0],noMais=!NAVM.includes(S.tab),mini=!!(S.localAberto&&S.tab==='locais');
+  app.innerHTML=`<section class="mhead ${mini?'mini':''}"><div class="wrap">
+    <div class="mtop"><button class="bkh" id="bkH">${ic('volta')}<span>Mesas</span></button><span class="row" style="gap:6px"><span class="tag a">${isDono()?'Anfitrião':isHost()?'Coanfitrião':'Jogador'}</span><button class="ib2" id="bsc" aria-label="Buscar na mesa">${ic('busca')}</button></span></div>
     <div class="mtit"><span class="seal">${esc(sigla(m.nome))}</span><div><h1>${esc(m.nome)}</h1><span class="msub">${ic(cur[0])}${esc(cur[1])}<i>·</i>${esc(cur[2])}</span></div></div>
-    <nav class="tabs">${TABS.map(([k,t])=>`<button data-tab="${k}" aria-current="${S.tab===k}">${ic(k)}<span>${t}</span></button>`).join('')}</nav>
+    <nav class="tabs">${tabsVis().map(([k,t])=>`<button data-tab="${k}" aria-current="${S.tab===k}">${ic(k)}<span>${t}</span><i class="bdg" data-bdg="${k}"></i></button>`).join('')}</nav>
   </div></section><section class="sec"><div class="wrap" id="tb"></div></section>
-  <nav class="bnav">${NAVM.map(k=>{const t=TABS.find(x=>x[0]===k);return`<button data-tab="${k}" aria-current="${S.tab===k}">${ic(k)}<span>${t[1]}</span></button>`}).join('')}<button data-mais aria-current="${noMais}">${ic(noMais?S.tab:'mais')}<span>${noMais?cur[1]:'Mais'}</span></button></nav>`;
+  <nav class="bnav">${NAVM.map(k=>{const t=TABS.find(x=>x[0]===k);return`<button data-tab="${k}" aria-current="${S.tab===k}">${ic(k)}<span>${t[1]}</span><i class="bdg" data-bdg="${k}"></i></button>`}).join('')}<button data-mais aria-current="${noMais}">${ic(noMais?S.tab:'mais')}<span>${noMais?cur[1]:'Mais'}</span></button></nav>`;
   app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>irTab(b.dataset.tab));
-  $('#bkH').onclick=goHome;
-  app.querySelector('[data-mais]').onclick=()=>{sheet(`<h2>Mais da mesa</h2><div class="hub">${TABS.filter(t=>!NAVM.includes(t[0])).map(([k,t,d])=>`<button class="hubt" data-go="${k}" aria-current="${S.tab===k}">${ic(k)}<b>${t}</b><span>${d}</span></button>`).join('')}</div>`);$('#shb').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{closeSheet();irTab(b.dataset.go)})};
-  ({geral:tabGeral,mesa:tabMesa,locais:tabLocais,arvores:tabArvores,fichas:tabFichas,jogadores:tabJogadores,sistemas:tabSistemas})[S.tab]();
+  $('#bkH').onclick=goHome;$('#bsc').onclick=busca;
+  app.querySelector('[data-mais]').onclick=()=>{sheet(`<h2>Mais da mesa</h2><div class="hub">${tabsVis().filter(t=>!NAVM.includes(t[0])).map(([k,t,d])=>`<button class="hubt" data-go="${k}" aria-current="${S.tab===k}">${ic(k)}<b>${t}</b><span>${d}</span></button>`).join('')}</div>`);$('#shb').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{closeSheet();irTab(b.dataset.go)})};
+  ({geral:tabGeral,mesa:tabMesa,locais:tabLocais,arvores:tabArvores,fichas:tabFichas,jogadores:tabJogadores,sistemas:tabSistemas,sessao:tabSessao,diario:tabDiario})[S.tab]();
+  atualizaBadges();
 }
 
 /* ----- Mesa tab ----- */
 function tabGeral(){
-  const m=S.mesa,h=isHost(),me=myFichaId();
-  const nos=S.arvores.reduce((s,a)=>s+(a.nos||[]).length,0);
+  const m=S.mesa,h=isHost(),mf=S.fichas.find(f=>f.id===myFichaId());
+  const on=S.jogadores.filter(j=>online(j)&&j.uid!==uid);
+  const resumo=h?`<div class="card resumo"><span class="lbl">Agora na mesa</span><div class="rsm"><b>${on.length}</b><span>${on.length===1?'jogador online':'jogadores online'}${on.length?': '+on.slice(0,4).map(j=>esc(j.nick)).join(', ')+(on.length>4?'…':''):''}</span></div>
+      <div class="row" style="gap:6px;margin-top:8px"><span class="tag">${S.fichas.length} fichas</span><span class="tag ${liberada()?'a':''}">Fichas ${liberada()?'liberadas':'trancadas'}</span>${(m.coHosts||[]).length?`<span class="tag">${(m.coHosts||[]).length} coanfitrião(ões)</span>`:''}</div></div>`
+    :mf?`<button class="card resumo minha" id="abrMinha">${okImg(mf.foto)?`<img class="fav" src="${esc(mf.foto)}" alt="">`:`<span class="fav">${esc(sigla(mf.nome))}</span>`}<span style="flex:1"><span class="lbl">Sua ficha</span><b class="nmf">${esc(mf.nome)}</b><span class="mu sm">Nível ${esc(num(mf.nivel,1))} · ${esc(num(mf.pontos))} ${esc(m.moeda||'Pontos')} livres</span>${tabNiv(m)?`<span style="display:block;margin-top:6px">${barraXP(mf,m)}</span>`:''}</span>${ic('seta','chev')}</button>`
+    :`<div class="card resumo"><span class="lbl">Sua ficha</span><p class="mu sm" style="margin:4px 0 0">${liberada()?'Você ainda não tem ficha nesta mesa.':'O anfitrião ainda não liberou a criação de fichas.'}</p>${liberada()&&S.src==='cloud'?'<button class="btn p" id="minha" style="margin-top:10px">Criar minha ficha</button>':''}</div>`;
   $('#tb').innerHTML=`
   <div class="rico" style="max-width:70ch;margin-bottom:14px">${rico(m.desc||'Sem descrição.')}</div>
-  <div class="stats"><div>${ic('fichas')}<b>${S.fichas.length}</b><span class="mu sm">fichas</span></div><div>${ic('arvores')}<b>${S.arvores.length}</b><span class="mu sm">árvores · ${nos} hab.</span></div><div>${ic('sistemas')}<b>${(m.sistemas||[]).length}</b><span class="mu sm">sistemas</span></div></div>
-  ${S.src==='cloud'?`<div class="card" style="margin-top:14px"><span class="lbl">Código de convite</span><div class="row" style="justify-content:space-between"><span class="code">${esc(m.codigo)}</span><button class="btn g" id="cp">Copiar</button></div></div>`:`<div class="card mu sm" style="margin-top:14px">Esta mesa está só neste aparelho, então não tem código de convite.</div>`}
-  ${!h&&S.fichas.length?`<div class="card" style="margin-top:14px"><label for="meSel" style="margin-top:0">Qual ficha é a sua?</label><select id="meSel"><option value="">— escolher —</option>${S.fichas.map(f=>`<option value="${esc(f.id)}" ${f.id===me?'selected':''}>${esc(f.nome)}</option>`).join('')}</select><p class="mu sm" style="margin-bottom:0">Assim a árvore já abre mostrando o seu progresso.</p></div>`:''}
-  ${!h&&S.src==='cloud'&&!S.fichas.some(f=>f.ownerId===uid)&&!pendM().some(o=>o.t==='ficha')&&liberada()?`<button class="btn p" id="minha" style="margin-top:14px">Criar minha ficha</button>`:''}
-  ${ttl('Explorar')}<div class="hub">${TABS.slice(1).map(([k,t,d])=>`<button class="hubt" data-go="${k}">${ic(k)}<b>${t}</b><span>${d}</span></button>`).join('')}</div>
+  ${resumo}
+  ${S.src==='cloud'?`<div class="card" style="margin-top:14px"><span class="lbl">Convite</span><div class="row" style="justify-content:space-between"><span class="code">${esc(m.codigo)}</span><span class="row" style="gap:6px"><button class="btn g sm2" id="cp">Copiar código</button><button class="btn p sm2" id="cpLk">Enviar link</button></span></div></div>`:''}
+  <div class="mob">${ttl('Mais da mesa')}<div class="hub">${tabsVis().filter(t=>!NAVM.includes(t[0])).map(([k,t,d])=>`<button class="hubt" data-go="${k}">${ic(k)}<b>${t}</b><span>${d}</span></button>`).join('')}</div></div>
   ${ttl('Atributos')}
-  ${(m.atributos||[]).length?`<div class="row">${m.atributos.map(a=>`<span class="tag">${esc(a.nome)} · máx ${esc(a.max)}</span>`).join('')}</div>`:'<p class="mu">Nenhum atributo definido.</p>'}
+  ${(m.atributos||[]).length?`<div class="row">${m.atributos.map(a=>`<span class="tag"><i class="cdot" style="background:${esc(corOk(a.cor))}"></i>${esc(a.nome)} · máx ${esc(a.max)}</span>`).join('')}</div>`:'<p class="mu">Nenhum atributo definido.</p>'}
   <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h3 style="font-size:19px">Níveis e XP</h3>${h?'<button class="btn g sm2" id="edN">Editar níveis</button>':''}</div>${resumoNiveis(m)}</div>
-  ${h?`<div class="acts" style="max-width:640px"><button class="btn" id="edM">Editar mesa e atributos</button><button class="btn d" id="dlM">Apagar mesa</button></div>`:''}`;
+  ${h?`<div class="acts" style="max-width:640px"><button class="btn" id="edM">Editar mesa e atributos</button>${menuBtn('mnM')}</div>`:''}`;
   $('#tb').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>irTab(b.dataset.go));
   const cp=$('#cp');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(m.codigo);toast('Código copiado.')}catch{toast('Copie à mão: '+m.codigo)}};
-  const ms=$('#meSel');if(ms)ms.onchange=()=>{LS.set('rpgf.me.'+m.id,ms.value||null);S.ficha=ms.value||null;toast('Ficha escolhida.')};
+  const lk=$('#cpLk');if(lk)lk.onclick=()=>compartilhaLink(m);
   const mn=$('#minha');if(mn)mn.onclick=()=>editFicha(null,true);
+  const am=$('#abrMinha');if(am)am.onclick=()=>verFicha(mf.id);
   hidrata($('#tb'));const en=$('#edN');if(en)en.onclick=editNiveis;
-  if(h){$('#edM').onclick=editMesa;$('#dlM').onclick=apagarMesa}
+  if(h){$('#edM').onclick=editMesa;$('#mnM').onclick=()=>abrirMenu('Mesa',[
+    {t:'Exportar backup (.json)',fn:exportarMesa},
+    {t:'Duplicar como modelo (sem fichas)',fn:duplicarMesa},
+    ...(isDono()?[{t:'Apagar mesa',fn:apagarMesa,perigo:true}]:[])])}
 }
 function editMesa(){
   const m=S.mesa;let at=(m.atributos||[]).map(a=>({...a}));
-  const rows=()=>at.map((a,i)=>`<div class="ed"><input data-an="${i}" value="${esc(a.nome)}" aria-label="Nome do atributo"><input data-am="${i}" type="number" min="1" value="${esc(a.max)}" aria-label="Máximo"><button class="btn g" data-ad="${i}" aria-label="Remover">×</button></div>`).join('');
+  const rows=()=>at.map((a,i)=>`<div class="ed ed4"><input data-an="${i}" value="${esc(a.nome)}" aria-label="Nome do atributo"><input data-am="${i}" type="number" min="1" value="${esc(a.max)}" aria-label="Máximo"><input data-ac="${i}" type="color" value="${esc(corOk(a.cor))}" aria-label="Cor da barra" class="cor"><button class="btn g" data-ad="${i}" aria-label="Remover">×</button></div>`).join('');
   sheet(`<h2>Editar mesa</h2>
   <label for="eN">Nome</label><input id="eN" maxlength="60" value="${esc(m.nome)}">
   <label for="eD">Descrição</label>${ricoBar('eD')}<textarea id="eD" maxlength="6000" style="min-height:120px">${esc(m.desc)}</textarea>
   <div class="two"><div><label for="eP">Pontos por nível</label><input id="eP" type="number" min="0" value="${esc(m.pontosPorNivel??2)}" ${tabNiv(m)?'disabled title="Definido na tabela de níveis"':''}></div><div><label for="eM">Nome dos pontos</label><input id="eM" maxlength="20" value="${esc(m.moeda||'Pontos')}"></div></div>
-  <label>Atributos (nome e valor máximo)</label><div id="atL">${rows()}</div><button class="btn g" id="atA">+ Atributo</button>
+  <label>Atributos (nome, máximo e cor da barra)</label><div id="atL">${rows()}</div><button class="btn g" id="atA">+ Atributo</button>
   <div class="acts"><button class="btn g" data-close>Cancelar</button><button class="btn p" id="eOk">Salvar</button></div>`);
   ligaRico('eD');
-  const sync=()=>{at=at.map((a,i)=>({...a,nome:$(`[data-an="${i}"]`).value,max:num($(`[data-am="${i}"]`).value,100)}))};
+  const sync=()=>{at=at.map((a,i)=>({...a,nome:$(`[data-an="${i}"]`).value,max:num($(`[data-am="${i}"]`).value,100),cor:$(`[data-ac="${i}"]`).value}))};
   const bind=()=>{document.querySelectorAll('[data-ad]').forEach(b=>b.onclick=()=>{sync();at.splice(+b.dataset.ad,1);$('#atL').innerHTML=rows();bind()})};bind();
-  $('#atA').onclick=()=>{sync();at.push({id:rid(6),nome:'',max:100});$('#atL').innerHTML=rows();bind()};
+  $('#atA').onclick=()=>{sync();at.push({id:rid(6),nome:'',max:100,cor:CORES[at.length%CORES.length]});$('#atL').innerHTML=rows();bind()};
   $('#eOk').onclick=async()=>{sync();const nome=$('#eN').value.trim();if(!nome)return toast('A mesa precisa de nome.');
     await put('mesa',{...m,nome,desc:$('#eD').value.trim(),pontosPorNivel:tabNiv(m)?m.pontosPorNivel:num($('#eP').value,2),moeda:$('#eM').value.trim()||'Pontos',atributos:at.filter(a=>a.nome.trim())});closeSheet()};
 }
 async function apagarMesa(){
-  if(!await ask('Apagar "'+S.mesa.nome+'" com todas as fichas e árvores? Não tem volta.','Apagar mesa'))return;
-  const id=S.mesa.id;
-  if(S.src==='local'){const L=loc.all();delete L.mesas[id];loc.save(L)}
-  else{stopSubs();try{for(const f of S.fichas)await db.doc('mesas/'+id+'/fichas/'+f.id).delete();for(const a of S.arvores)await db.doc('mesas/'+id+'/arvores/'+a.id).delete();await db.doc('mesas/'+id).delete()}catch(e){toast(errMsg(e))}}
+  if(!isDono())return toast('Só o dono da mesa pode apagar.');
+  if(!await ask('Apagar "'+S.mesa.nome+'" com fichas, árvores, locais, mensagens, imagens e diário? Não tem volta.','Apagar mesa'))return;
+  const id=S.mesa.id,base='mesas/'+id;
+  if(S.src==='local'){const L=loc.all();delete L.mesas[id];loc.save(L);toast('Mesa apagada.');return goHome()}
+  const locais=S.locais.map(l=>l.id);if(!locais.includes(MESA_LID))locais.push(MESA_LID);
+  stopSubs();sairCall();fecharChat();toast('Apagando tudo…');
+  const apagaCol=async path=>{try{const q=await db.collection(path).get();const ds=q.docs.map(d=>d.id);for(let i=0;i<ds.length;i+=20)await Promise.all(ds.slice(i,i+20).map(x=>db.doc(path+'/'+x).delete().catch(()=>{})))}catch{}};
+  try{
+    for(const l of locais){await apagaCol(base+'/locais/'+l+'/msgs');await apagaCol(base+'/locais/'+l+'/digitando')}
+    for(const c of ['locais','fichas','arvores','imagens','diario','privado','call','jogadores'])await apagaCol(base+'/'+c);
+    await db.doc(base).delete();
+  }catch(e){toast(errMsg(e))}
+  const j=LS.get('rpgf.joined',[]).filter(x=>x!==id);LS.set('rpgf.joined',j);
   toast('Mesa apagada.');goHome();
 }
 
@@ -716,22 +775,24 @@ function tabArvores(){
   const moeda=S.mesa.moeda||'Pontos';
   $('#tb').innerHTML=`
   <div class="chips">${S.arvores.map(x=>`<button class="chip" data-arv="${esc(x.id)}" aria-pressed="${x.id===S.arv}">${esc(x.nome)}</button>`).join('')}${h?'<button class="chip" id="nArv">+ Nova árvore</button>':''}</div>
+  ${h&&a?`<div class="seg" role="tablist"><button data-md="ed" aria-pressed="${!S.ficha}">${ic('engrenagem','ics')} Editar árvore</button><button data-md="pg" aria-pressed="${!!S.ficha}">${ic('fichas','ics')} Ver progresso de uma ficha</button></div>`:''}
   ${!a?`<div class="empty" style="margin-top:14px">${h?'Crie a primeira árvore de habilidades.':'O anfitrião ainda não criou árvores.'}</div>`:`
   <div class="row" style="margin-top:14px;justify-content:space-between">
-    <div style="flex:1 1 240px"><label for="fSel" style="margin-top:0">Ver progresso da ficha</label><select id="fSel"><option value="">${h?'Nenhuma (modo edição)':'— escolher ficha —'}</option>${S.fichas.map(x=>`<option value="${esc(x.id)}" ${x.id===S.ficha?'selected':''}>${esc(x.nome)} · nv ${esc(x.nivel??1)}</option>`).join('')}</select></div>
+    <div style="flex:1 1 240px;${h&&!S.ficha?'display:none':''}"><label for="fSel" style="margin-top:0">Ficha</label><select id="fSel"><option value="">${h?'— escolher ficha —':'— escolher ficha —'}</option>${S.fichas.map(x=>`<option value="${esc(x.id)}" ${x.id===S.ficha?'selected':''}>${esc(x.nome)} · nv ${esc(x.nivel??1)}</option>`).join('')}</select></div>
     ${f?`<div style="text-align:end"><span class="mu sm">${esc(moeda)} livres</span><div class="pts" id="ptsN">${esc(num(f.pontos))}</div></div>`:''}
   </div>
   ${okImg(a.capa)?`<img class="cover" src="${esc(a.capa)}" alt="">`:''}
   ${a.desc?`<p class="mu sm" style="margin:10px 0 0">${esc(a.desc)}</p>`:''}
   <div class="tree" id="tree"></div>
   <div class="legend">${f?'<span><i style="background:var(--ac);border-color:var(--ac)"></i>Desbloqueada</span><span><i style="border-color:var(--ac)"></i>Pode desbloquear</span><span><i style="opacity:.5"></i>Bloqueada</span>':'<span>Toque numa habilidade para ver os detalhes'+(h?' ou editar':'')+'.</span>'}</div>
-  ${h?`<div class="acts" style="max-width:640px"><button class="btn p" id="nNo">+ Habilidade</button><button class="btn" id="eArv">Editar árvore</button><button class="btn d" id="dArv">Apagar árvore</button></div>`:''}`}`;
+  ${h&&!S.ficha?`<div class="acts" style="max-width:640px"><button class="btn p" id="nNo">+ Habilidade</button><button class="btn" id="eArv">Nome e capa</button>${menuBtn('mArv')}</div>`:''}`}`;
   document.querySelectorAll('[data-arv]').forEach(b=>b.onclick=()=>{S.arv=b.dataset.arv;render()});
   const na=$('#nArv');if(na)na.onclick=()=>editArvore(null);
   if(!a)return;
-  $('#fSel').onchange=e=>{S.ficha=e.target.value||null;if(!h&&S.ficha)LS.set('rpgf.me.'+S.mesa.id,S.ficha);render()};
+  $('#fSel').onchange=e=>{S.ficha=e.target.value||null;render()};
   drawTree(a,f);
-  if(h){$('#nNo').onclick=()=>editNo(a,null);$('#eArv').onclick=()=>editArvore(a);$('#dArv').onclick=async()=>{if(await ask('Apagar a árvore "'+a.nome+'"?','Apagar'))del('arvores',a.id)}}
+  document.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{if(b.dataset.md==='ed'){S.ficha=null;render()}else{if(!S.fichas.length)return toast('Nenhuma ficha na mesa ainda.');S.ficha=S.ficha||S.fichas[0].id;render()}});
+  if(h&&!S.ficha){$('#nNo').onclick=()=>editNo(a,null);$('#eArv').onclick=()=>editArvore(a);$('#mArv').onclick=()=>abrirMenu(a.nome,[{t:'Apagar árvore',perigo:true,fn:async()=>{if(await ask('Apagar a árvore "'+a.nome+'"?','Apagar'))del('arvores',a.id)}}])}
 }
 function drawTree(a,f){
   const nos=a.nos||[],el=$('#tree');
@@ -742,31 +803,35 @@ function drawTree(a,f){
   const has=f?f.skills||[]:[];
   const lines=nos.flatMap(n=>(n.req||[]).filter(r=>pos[r]).map(r=>{const A=pos[r],B=pos[n.id],m=(A.y+B.y)/2;const on=has.includes(a.id+':'+r)&&has.includes(a.id+':'+n.id);return`<path class="${on?'on':''}" vector-effect="non-scaling-stroke" d="M${A.x} ${A.y}C${A.x} ${m} ${B.x} ${m} ${B.x} ${B.y}"/>`})).join('');
   el.style.height=H+'px';
-  el.innerHTML=`<svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" style="height:${H}px">${lines}</svg>`+nos.map(n=>{const p=pos[n.id],st=estado(a,n,f);return`<button class="nd ${st}" data-no="${esc(n.id)}" style="left:${p.x}%;top:${p.y-31}px"><span class="o">${okImg(n.img)?`<img src="${esc(n.img)}" alt="">`:esc((n.sig||sigla(n.nome)).slice(0,3))}</span><span class="t">${esc(n.nome)}</span><span class="c">${esc(num(n.custo,1))} pt · nv ${esc(num(n.nivel,1))}</span></button>`}).join('');
-  el.querySelectorAll('[data-no]').forEach(b=>b.onclick=()=>verNo(a,b.dataset.no));
+  el.innerHTML=`<svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" style="height:${H}px">${lines}</svg>`+nos.map(n=>{const p=pos[n.id],st=estado(a,n,f);return`<button class="nd ${st}" data-no="${esc(n.id)}" style="left:${p.x}%;top:${p.y-31}px"><span class="o">${okImg(n.img)?`<img src="${esc(n.img)}" alt="">`:n.imgId?`<img data-img="${esc(n.imgId)}" alt="">`:esc((n.sig||sigla(n.nome)).slice(0,3))}</span><span class="t">${esc(n.nome)}</span><span class="c">${esc(num(n.custo,1))} pt · nv ${esc(num(n.nivel,1))}</span></button>`}).join('');
+  hidrataSem(el);el.querySelectorAll('[data-no]').forEach(b=>b.onclick=()=>verNo(a,b.dataset.no));
 }
 function verNo(a,id){
   const n=(a.nos||[]).find(x=>x.id===id);if(!n)return;
   const f=S.fichas.find(x=>x.id===S.ficha),st=estado(a,n,f),h=isHost();
   const nome=r=>{const x=(a.nos||[]).find(y=>y.id===r);return x?x.nome:'?'};
   const msg={on:'Desbloqueada nesta ficha.',pode:'Pronta para desbloquear.',off:'Precisa das habilidades anteriores.',nivel:'Precisa de nível '+num(n.nivel,1)+'.',caro:'Faltam pontos.'}[st]||'';
-  const pedido=f&&pendM().some(o=>o.t==='unlock'&&o.f===f.id&&o.a===a.id&&o.n===n.id);
-  sheet(`${okImg(n.img)?`<img src="${esc(n.img)}" alt="" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--ac);display:block;margin-bottom:12px">`:''}<h2>${esc(n.nome)}</h2><p>${esc(n.desc||'Sem descrição.')}</p>
+  sheet(`${okImg(n.img)||n.imgId?`<img ${okImg(n.img)?`src="${esc(n.img)}"`:`data-img="${esc(n.imgId)}"`} alt="" class="noimg">`:''}<h2>${esc(n.nome)}</h2><p>${esc(n.desc||'Sem descrição.')}</p>
   <div class="row"><span class="tag a">Custo ${esc(num(n.custo,1))}</span><span class="tag">Nível mínimo ${esc(num(n.nivel,1))}</span></div>
   ${(n.req||[]).length?`<p class="sm mu">Requer: ${n.req.map(r=>esc(nome(r))).join(', ')}</p>`:'<p class="sm mu">Habilidade inicial, sem requisito.</p>'}
   ${f?`<p class="sm"><b>${esc(f.nome)}:</b> ${esc(msg)}</p>`:''}
   <div class="acts">
-    ${f&&canPlay(f)&&st==='pode'?(pedido?'<button class="btn" disabled>Pedido enviado, aguardando anfitrião</button>':'<button class="btn p" id="up">Desbloquear</button>'):''}
-    ${f&&h&&st==='on'?'<button class="btn d" id="rm">Remover e devolver pontos</button>':''}
-    ${h?'<button class="btn" id="fi">+ Habilidade depois desta</button><button class="btn" id="ed">Editar</button><button class="btn d" id="dl">Apagar</button>':''}
-    ${!f&&!h?'<button class="btn g" data-close>Fechar</button>':''}
+    ${f&&canPlay(f)&&st==='pode'?'<button class="btn p" id="up">Desbloquear</button>':''}
+    ${h&&!f?'<button class="btn p" id="ed">Editar</button>':''}
+    ${!h&&!(f&&canPlay(f)&&st==='pode')?'<button class="btn g" data-close>Fechar</button>':''}
+    ${h?menuBtn('noMn'):''}
   </div>
   ${f&&!canPlay(f)&&st==='pode'?'<p class="mu sm">Essa ficha não é sua: só o dono dela ou o anfitrião desbloqueiam.</p>':''}`);
-  const up=$('#up');if(up)up.onclick=async()=>{if(!h&&!canWrite){closeSheet();enviar({t:'unlock',f:f.id,a:a.id,n:n.id});return}up.disabled=true;const nf={...f,skills:[...(f.skills||[]),a.id+':'+n.id],pontos:num(f.pontos)-num(n.custo,1)};if(await put('fichas',nf)){closeSheet();toast(n.nome+' desbloqueada!')}else up.disabled=false};
-  const rm=$('#rm');if(rm)rm.onclick=async()=>{const ds=descend(a.nos,n.id);const tira=[n.id,...ds].filter(x=>(f.skills||[]).includes(a.id+':'+x));const dev=tira.reduce((s,x)=>s+num(((a.nos||[]).find(y=>y.id===x)||{}).custo,1),0);
+  hidrata($('#shb'));
+  const up=$('#up');if(up)up.onclick=async()=>{up.disabled=true;const nf={...f,skills:[...(f.skills||[]),a.id+':'+n.id],pontos:num(f.pontos)-num(n.custo,1)};if(await put('fichas',nf)){closeSheet();toast(n.nome+' desbloqueada!')}else up.disabled=false};
+  const tirar=async()=>{const ds=descend(a.nos,n.id);const tira=[n.id,...ds].filter(x=>(f.skills||[]).includes(a.id+':'+x));const dev=tira.reduce((s,x)=>s+num(((a.nos||[]).find(y=>y.id===x)||{}).custo,1),0);
     await put('fichas',{...f,skills:(f.skills||[]).filter(k=>!tira.map(x=>a.id+':'+x).includes(k)),pontos:num(f.pontos)+dev});closeSheet();toast('Devolvidos '+dev+' pontos.')};
-  if(h){$('#fi').onclick=()=>editNo(a,null,n.id);$('#ed').onclick=()=>editNo(a,n);
-    $('#dl').onclick=async()=>{if(!await ask('Apagar a habilidade "'+n.nome+'"?','Apagar'))return;await put('arvores',{...a,nos:a.nos.filter(x=>x.id!==n.id).map(x=>({...x,req:(x.req||[]).filter(r=>r!==n.id)}))})}}
+  const ed=$('#ed');if(ed)ed.onclick=()=>editNo(a,n);
+  const nm=$('#noMn');if(nm)nm.onclick=()=>abrirMenu(n.nome,[
+    ...(f&&st==='on'?[{t:'Remover de '+f.nome+' e devolver pontos',fn:tirar}]:[]),
+    {t:'Editar habilidade',fn:()=>editNo(a,n)},
+    {t:'+ Habilidade depois desta',fn:()=>editNo(a,null,n.id)},
+    {t:'Apagar habilidade',perigo:true,fn:async()=>{if(!await ask('Apagar a habilidade "'+n.nome+'"?','Apagar'))return;await put('arvores',{...a,nos:a.nos.filter(x=>x.id!==n.id).map(x=>({...x,req:(x.req||[]).filter(r=>r!==n.id)}))})}}]);
 }
 function editArvore(a){
   sheet(`<h2>${a?'Editar árvore':'Nova árvore'}</h2>
@@ -785,14 +850,15 @@ function editNo(a,n,pai){
   <label for="kN">Nome</label><input id="kN" maxlength="40" value="${esc(n?n.nome:'')}">
   <label for="kD">Descrição / efeito</label><textarea id="kD" maxlength="500">${esc(n?n.desc:'')}</textarea>
   <div class="two"><div><label for="kC">Custo em pontos</label><input id="kC" type="number" min="0" value="${esc(n?num(n.custo,1):1)}"></div><div><label for="kL">Nível mínimo</label><input id="kL" type="number" min="1" value="${esc(n?num(n.nivel,1):1)}"></div></div>
-  ${pickHTML('Imagem da habilidade (aparece no círculo)',n&&n.img,false)}
+  ${pickHTML('Imagem da habilidade (aparece no círculo)',n&&(okImg(n.img)?n.img:imgCache.get(S.mesa.id+'/'+n.imgId)),false)}
   <label for="kS">Sigla no círculo, se não tiver imagem (até 3 letras)</label><input id="kS" maxlength="3" value="${esc(n?n.sig||'':'')}" placeholder="Automática">
   <label>Requisitos (precisa ter antes)</label>${opts.length?opts.map(x=>`<label class="ck"><input type="checkbox" value="${esc(x.id)}" data-rq ${req.includes(x.id)?'checked':''}>${esc(x.nome)}</label>`).join(''):'<p class="mu sm">Nenhuma outra habilidade ainda: esta será inicial.</p>'}
   <div class="acts"><button class="btn g" data-close>Cancelar</button><button class="btn p" id="kOk">Salvar</button></div>`);
   const img=pickBind(n&&n.img,96,true);
   $('#kOk').onclick=async()=>{const nome=$('#kN').value.trim();if(!nome)return toast('Dê um nome à habilidade.');
     const obj={id:n?n.id:rid(8),nome,desc:$('#kD').value.trim(),custo:Math.max(0,num($('#kC').value,1)),nivel:Math.max(1,num($('#kL').value,1)),sig:$('#kS').value.trim().toUpperCase()||sigla(nome),req:[...document.querySelectorAll('[data-rq]:checked')].map(c=>c.value)};
-    if(img())obj.img=img();
+    const im=img();
+    if(im){if(n&&(im===n.img||im===imgCache.get(S.mesa.id+'/'+n.imgId))){if(n.img)obj.img=n.img;else obj.imgId=n.imgId}else if(S.src==='cloud'){try{obj.imgId=await guardaImg(im)}catch{return toast('Não deu para enviar a imagem.')}}else obj.img=im}
     await put('arvores',{...a,nos:n?nos.map(x=>x.id===n.id?obj:x):[...nos,obj]});closeSheet()};
 }
 
@@ -808,45 +874,37 @@ function pickBind(atual,lado,quad){
 
 /* ----- Jogadores tab ----- */
 function tabJogadores(){
-  const h=isHost(),on=new Set();
-  S.jogadores.forEach(j=>{if(Date.now()-num(j.visto)<600000)on.add(j.uid)});
-  let lista;
-  if(S.src==='local')lista=[...new Set(S.fichas.map(f=>f.jogador).filter(Boolean))].map(n=>({nick:n,local:true}));
-  else lista=S.jogadores.slice().sort((a,b)=>num(a.entrou)-num(b.entrou));
-  const fichasDe=j=>S.fichas.filter(f=>j.local?f.jogador===j.nick:f.ownerId===j.uid);
+  const h=isHost(),dono=isDono(),co=S.mesa.coHosts||[];
+  const lista=S.jogadores.filter(j=>j.uid!==S.mesa.hostId).sort((a,b)=>(online(b)?1:0)-(online(a)?1:0)||num(a.entrou)-num(b.entrou));
+  const hostJ=S.jogadores.find(j=>j.uid===S.mesa.hostId);
+  const fichasDe=j=>S.fichas.filter(f=>f.ownerId===j.uid);
   const dt=t=>{try{return new Date(t).toLocaleDateString('pt-BR')}catch{return''}};
-  $('#tb').innerHTML=`<p class="mu" style="margin-top:0;max-width:62ch">${S.src==='local'?'Jogadores tirados das fichas desta mesa.':'Todo mundo que entrou nesta mesa com o código.'}</p>
-  <div class="card" style="margin-bottom:10px"><div class="row" style="justify-content:space-between"><b>Anfitrião</b><span class="tag a">${S.mesa.hostId===uid||S.src==='local'?'Você':'Dono da mesa'}</span></div></div>
-  ${lista.length?`<div class="list">${lista.map(j=>{const fs=fichasDe(j);return`<div class="item"><div class="row" style="justify-content:space-between"><h3><span class="dot ${on.has(j.uid)?'on':''}"></span>${esc(j.nick||'Jogador')}${j.uid===uid?' (você)':''}</h3>${h&&!j.local?`<button class="btn g" data-rmj="${esc(j.id)}" style="min-height:36px;padding:4px 12px">Remover</button>`:''}</div>
-    <span class="mu sm">${j.local?'':(on.has(j.uid)?'Ativo agora · ':'')+'Entrou em '+esc(dt(j.entrou))+' · '}${fs.length?'Ficha: '+fs.map(f=>esc(f.nome)+' (nv '+esc(num(f.nivel,1))+')').join(', '):'Sem ficha ainda'}</span></div>`}).join('')}</div>`:`<div class="empty">Ninguém entrou ainda.${S.src==='cloud'?' Passe o código <b>'+esc(S.mesa.codigo)+'</b> pros jogadores.':''}</div>`}`;
-  document.querySelectorAll('[data-rmj]').forEach(b=>b.onclick=async()=>{const j=S.jogadores.find(x=>x.id===b.dataset.rmj);if(j&&await ask('Tirar '+(j.nick||'este jogador')+' da lista? A ficha dele continua.','Remover'))del('jogadores',j.id)});
+  const onde=j=>{const o=j.onde||'';if(!online(j))return 'visto '+quando(j.visto);if(o===MESA_LID||o==='mesa')return 'na Mesa';const l=S.locais.find(x=>x.id===o);if(l)return 'em '+l.nome;const t=TABS.find(x=>x[0]===o);return t?'em '+t[1]:'online'};
+  $('#tb').innerHTML=`<p class="mu" style="margin-top:0;max-width:62ch">Todo mundo que entrou nesta mesa com o código.</p>
+  <div class="card" style="margin-bottom:10px"><div class="row" style="justify-content:space-between"><h3><span class="dot ${hostJ&&online(hostJ)?'on':''}"></span>${esc(hostJ?hostJ.nick:'Anfitrião')}${S.mesa.hostId===uid?' (você)':''}</h3><span class="tag a">Anfitrião</span></div></div>
+  ${lista.length?`<div class="list">${lista.map(j=>{const fs=fichasDe(j),ch=co.includes(j.uid);return`<div class="item"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h3><span class="dot ${online(j)?'on':''}"></span>${esc(j.nick||'Jogador')}${j.uid===uid?' (você)':''}</h3><span class="row" style="gap:6px;flex-wrap:nowrap">${ch?'<span class="tag a">Coanfitrião</span>':''}${dono?menuBtn('',`data-jm="${esc(j.id)}"`):''}</span></div>
+    <span class="mu sm">${esc(onde(j))} · entrou em ${esc(dt(j.entrou))} · ${fs.length?'Ficha: '+fs.map(f=>esc(f.nome)+' (nv '+esc(num(f.nivel,1))+')').join(', '):'sem ficha'}</span></div>`}).join('')}</div>`:`<div class="empty">Ninguém entrou ainda. Mande o código <b>${esc(S.mesa.codigo)}</b> ou o link de convite.</div>`}
+  ${dono?'<p class="mu sm" style="margin-top:12px">Coanfitriões editam a mesa, árvores, fichas e locais e moderam o chat. Só você apaga a mesa e muda cargos.</p>':''}`;
+  document.querySelectorAll('[data-jm]').forEach(b=>b.onclick=()=>{const j=S.jogadores.find(x=>x.id===b.dataset.jm);if(!j)return;const ch=co.includes(j.uid);
+    abrirMenu(j.nick||'Jogador',[
+      {t:ch?'Tirar cargo de coanfitrião':'Tornar coanfitrião',fn:async()=>{const n=ch?co.filter(x=>x!==j.uid):[...co,j.uid];if(await put('mesa',{...S.mesa,coHosts:n}))toast(ch?'Cargo removido.':(j.nick||'Jogador')+' agora é coanfitrião.')}},
+      {t:'Tirar da lista de jogadores',perigo:true,fn:async()=>{if(await ask('Tirar '+(j.nick||'este jogador')+' da lista? A ficha dele continua.','Remover'))del('jogadores',j.id)}}])});
 }
 
 /* ----- Fichas tab ----- */
 function tabFichas(){
-  const h=isHost(),at=S.mesa.atributos||[],me=myFichaId(),lib=liberada();
-  const minhaPend=pendM().find(o=>o.t==='ficha');
-  const podeCriar=!h&&S.src==='cloud'&&lib&&!S.fichas.some(f=>f.ownerId===uid)&&!minhaPend;
+  const h=isHost(),at=S.mesa.atributos||[],lib=liberada();
+  const podeCriar=!h&&S.src==='cloud'&&lib&&!S.fichas.some(f=>f.ownerId===uid);
   $('#tb').innerHTML=`
-  ${h?`<div class="card" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><div><b>Modelo da ficha</b><div class="mu sm">${(S.mesa.modeloFicha||[]).length} áreas extras · ${(S.mesa.modeloFicha||[]).reduce((n,x)=>n+(x.campos||[]).length,0)} campos</div></div><button class="btn" id="mdl">Editar modelo</button></div>
-    ${S.src==='cloud'?`<div class="row" style="justify-content:space-between;border-top:1px solid var(--ln);margin-top:12px;padding-top:12px"><div><b>Fichas dos jogadores</b><div class="sm" style="color:${lib?'var(--ac)':'var(--hot)'}">${lib?'Liberadas: jogadores podem criar e editar':'Trancadas: ninguém cria nem edita'}</div></div><button class="btn ${lib?'d':'p'}" id="lock">${lib?'Trancar':'Liberar'}</button></div>`:''}</div>`:''}
-  ${!h&&S.src==='cloud'&&!lib?`<div class="card" style="margin-bottom:14px;border-color:var(--hot)"><b>Fichas trancadas</b><p class="mu sm" style="margin:4px 0 0">O anfitrião ainda não liberou a criação e a edição de fichas. Assim que ele liberar, o botão aparece aqui.</p></div>`:''}
-  <div class="row" style="margin-bottom:14px">${h?'<button class="btn p" id="nF">+ Nova ficha</button><button class="btn" id="dX">Dar XP</button>':''}${h&&S.src==='cloud'?'<button class="btn g" id="imp">Importar por código</button>':''}${podeCriar?'<button class="btn p" id="nMinha">+ Criar minha ficha</button>':''}</div>
-  ${minhaPend?`<div class="card" style="margin-bottom:14px;border-color:var(--ac)"><div class="row" style="justify-content:space-between"><h3 style="font-size:19px">${esc(minhaPend.f.nome)}</h3><span class="tag a">Aguardando anfitrião</span></div><p class="mu sm">Sua ficha entra na mesa assim que o anfitrião estiver com o app aberto. Se demorar, mande o código pra ele importar.</p><div class="row"><button class="btn" id="cpF">Copiar código da ficha</button><button class="btn g" id="cxF">Cancelar pedido</button></div></div>`:''}
-  ${S.fichas.length?`<div class="list">${S.fichas.map(f=>`<button class="item" data-f="${esc(f.id)}"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span class="row" style="gap:10px;flex-wrap:nowrap">${okImg(f.foto)?`<img class="fav" src="${esc(f.foto)}" alt="">`:`<span class="fav">${esc(sigla(f.nome))}</span>`}<h3>${esc(f.nome)}</h3></span><span class="tag a">Nível ${esc(num(f.nivel,1))}</span></div><span class="mu sm">${esc(f.jogador||'Sem jogador')}${f.id===me?' · sua ficha':''} · ${esc(num(f.pontos))} ${esc(S.mesa.moeda||'Pontos')} · ${(f.skills||[]).length} habilidades</span>${tabNiv(S.mesa)?`<div style="margin-top:8px">${barraXP(f,S.mesa)}</div>`:''}${at.length?`<div style="display:grid;gap:5px;margin-top:10px">${at.slice(0,4).map(x=>{const v=num((f.attrs||{})[x.id]);return`<div class="row sm" style="gap:8px;flex-wrap:nowrap"><span style="width:7.5em;flex:none" class="mu">${esc(x.nome)}</span><div class="bar" style="flex:1"><i style="width:${Math.min(100,v/num(x.max,100)*100)}%"></i></div><b style="width:3em;text-align:end">${esc(v)}</b></div>`}).join('')}</div>`:''}</button>`).join('')}</div>`:`<div class="empty">${h?'Crie fichas ou libere pra os jogadores criarem as deles.':'Nenhuma ficha ainda.'}</div>`}`;
+  <div class="tbar">${h?'<button class="btn p" id="nF">+ Nova ficha</button><button class="btn" id="dX">Dar XP</button>':''}${podeCriar?'<button class="btn p" id="nMinha">+ Criar minha ficha</button>':''}<span class="tag ${lib?'a':''}" style="margin-left:auto">${ic(lib?'aberto':'cadeado','ics')} ${lib?'Liberadas':'Trancadas'}</span>${h?`<button class="ib2" id="fCfg" aria-label="Configurar fichas">${ic('engrenagem')}</button>`:''}</div>
+  ${!h&&!lib?`<p class="mu sm" style="margin:0 0 12px">O anfitrião ainda não liberou a criação e a edição de fichas.</p>`:''}
+  ${S.fichas.length?`<div class="list">${S.fichas.map(f=>`<button class="item" data-f="${esc(f.id)}"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span class="row" style="gap:10px;flex-wrap:nowrap">${okImg(f.foto)?`<img class="fav" src="${esc(f.foto)}" alt="">`:`<span class="fav">${esc(sigla(f.nome))}</span>`}<h3>${esc(f.nome)}</h3></span><span class="tag a">Nível ${esc(num(f.nivel,1))}</span></div><span class="mu sm">${esc(f.jogador||'Sem jogador')}${f.ownerId===uid?' · sua ficha':''} · ${esc(num(f.pontos))} ${esc(S.mesa.moeda||'Pontos')} · ${(f.skills||[]).length} habilidades</span>${tabNiv(S.mesa)?`<div style="margin-top:8px">${barraXP(f,S.mesa)}</div>`:''}${at.length?`<div style="display:grid;gap:5px;margin-top:10px">${at.slice(0,4).map(x=>{const v=num((f.attrs||{})[x.id]);return`<div class="row sm" style="gap:8px;flex-wrap:nowrap"><span style="width:7.5em;flex:none" class="mu">${esc(x.nome)}</span><div class="bar" style="flex:1"><i style="width:${Math.min(100,v/num(x.max,100)*100)}%"></i></div><b style="width:3em;text-align:end">${esc(v)}</b></div>`}).join('')}</div>`:''}</button>`).join('')}</div>`:`<div class="empty">${h?'Crie fichas ou libere pra os jogadores criarem as deles.':'Nenhuma ficha ainda.'}</div>`}`;
   const on=(id,fn)=>{const e=$('#'+id);if(e)e.onclick=fn};
-  on('nF',()=>editFicha(null));on('dX',()=>darXP());on('nMinha',()=>editFicha(null,true));on('imp',importar);on('mdl',editModelo);
-  on('lock',async()=>{await put('mesa',{...S.mesa,fichasLiberadas:!lib});toast(lib?'Fichas trancadas.':'Fichas liberadas pros jogadores.')});
-  on('cpF',async()=>{const c=codFicha({...minhaPend.f,ownerId:uid});try{await navigator.clipboard.writeText(c);toast('Código copiado. Mande pro anfitrião.')}catch{sheet(`<h2>Código da ficha</h2><textarea readonly style="min-height:120px">${esc(c)}</textarea>`)}});
-  on('cxF',()=>{setPendM(pendM().filter(o=>o.t!=='ficha'));render()});
+  on('nF',()=>editFicha(null));on('dX',()=>darXP());on('nMinha',()=>editFicha(null,true));
+  on('fCfg',()=>abrirMenu('Fichas da mesa',[
+    {t:lib?'Trancar fichas (ninguém cria nem edita)':'Liberar fichas (jogadores criam e editam a sua)',fn:async()=>{await put('mesa',{...S.mesa,fichasLiberadas:!lib});toast(lib?'Fichas trancadas.':'Fichas liberadas pros jogadores.')}},
+    {t:'Editar modelo da ficha ('+(S.mesa.modeloFicha||[]).length+' áreas extras)',fn:editModelo}]));
   document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>verFicha(b.dataset.f));
-}
-function importar(){
-  sheet(`<h2>Importar ficha</h2><p class="mu sm">Cole o código que o jogador te mandou (começa com GRIM1:).</p><textarea id="icd" style="min-height:120px"></textarea><div class="acts"><button class="btn g" data-close>Cancelar</button><button class="btn p" id="iok">Importar</button></div>`);
-  $('#iok').onclick=async()=>{const f=lerCod($('#icd').value);if(!f||!f.nome)return toast('Código inválido.');
-    const ex=S.fichas.find(x=>x.id===sid(f.id));const nf=limpaFicha(f,typeof f.ownerId==='string'?f.ownerId:null,S.mesa);if(!nf.ownerId)delete nf.ownerId;
-    const fin=ex?{...ex,nome:nf.nome,jogador:nf.jogador,notas:nf.notas,campos:nf.campos}:nf;
-    if(await put('fichas',fin)){closeSheet();toast('Ficha de '+nf.nome+(ex?' atualizada.':' importada.'))}};
 }
 function campoInput(k,v){
   const id='cf_'+esc(k.id),d=`data-cf="${esc(k.id)}"`,L=`<label for="${id}">${esc(k.nome)}${k.tipo==='barra'?' (máx '+esc(k.max)+')':''}</label>`;
@@ -860,41 +918,44 @@ function campoInput(k,v){
 const camposHTML=f=>(S.mesa.modeloFicha||[]).map(sec=>`<h3 style="margin:20px 0 0;font-size:18px">${esc(sec.nome)}</h3>${(sec.campos||[]).map(k=>campoInput(k,((f&&f.campos)||{})[k.id])).join('')||'<p class="mu sm">Sem campos.</p>'}`).join('');
 function lerCampos(){const o={};$('#shb').querySelectorAll('[data-cf]').forEach(i=>{o[i.dataset.cf]=i.type==='checkbox'?i.checked:i.value});return limpaCampos(o,S.mesa)}
 function camposVer(f){return(S.mesa.modeloFicha||[]).map(sec=>{const rows=(sec.campos||[]).map(k=>{const v=(f.campos||{})[k.id];
-  if(k.tipo==='barra'){const n=num(v);return`<div class="row sm" style="gap:8px;flex-wrap:nowrap;margin:5px 0"><span style="width:7.5em;flex:none">${esc(k.nome)}</span><div class="bar" style="flex:1"><i style="width:${Math.min(100,n/num(k.max,100)*100)}%"></i></div><b style="width:4.5em;text-align:end">${esc(n)}/${esc(k.max)}</b></div>`}
+  if(k.tipo==='barra'){const n=num(v);return`<div class="row sm" style="gap:8px;flex-wrap:nowrap;margin:5px 0"><span style="width:7.5em;flex:none">${esc(k.nome)}</span><div class="bar" style="flex:1"><i style="width:${Math.min(100,n/num(k.max,100)*100)}%;${barCor(k.cor)}"></i></div><b style="width:4.5em;text-align:end">${esc(n)}/${esc(k.max)}</b></div>`}
   const t=k.tipo==='check'?(v?'Sim':'Não'):(v===''||v==null?'—':v);return`<div class="sm" style="margin:5px 0"><span class="mu">${esc(k.nome)}:</span> <span style="white-space:pre-wrap">${esc(t)}</span></div>`}).join('');
   return`<h3 class="sh3">${esc(sec.nome)}</h3>${rows||'<p class="mu sm">Sem campos.</p>'}`}).join('')}
 function verFicha(id){
   const f=S.fichas.find(x=>x.id===id);if(!f)return;const h=isHost(),at=S.mesa.atributos||[];
   const skills=S.arvores.map(a=>({a,l:(a.nos||[]).filter(n=>(f.skills||[]).includes(a.id+':'+n.id))})).filter(x=>x.l.length);
-  const editPend=pendM().some(o=>o.t==='edit'&&o.f.id===f.id);
   sheet(`<div class="fhead">${okImg(f.foto)?`<img class="fot" src="${esc(f.foto)}" alt="">`:`<span class="fot fs">${esc(sigla(f.nome))}</span>`}<div class="fid"><h2>${esc(f.nome)}</h2><span class="mu sm">${esc(f.jogador||'Sem jogador')}</span><span class="fpts"><b>${esc(num(f.pontos))}</b> ${esc(S.mesa.moeda||'Pontos')} livres</span></div><div class="lvb"><span>NV.</span><b>${esc(String(num(f.nivel,1)).padStart(2,'0'))}</b></div></div>
   <div class="xpw">${barraXP(f,S.mesa)}</div>
-  ${at.length?`<h3 class="sh3">Atributos</h3><div style="display:grid;gap:7px">${at.map(x=>{const v=num((f.attrs||{})[x.id]);return`<div class="row sm" style="gap:8px;flex-wrap:nowrap"><span style="width:7.5em;flex:none">${esc(x.nome)}</span><div class="bar" style="flex:1"><i style="width:${Math.min(100,v/num(x.max,100)*100)}%"></i></div><b style="width:4.5em;text-align:end">${esc(v)}/${esc(x.max)}</b></div>`}).join('')}</div>`:''}
+  ${at.length?`<h3 class="sh3">Atributos</h3><div style="display:grid;gap:7px">${at.map(x=>{const v=num((f.attrs||{})[x.id]);return`<div class="row sm" style="gap:8px;flex-wrap:nowrap"><span style="width:7.5em;flex:none">${esc(x.nome)}</span><div class="bar" style="flex:1"><i style="width:${Math.min(100,v/num(x.max,100)*100)}%;${barCor(x.cor)}"></i></div><b style="width:4.5em;text-align:end">${esc(v)}/${esc(x.max)}</b>${canPlay(f)&&S.src==='cloud'?`<button class="rl" data-rl="${esc(x.id)}" aria-label="Rolar ${esc(x.nome)}" title="Rolar 1d20 + ${esc(x.nome)}">${ic('mesa')}</button>`:''}</div>`}).join('')}</div>${canPlay(f)&&S.src==='cloud'?'<p class="mu sm" style="margin:6px 0 0">Toque no dado para rolar 1d20 + o atributo no chat.</p>':''}`:''}
   ${camposVer(f)}
   <h3 class="sh3">Habilidades</h3>${skills.length?skills.map(s=>`<p class="sm" style="margin:4px 0"><b>${esc(s.a.nome)}:</b> ${s.l.map(n=>esc(n.nome)).join(', ')}</p>`).join(''):'<p class="mu sm">Nenhuma ainda.</p>'}
   ${f.notas?`<h3 class="sh3">Anotações</h3><div class="rico sm">${rico(f.notas)}</div>`:''}
-  ${editPend?'<p class="sm" style="color:var(--ac)">Sua edição foi enviada e entra quando o anfitrião estiver online.</p>':''}
+  <h3 class="sh3">Inventário</h3>${invHTML(f)}
   ${!h&&canPlay(f)&&!liberada()?'<p class="mu sm">Edição trancada pelo anfitrião.</p>':''}
-  <div class="acts"><button class="btn" id="vA">Ver na árvore</button>${h?`<button class="btn p" id="dx">Dar XP</button>${nivelMax(S.mesa)&&num(f.nivel,1)>=nivelMax(S.mesa)?'':`<button class="btn" id="lv">Subir de nível (+${esc(ptsDoNivel(S.mesa,num(f.nivel,1)+1))} pts)</button>`}<button class="btn" id="eF">Editar</button><button class="btn d" id="dF">Apagar</button>`:''}${!h&&canPlay(f)&&liberada()?'<button class="btn" id="eF">Editar minha ficha</button>':''}</div>`);
+  <div class="acts"><button class="btn" id="vA">Ver na árvore</button>${h?`<button class="btn p" id="dx">Dar XP</button>${menuBtn('fMn')}`:''}${!h&&canPlay(f)&&liberada()?'<button class="btn" id="eF">Editar minha ficha</button>':''}</div>`);
+  ligaInv(f);
+  $('#shb').querySelectorAll('[data-rl]').forEach(b=>b.onclick=()=>{const x=at.find(y=>y.id===b.dataset.rl);if(!x)return;const v=num((f.attrs||{})[x.id]);const d=rolar('1d20'+(v?(v>0?'+':'')+v:''));if(!d)return;d.rot=x.nome;const alvo=chatAlvo();closeSheet();enviaMsg(alvo,{tipo:'dado',dado:d,fid:f.id}).then(ok=>{if(ok)toast(f.nome+' rolou '+x.nome+': '+d.total)})});
+  const fm=$('#fMn');if(fm)fm.onclick=()=>abrirMenu(f.nome,[
+    ...(nivelMax(S.mesa)&&num(f.nivel,1)>=nivelMax(S.mesa)?[]:[{t:'Subir de nível (+'+ptsDoNivel(S.mesa,num(f.nivel,1)+1)+' pts)',fn:async()=>{const g=sobeNivel(f,S.mesa);if(!g)return;const t=tabNiv(S.mesa);if(t&&num(g.xp)<num(t[g.nivel-1].xp))g.xp=num(t[g.nivel-1].xp);await put('fichas',g);toast(f.nome+' subiu para o nível '+(num(f.nivel,1)+1)+'!')}}]),
+    {t:'Editar ficha',fn:()=>editFicha(f)},
+    {t:'Apagar ficha',perigo:true,fn:async()=>{if(await ask('Apagar a ficha de "'+f.nome+'"?','Apagar'))del('fichas',f.id)}}]);
   hidrata($('#shb'));const fi=$('#shb .fot');if(fi)fi.onclick=()=>sheet(`<img src="${esc(f.foto)}" alt="" style="width:100%;border-radius:12px">`);
   $('#vA').onclick=()=>{S.ficha=f.id;S.tab='arvores';closeSheet();render()};
-  const lv=$('#lv');if(lv)lv.onclick=async()=>{lv.disabled=true;const g=sobeNivel(f,S.mesa);if(!g)return;const t=tabNiv(S.mesa);if(t&&num(g.xp)<num(t[g.nivel-1].xp))g.xp=num(t[g.nivel-1].xp);await put('fichas',g);closeSheet();toast(f.nome+' subiu para o nível '+(num(f.nivel,1)+1)+'!')};
   const eF=$('#eF');if(eF)eF.onclick=()=>editFicha(f);const dx=$('#dx');if(dx)dx.onclick=()=>darXP(f.id);
-  const dF=$('#dF');if(dF)dF.onclick=async()=>{if(await ask('Apagar a ficha de "'+f.nome+'"?','Apagar'))del('fichas',f.id)};
 }
 function editFicha(f,minha){
   const at=S.mesa.atributos||[],h=isHost(),livre=h||(minha&&!f);
   if(!h&&!liberada())return toast('O anfitrião trancou as fichas por enquanto.');
-  const relay=!h&&!canWrite;
   sheet(`<h2>${f?'Editar ficha':minha?'Criar minha ficha':'Nova ficha'}</h2>
   <div class="two"><div><label for="fN">Personagem</label><input id="fN" maxlength="40" value="${esc(f?f.nome:'')}"></div><div><label for="fJ">Jogador</label><input id="fJ" maxlength="40" value="${esc(f?f.jogador:minha?nick():'')}"></div></div>
+  ${h&&S.src==='cloud'?`<label for="fDn">Dono da ficha (jogador que controla)</label><select id="fDn"><option value="">Ninguém (só o anfitrião)</option>${S.jogadores.filter(j=>!j.host).map(j=>`<option value="${esc(j.uid)}" ${f&&f.ownerId===j.uid?'selected':''}>${esc(j.nick||'Jogador')}</option>`).join('')}</select>`:''}
   ${pickHTML('Imagem do personagem',f&&f.foto,false)}
   ${h?`<div class="two"><div><label for="fL">Nível</label><input id="fL" type="number" min="1" value="${esc(f?num(f.nivel,1):1)}"></div><div><label for="fX">XP</label><input id="fX" type="number" min="0" value="${esc(f?num(f.xp):0)}"></div></div>
   <label for="fP">${esc(S.mesa.moeda||'Pontos')} livres</label><input id="fP" type="number" min="0" value="${esc(f?num(f.pontos):num(S.mesa.pontosPorNivel,2))}">`:''}
   ${livre&&at.length?`<h3 style="margin:20px 0 0;font-size:18px">Atributos</h3><div class="two">${at.map(x=>`<div><label for="at_${esc(x.id)}">${esc(x.nome)} (máx ${esc(x.max)})</label><input id="at_${esc(x.id)}" data-at="${esc(x.id)}" type="number" min="0" max="${esc(x.max)}" value="${esc(f?num((f.attrs||{})[x.id]):0)}"></div>`).join('')}</div>`:''}
   ${camposHTML(f)}
   <label for="fO">Anotações / história</label>${ricoBar('fO')}<textarea id="fO" maxlength="${h?8000:4000}" style="min-height:140px">${esc(f?f.notas:'')}</textarea>
-  <div class="acts"><button class="btn g" data-close>Cancelar</button><button class="btn p" id="fOk">${relay?'Enviar pro anfitrião':'Salvar'}</button></div>`);
+  <div class="acts"><button class="btn g" data-close>Cancelar</button><button class="btn p" id="fOk">Salvar</button></div>`);
   ligaRico('fO');const foto=pickBind(f&&f.foto,360,true);
   $('#fOk').onclick=async()=>{const nome=$('#fN').value.trim();if(!nome)return toast('Dê um nome ao personagem.');
     const base=f?{...f}:{id:rid(),nivel:1,xp:0,pontos:num(S.mesa.pontosPorNivel,2),attrs:{},skills:[],criado:Date.now()};
@@ -903,8 +964,8 @@ function editFicha(f,minha){
     if(minha&&!f)base.ownerId=uid;
     if(h){base.nivel=Math.max(1,num($('#fL').value,1));base.xp=num($('#fX').value);base.pontos=Math.max(0,num($('#fP').value))}
     if(livre){const A={};$('#shb').querySelectorAll('[data-at]').forEach(i=>{const x=at.find(y=>y.id===i.dataset.at);A[i.dataset.at]=Math.min(num(x&&x.max,100),Math.max(0,num(i.value)))});base.attrs=A}
-    if(relay){closeSheet();if(!f){LS.set('rpgf.me.'+S.mesa.id,base.id);enviar({t:'ficha',f:{id:base.id,nome:base.nome,jogador:base.jogador,notas:base.notas,attrs:base.attrs,campos:base.campos}})}else enviar({t:'edit',f:{id:f.id,nome:base.nome,jogador:base.jogador,notas:base.notas,campos:base.campos,e:rid(8)}});return}
-    if(await put('fichas',base)){closeSheet();if(minha){LS.set('rpgf.me.'+S.mesa.id,base.id);S.ficha=base.id}}};
+    if(h&&S.src==='cloud'){const dn=$('#fDn').value;if(dn)base.ownerId=dn;else delete base.ownerId}
+    if(await put('fichas',base)){closeSheet();if(minha)S.ficha=base.id}};
 }
 const PRESETS={
   'Identidade':[['Raça','texto'],['Classe','texto'],['Idade','numero'],['Aparência','longo']],
@@ -919,11 +980,12 @@ function editModelo(){
     Q('[data-kn]').forEach(e=>{const[i,j]=ij(e.dataset.kn);mod[i].campos[j].nome=e.value});
     Q('[data-kt]').forEach(e=>{const[i,j]=ij(e.dataset.kt);mod[i].campos[j].tipo=e.value});
     Q('[data-ko]').forEach(e=>{const[i,j]=ij(e.dataset.ko);mod[i].campos[j].opcoes=e.value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,40)});
-    Q('[data-km]').forEach(e=>{const[i,j]=ij(e.dataset.km);mod[i].campos[j].max=Math.max(1,num(e.value,100))})};
+    Q('[data-km]').forEach(e=>{const[i,j]=ij(e.dataset.km);mod[i].campos[j].max=Math.max(1,num(e.value,100))});
+    Q('[data-kc]').forEach(e=>{const[i,j]=ij(e.dataset.kc);mod[i].campos[j].cor=e.value})};
   const draw=()=>{
     $('#mdL').innerHTML=mod.map((s,i)=>`<div class="card" style="padding:12px;margin-bottom:10px;background:var(--bg)"><div class="row" style="flex-wrap:nowrap"><input data-sn="${i}" value="${esc(s.nome)}" placeholder="Nome da área" aria-label="Nome da área" style="font-weight:600"><button class="btn g" data-sx="${i}" aria-label="Apagar área">×</button></div>
       ${s.campos.map((k,j)=>`<div style="border-top:1px solid var(--ln);margin-top:10px;padding-top:10px"><div class="row" style="flex-wrap:nowrap"><input data-kn="${i}:${j}" value="${esc(k.nome)}" placeholder="Nome do campo" aria-label="Nome do campo"><button class="btn g" data-kx="${i}:${j}" aria-label="Apagar campo">×</button></div>
-      <div class="two" style="margin-top:8px"><select data-kt="${i}:${j}" aria-label="Tipo">${Object.entries(TIPOS).map(([t,n])=>`<option value="${t}" ${k.tipo===t?'selected':''}>${n}</option>`).join('')}</select>${k.tipo==='lista'?`<input data-ko="${i}:${j}" value="${esc((k.opcoes||[]).join(', '))}" placeholder="Opções, separadas por vírgula" aria-label="Opções">`:k.tipo==='barra'?`<input data-km="${i}:${j}" type="number" min="1" value="${esc(k.max??100)}" aria-label="Máximo">`:'<span></span>'}</div></div>`).join('')}
+      <div class="two" style="margin-top:8px"><select data-kt="${i}:${j}" aria-label="Tipo">${Object.entries(TIPOS).map(([t,n])=>`<option value="${t}" ${k.tipo===t?'selected':''}>${n}</option>`).join('')}</select>${k.tipo==='lista'?`<input data-ko="${i}:${j}" value="${esc((k.opcoes||[]).join(', '))}" placeholder="Opções, separadas por vírgula" aria-label="Opções">`:k.tipo==='barra'?`<span class="row" style="flex-wrap:nowrap;gap:6px"><input data-km="${i}:${j}" type="number" min="1" value="${esc(k.max??100)}" aria-label="Máximo"><input data-kc="${i}:${j}" type="color" class="cor" value="${esc(corOk(k.cor))}" aria-label="Cor da barra"></span>`:'<span></span>'}</div></div>`).join('')}
       <button class="btn g" data-ka="${i}" style="margin-top:10px">+ Campo</button></div>`).join('')||'<p class="mu sm">Nenhuma área extra ainda. Crie uma ou use um atalho acima.</p>';
     Q('[data-sx]').forEach(b=>b.onclick=()=>{sync();mod.splice(+b.dataset.sx,1);draw()});
     Q('[data-ka]').forEach(b=>b.onclick=()=>{sync();mod[+b.dataset.ka].campos.push({id:rid(6),nome:'',tipo:'texto'});draw()});
@@ -938,7 +1000,7 @@ function editModelo(){
   Q('[data-pr]').forEach(b=>b.onclick=()=>{sync();mod.push({id:rid(6),nome:b.dataset.pr,campos:PRESETS[b.dataset.pr].map(([n,t,m])=>({id:rid(6),nome:n,tipo:t,...(m?{max:m}:{})}))});draw()});
   $('#mdA').onclick=()=>{sync();mod.push({id:rid(6),nome:'Nova área',campos:[]});draw()};
   $('#mdOk').onclick=async()=>{sync();
-    const limpo=mod.map(s=>({id:s.id,nome:s.nome.trim().slice(0,40)||'Área',campos:s.campos.filter(k=>k.nome.trim()).map(k=>{const t=TIPOS[k.tipo]?k.tipo:'texto',o={id:k.id,nome:k.nome.trim().slice(0,40),tipo:t};if(t==='lista')o.opcoes=k.opcoes||[];if(t==='barra')o.max=num(k.max,100);return o})}));
+    const limpo=mod.map(s=>({id:s.id,nome:s.nome.trim().slice(0,40)||'Área',campos:s.campos.filter(k=>k.nome.trim()).map(k=>{const t=TIPOS[k.tipo]?k.tipo:'texto',o={id:k.id,nome:k.nome.trim().slice(0,40),tipo:t};if(t==='lista')o.opcoes=k.opcoes||[];if(t==='barra'){o.max=num(k.max,100);o.cor=corOk(k.cor)}return o})}));
     if(await put('mesa',{...S.mesa,modeloFicha:limpo})){closeSheet();toast('Modelo da ficha salvo.')}};
 }
 
@@ -961,14 +1023,15 @@ const liveKey=()=>S.tab==='mesa'?'M':(S.tab==='locais'&&S.localAberto)?'L:'+S.lo
 
 /* ---------- chat ---------- */
 let chat=null;
+function assinaMsgs(c){try{c.unsub()}catch{}c.unsub=db.collection('mesas/'+c.mid+'/locais/'+c.lid+'/msgs').orderBy('ts','desc').limit(c.lim).onSnapshot(q=>{if(chat!==c)return;c.msgs=q.docs.map(d=>({...d.data(),id:d.id})).reverse();renderMsgs()},()=>{})}
 function fecharChat(){if(chat){try{chat.unsub()}catch{}try{chat.unsubT()}catch{}clearInterval(chat.tick);paraDigitar(chat);chat=null}musica(null)}
 function abrirChat(lid){
   if(chat&&chat.lid===lid&&chat.mid===S.mesa.id)return;
   fecharChat();
-  const c={lid,mid:S.mesa.id,msgs:[],dig:[],anexo:null,ultDig:0,unsub:()=>{},unsubT:()=>{}};chat=c;
+  const c={lid,mid:S.mesa.id,msgs:[],dig:[],anexo:null,ultDig:0,lim:80,unsub:()=>{},unsubT:()=>{}};chat=c;LS.set('rpgf.alvo.'+c.mid,lid);
   if(banidoEm(lid)){renderMsgs();return}
   const base='mesas/'+c.mid+'/locais/'+lid;
-  c.unsub=db.collection(base+'/msgs').orderBy('ts','desc').limit(80).onSnapshot(q=>{if(chat!==c)return;c.msgs=q.docs.map(d=>({...d.data(),id:d.id})).reverse();renderMsgs()},()=>{});
+  assinaMsgs(c);
   c.unsubT=db.collection(base+'/digitando').onSnapshot(q=>{if(chat!==c)return;c.dig=q.docs.map(d=>d.data());renderDigitando()},()=>{});
   c.tick=setInterval(renderDigitando,2000);
 }
@@ -1004,17 +1067,23 @@ function formata(T,a,b,linha){
 }
 function msgHTML(x){
   const h=isHost(),meu=x.uid===uid;let corpo='';
-  if(x.tipo==='dado'){const d=x.dado||{};corpo=`<div class="dado"><span class="mu sm">rolou <b>${esc(d.expr)}</b></span><div class="row" style="gap:6px;margin-top:4px">${(d.rolls||[]).map(r=>`<span class="dd">${esc(r)}</span>`).join('')}${num(d.mod)?`<span class="mu">${num(d.mod)>0?'+':''}${esc(d.mod)}</span>`:''}<span class="mu">=</span><b class="dt">${esc(d.total)}</b></div></div>`}
+  if(x.tipo==='dado'){const d=x.dado||{};corpo=`<div class="dado"><span class="mu sm">rolou ${d.rot?`<b>${esc(d.rot)}</b> (${esc(d.expr)})`:`<b>${esc(d.expr)}</b>`}</span><div class="row" style="gap:6px;margin-top:4px">${(d.rolls||[]).map(r=>`<span class="dd">${esc(r)}</span>`).join('')}${num(d.mod)?`<span class="mu">${num(d.mod)>0?'+':''}${esc(d.mod)}</span>`:''}<span class="mu">=</span><b class="dt">${esc(d.total)}</b></div></div>`}
   else if(x.tipo==='img'){const src=okImg(x.data)?x.data:httpsUrl(x.url)?x.url.trim():'';corpo=src?`<img class="mimg" src="${esc(src)}" alt="" loading="lazy">`:''}
   else if(x.tipo==='video'){const y=ytId(x.url);if(y)corpo=`<a class="yt" href="https://www.youtube.com/watch?v=${esc(y)}" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/${esc(y)}/hqdefault.jpg" alt=""><span>▶ Assistir no YouTube</span></a>`;else if(httpsUrl(x.url))corpo=`<video class="mimg" src="${esc(x.url.trim())}" controls playsinline preload="metadata"></video>`}
   const txt=x.txt?`<div class="mtx">${fmt(x.txt)}</div>`:'';
-  return`<div class="msg ${meu?'eu':''}" data-mid="${esc(x.id)}"><div class="av">${esc(sigla(x.nick))}</div><div class="mb"><div class="mh"><b>${esc(x.nick||'Jogador')}</b><span class="mu">${esc(hora(x.ts))}</span>${h||meu?`<button class="mx" data-del="${esc(x.id)}" aria-label="Apagar mensagem">×</button>`:''}</div>${txt}${corpo}</div></div>`;
+  const P=persona(x);
+  return`<div class="msg ${meu?'eu':''} ${P.tipo}" data-mid="${esc(x.id)}"><div class="av">${P.av}</div><div class="mb"><div class="mh"><b>${esc(P.nome)}</b>${P.sub?`<span class="mu">${esc(P.sub)}</span>`:''}<span class="mu">${esc(hora(x.ts))}</span>${h||meu?`<button class="mx" data-del="${esc(x.id)}" aria-label="Apagar mensagem">×</button>`:''}</div>${txt}${corpo}</div></div>`;
 }
 function renderMsgs(){
   const box=$('#msgs');if(!box||!chat)return;
   if(banidoEm(chat.lid)){box.innerHTML='<div class="empty" style="border:0">Você foi banido deste local.</div>';return}
   const perto=box.scrollHeight-box.scrollTop-box.clientHeight<120;
-  box.innerHTML=chat.msgs.length?chat.msgs.map(msgHTML).join(''):'<div class="empty" style="border:0">Nenhuma mensagem ainda. Comece a cena!</div>';
+  const antes=chat.msgs.length>=chat.lim?'<button class="btn g sm2 mais" id="mAnt">Carregar mensagens anteriores</button>':'';
+  const alt=box.scrollHeight,top0=box.scrollTop;
+  box.innerHTML=chat.msgs.length?antes+chat.msgs.map(msgHTML).join(''):'<div class="empty" style="border:0">Nenhuma mensagem ainda. Comece a cena!</div>';
+  hidrataSem(box);const ma=$('#mAnt');if(ma)ma.onclick=()=>{chat.lim+=80;chat.manter=true;assinaMsgs(chat)};
+  if(chat.manter){chat.manter=false;box.scrollTop=box.scrollHeight-alt+top0;marcaLido(chat.lid);return}
+  marcaLido(chat.lid);
   box.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(await ask('Apagar esta mensagem?','Apagar'))db.doc('mesas/'+chat.mid+'/locais/'+chat.lid+'/msgs/'+b.dataset.del).delete().catch(e=>toast(errMsg(e)))});
   box.querySelectorAll('img.mimg').forEach(i=>i.onclick=()=>sheet(`<img src="${esc(i.src)}" alt="" style="width:100%;border-radius:12px">`));
   box.querySelectorAll('.spo').forEach(s=>s.onclick=()=>s.classList.add('on'));
@@ -1026,7 +1095,7 @@ function composerHTML(lid){
   return`<div id="digi" class="digi" aria-live="polite"></div>
   <div id="anx" class="anx" hidden></div>
   <div id="fbar" class="fbar" hidden>${FMT.map(([k,,, ic,t])=>`<button class="fb" data-fm="${k}" title="${t}" aria-label="${t}">${ic}</button>`).join('')}</div>
-  <div class="comp"><label class="ib" aria-label="Anexar imagem ou GIF"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 15l5-5 5 5 3-3 3 3"/><circle cx="15.5" cy="8.5" r="1.5"/></svg><input type="file" id="cpF" accept="image/*,video/*" hidden></label><button class="ib" id="cpL" aria-label="Anexar link de vídeo, GIF ou imagem"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button><button class="ib" id="cpA" aria-label="Formatar texto" aria-pressed="false"><span style="font-family:var(--hd);font-weight:700;font-size:17px">Aa</span></button><textarea id="cpT" rows="1" maxlength="2000" placeholder="Escreva… (/r 1d20 rola)"></textarea><button class="btn p" id="cpS" aria-label="Enviar">Enviar</button></div>`;
+  <div class="comp"><button class="ib como" id="cpC" aria-label="Falando como">${comoAv(lid)}</button><label class="ib" aria-label="Anexar imagem ou GIF"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 15l5-5 5 5 3-3 3 3"/><circle cx="15.5" cy="8.5" r="1.5"/></svg><input type="file" id="cpF" accept="image/*" hidden></label><button class="ib" id="cpL" aria-label="Anexar link de vídeo, GIF ou imagem"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button><button class="ib" id="cpA" aria-label="Formatar texto" aria-pressed="false"><span style="font-family:var(--hd);font-weight:700;font-size:17px">Aa</span></button><button class="ib" id="cpD" aria-label="Rolar dados">${ic('mesa')}</button><textarea id="cpT" rows="1" maxlength="2000" placeholder="${esc(comoPlaceholder())}"></textarea><button class="snd" id="cpS" aria-label="Enviar">${ic('enviar')}</button></div>`;
 }
 async function enviaMsg(lid,extra){
   if(!podeEscrever(lid))return toast('Você não pode escrever aqui.');
@@ -1050,15 +1119,17 @@ function mostraAnexo(){
 }
 function ligaComposer(lid){
   const T=$('#cpT');if(!T)return;
-  if(chat)chat.anexo=null;mostraAnexo();
+  if(chat)chat.anexo=null;mostraAnexo();hidrataSem($('#cpC'));
   const go=async()=>{const t=T.value.trim(),a=chat&&chat.anexo;if(!t&&!a)return;
     const r=!a&&t.match(/^\/r(?:olar)?\s+(.+)$/i);
-    if(r){const d=rolar(r[1]);if(!d)return toast('Use assim: /r 2d6+3');T.value='';paraDigitar(chat);await enviaMsg(lid,{tipo:'dado',dado:d});return}
-    const extra=a?{tipo:a.tipo,data:a.data,url:a.url,txt:t||undefined}:{txt:t};
+    if(r){const d=rolar(r[1]);if(!d)return toast('Use assim: /r 2d6+3');T.value='';paraDigitar(chat);await enviaMsg(lid,{tipo:'dado',dado:d,...comoCampos()});return}
+    const extra={...(a?{tipo:a.tipo,data:a.data,url:a.url,txt:t||undefined}:{txt:t}),...comoCampos()};
     T.value='';T.style.height='';if(chat){chat.anexo=null;mostraAnexo()}paraDigitar(chat);
     if(a&&a.data)toast('Enviando…');
     if(!await enviaMsg(lid,extra)){T.value=t;if(chat){chat.anexo=a;mostraAnexo()}}};
   $('#cpS').onclick=go;
+  $('#cpD').onclick=()=>dadosSheet(lid);
+  $('#cpC').onclick=()=>escolheComo(lid);
   T.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&window.innerWidth>700){e.preventDefault();go()}};
   T.oninput=()=>{T.style.height='';T.style.height=Math.min(140,T.scrollHeight)+'px';if(T.value.trim())digitando()};
   T.onblur=()=>setTimeout(()=>{if(chat&&!T.value.trim())paraDigitar(chat)},300);
@@ -1067,11 +1138,11 @@ function ligaComposer(lid){
   $('#cpF').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
     if(f.type.startsWith('video/'))return toast('Vídeo: anexe pelo botão de link (YouTube ou link .mp4).');
     try{let data;
-      if(f.type==='image/gif'&&f.size<=750000)data=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
-      else data=await encolher(f,1000,false);
+      if(f.type==='image/gif'){if(f.size>400000)return toast('GIF grande demais (máx. 400 KB). Use o botão de link para GIFs da internet.');data=await lerArq(f)}
+      else data=await encolher(f,820,false,.72);
       chat.anexo={tipo:'img',data};mostraAnexo();T.focus();
     }catch{toast('Não consegui abrir esse arquivo.')}};
-  $('#cpL').onclick=()=>{sheet(`<h2>Anexar por link</h2><p class="mu sm">Vídeo do YouTube, link direto de .mp4, GIF ou imagem (começando com https://). Ele vai junto com o texto que você escrever.</p><label for="lkU">Link</label><input id="lkU" inputmode="url" placeholder="https://…"><div class="acts"><button class="btn g" data-close>Cancelar</button><button class="btn p" id="lkOk">Anexar</button></div>`);
+  $('#cpL').onclick=()=>{sheet(`<h2>Anexar por link</h2><p class="mu sm">Vídeo do YouTube, link direto de .mp4, GIF ou imagem (começando com https://). Vídeos são só por link, para não encher o espaço da mesa.</p><label for="lkU">Link</label><input id="lkU" inputmode="url" placeholder="https://…"><div class="acts"><button class="btn g" data-close>Cancelar</button><button class="btn p" id="lkOk">Anexar</button></div>`);
     $('#lkOk').onclick=()=>{const u=$('#lkU').value.trim();if(!httpsUrl(u))return toast('O link precisa começar com https://');
       chat.anexo={tipo:ytId(u)||/\.(mp4|webm|mov)(\?|$)/i.test(u)?'video':'img',url:u};closeSheet();mostraAnexo();T.focus()}};
 }
@@ -1176,9 +1247,9 @@ function ligaDados(lid){document.querySelectorAll('[data-d]').forEach(b=>b.oncli
 /* ---------- aba Mesa ---------- */
 function tabMesa(){
   if(!nuvem()){$('#tb').innerHTML='<div class="empty">Call, chat e dados funcionam só em mesas na nuvem.</div>';return}
-  $('#tb').innerHTML=`<div id="live" data-key="M"><div class="mgrid"><section class="card" id="callBox"></section><section class="card" id="diceBox">${diceHTML()}</section></div>
+  $('#tb').innerHTML=`<div id="live" data-key="M"><section class="card" id="callBox"></section>
   <section class="card chatw" style="margin-top:14px"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h3 style="font-size:20px">Chat da mesa</h3>${isHost()?'<button class="btn g sm2" id="modM">Moderar</button>':''}</div><div id="msgs" class="msgs"></div><div id="compBox" data-st="${podeEscrever(MESA_LID)}">${composerHTML(MESA_LID)}</div></section></div>`;
-  $('#live').dataset.m=S.mesa.id;renderCall();ligaDados(MESA_LID);abrirChat(MESA_LID);renderMsgs();ligaComposer(MESA_LID);
+  $('#live').dataset.m=S.mesa.id;renderCall();abrirChat(MESA_LID);renderMsgs();ligaComposer(MESA_LID);
   const md=$('#modM');if(md)md.onclick=()=>moderar(MESA_LID);
 }
 function atualizaLive(){
@@ -1196,9 +1267,9 @@ function tabLocais(){
   const ls=S.locais.filter(l=>l.id!==MESA_LID&&(h||!banidoEm(l.id))).sort((a,b)=>(b.fixado?1:0)-(a.fixado?1:0)||num(a.criado)-num(b.criado));
   $('#tb').innerHTML=`<p class="mu" style="margin-top:0;max-width:62ch">Cada local é um chat da história: floresta, taverna, cidade… Entre num deles para fazer sua cena.</p>
   ${h?'<button class="btn p" id="nL" style="margin-bottom:14px">+ Novo local</button>':''}
-  ${ls.length?`<div class="grid">${ls.map(l=>`<button class="loc" data-loc="${esc(l.id)}">${okImg(l.capa)?`<img src="${esc(l.capa)}" alt="">`:'<div class="ph"></div>'}<div class="lb"><div class="row" style="gap:6px">${l.fixado?'<span class="tag a">Fixado</span>':''}${l.bloqueado?'<span class="tag">Só avisos</span>':''}${l.musica?'<span class="tag">Com música</span>':''}${banidoEm(l.id)?'<span class="tag">Você está banido</span>':''}</div><h3>${esc(l.nome)}</h3><span class="mu sm">${esc(l.desc||'')}</span></div></button>`).join('')}</div>`:`<div class="empty">${h?'Crie o primeiro local, como "Floresta".':'O anfitrião ainda não criou locais.'}</div>`}`;
+  ${ls.length?`<div class="grid">${ls.map(l=>`<button class="loc" data-loc="${esc(l.id)}">${okImg(l.capa)?`<img src="${esc(l.capa)}" alt="">`:'<div class="ph"></div>'}<div class="lb"><div class="row" style="gap:6px">${l.fixado?'<span class="tag a">Fixado</span>':''}${l.bloqueado?'<span class="tag">Só avisos</span>':''}${l.musica?'<span class="tag">Com música</span>':''}${banidoEm(l.id)?'<span class="tag">Você está banido</span>':''}</div><h3>${esc(l.nome)}</h3><span class="mu sm cl2">${esc(l.desc||'')}</span></div><i class="bdg lb2" data-bdg="L:${esc(l.id)}"></i></button>`).join('')}</div>`:`<div class="empty">${h?'Crie o primeiro local, como "Floresta".':'O anfitrião ainda não criou locais.'}</div>`}`;
   const n=$('#nL');if(n)n.onclick=()=>editLocal(null);
-  document.querySelectorAll('[data-loc]').forEach(b=>b.onclick=()=>{S.localAberto=b.dataset.loc;render(true);scrollTo(0,0)});
+  document.querySelectorAll('[data-loc]').forEach(b=>b.onclick=()=>{S.localAberto=b.dataset.loc;render(true);scrollTo(0,0);anunciar()});
 }
 function abrirLocal(lid){
   if(banidoEm(lid)&&!isHost()){S.localAberto=null;toast('Você foi banido deste local.');return tabLocais()}
@@ -1301,7 +1372,7 @@ function editNiveis(){
 }
 function darXP(pre){
   const fs=S.fichas;if(!fs.length)return toast('Nenhuma ficha na mesa.');
-  sheet(`<h2>Dar XP</h2><p class="mu sm">${tabNiv(S.mesa)?'Quem atingir o XP do próximo nível sobe sozinho e ganha os pontos.':'Sem tabela de níveis, o XP só soma; crie a tabela na aba Info para subir nível automático.'}</p>
+  sheet(`<h2>Dar XP</h2><p class="mu sm">${tabNiv(S.mesa)?'Quem atingir o XP do próximo nível sobe sozinho e ganha os pontos.':'Sem tabela de níveis, o XP só soma; crie a tabela em Início → Níveis e XP para subir nível automático.'}</p>
   <label for="xQ">Quantidade de XP (use negativo para tirar)</label><input id="xQ" type="number" value="100">
   <label>Para quem</label><label class="ck"><input type="checkbox" id="xT"> Todas as fichas</label>
   <div class="list" style="gap:0">${fs.map(f=>`<label class="ck"><input type="checkbox" data-xf="${esc(f.id)}" ${pre===f.id?'checked':''}> ${esc(f.nome)} <span class="mu sm">· nv ${esc(num(f.nivel,1))} · ${esc(num(f.xp))} XP</span></label>`).join('')}</div>
@@ -1374,7 +1445,7 @@ function tabSistemas(){
 function verSistema(i){
   const h=isHost(),ss=S.mesa.sistemas||[],s=ss[i],it=(s.itens||[]).filter(x=>h||!x.secreto);
   const save=nss=>put('mesa',{...S.mesa,sistemas:nss});
-  $('#tb').innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:10px"><button class="btn g sm2" id="sBk">← Sistemas</button>${h?'<span class="row" style="gap:6px"><button class="btn g sm2" id="sRn">Renomear</button><button class="btn g sm2" id="sDl">Apagar sistema</button></span>':''}</div>
+  $('#tb').innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:10px"><button class="btn g sm2" id="sBk">← Sistemas</button>${h?menuBtn('sMn'):''}</div>
   <h2 style="font-size:clamp(28px,6vw,42px)">${esc(s.nome)}</h2>
   ${it.length>1?`<div class="chips" style="margin:12px 0">${it.map(x=>`<button class="chip" data-go="${esc(x.id)}">${esc(x.titulo)}</button>`).join('')}</div>`:''}
   ${h?'<button class="btn p" id="sAdd" style="margin:10px 0 14px">+ Entrada</button>':'<div style="height:12px"></div>'}
@@ -1383,8 +1454,7 @@ function verSistema(i){
   $('#sBk').onclick=()=>{S.sisAberto=null;render(true);scrollTo(0,0)};
   document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const e=document.getElementById('e-'+b.dataset.go);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})});
   if(!h)return;
-  $('#sRn').onclick=()=>nomeSist(s.nome,nome=>save(ss.map((q,j)=>j===i?{...q,nome}:q)));
-  $('#sDl').onclick=async()=>{if(await ask('Apagar o sistema "'+s.nome+'" e suas entradas?','Apagar')){S.sisAberto=null;await save(ss.filter((_,j)=>j!==i))}};
+  $('#sMn').onclick=()=>abrirMenu(s.nome,[{t:'Renomear sistema',fn:()=>nomeSist(s.nome,nome=>save(ss.map((q,j)=>j===i?{...q,nome}:q)))},{t:'Apagar sistema',perigo:true,fn:async()=>{if(await ask('Apagar o sistema "'+s.nome+'" e suas entradas?','Apagar')){S.sisAberto=null;await save(ss.filter((_,j)=>j!==i))}}}]);
   $('#sAdd').onclick=()=>editItem(i,null);
   document.querySelectorAll('[data-ie]').forEach(b=>b.onclick=()=>editItem(i,b.dataset.ie));
 }
@@ -1435,11 +1505,275 @@ $('#cloudSt').onclick=()=>{
   sheet(`<h2>Sua conta</h2><p class="mu sm">${esc(me.email||'')}</p>
   <label for="ckN">Nome de jogador</label><input id="ckN" maxlength="30" value="${esc(nick())}">
   <label>Aparência</label><div class="chips" id="ckT">${[['dark','Taverna (escuro)'],['light','Pergaminho (claro)'],['auto','Do sistema']].map(([v,t])=>`<button class="chip" data-tm="${v}" aria-pressed="${(document.documentElement.dataset.theme||'auto')===v}">${t}</button>`).join('')}</div>
+  <label>Notificações</label><label class="ck"><input type="checkbox" id="ckNt" ${LS.get('rpgf.notif',false)?'checked':''}> Avisar novas mensagens e XP enquanto o app estiver aberto ou em segundo plano</label>
   <div class="acts"><button class="btn d" id="ckS">Sair</button><button class="btn p" id="ckOk">Salvar</button></div>`);
+  $('#ckNt').onchange=async e=>{if(e.target.checked){const ok=await pedeNotif();if(!ok){e.target.checked=false;return toast('O celular não deixou mostrar notificações. Libere nas configurações do app.')}LS.set('rpgf.notif',true);toast('Notificações ligadas.')}else LS.set('rpgf.notif',false)};
   $('#ckT').querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{const v=b.dataset.tm;if(v!=='auto')document.documentElement.dataset.theme=v;else delete document.documentElement.dataset.theme;LS.set('rpgf.tema',v);$('#ckT').querySelectorAll('[data-tm]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
   $('#ckOk').onclick=()=>{const n=$('#ckN').value.trim();if(!n)return toast('Coloque um nome.');LS.set('rpgf.nick',n);salvaJoined();if(S.view==='mesa')anunciar();closeSheet();render()};
   $('#ckS').onclick=async()=>{closeSheet();stopSubs();LS.set('rpgf.joined',[]);await api.sair()};
 };
+
+/* ================= utilidades novas ================= */
+const SITE='https://yyooziin-droid.github.io/grimorio-app/';
+const CORES=['#c0392b','#2e86de','#27ae60','#d4a017','#8e44ad','#e67e22'];
+const corOk=c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c)?c:'#d6a84e';
+const barCor=c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c)?`background:linear-gradient(180deg,${c},color-mix(in srgb,${c} 68%,#000));box-shadow:0 0 8px color-mix(in srgb,${c} 45%,transparent)`:'';
+const online=j=>!!j&&Date.now()-num(j.visto)<150000;
+const quando=t=>{const d=Date.now()-num(t);if(!t)return'há muito tempo';if(d<3600e3)return'há '+Math.max(1,Math.round(d/60e3))+' min';if(d<86400e3)return'há '+Math.round(d/3600e3)+' h';return'há '+Math.round(d/86400e3)+' dias'};
+const menuBtn=(id,attrs='')=>`<button class="ib2 mnb" ${id?`id="${id}"`:''} ${attrs} aria-label="Mais opções">${ic('pts')}</button>`;
+function abrirMenu(titulo,itens){
+  const ok=itens.filter(x=>!x.perigo),pg=itens.filter(x=>x.perigo);
+  sheet(`<h2>${esc(titulo)}</h2><div class="menu">${ok.map((x,i)=>`<button class="mi" data-mi="${i}">${esc(x.t)}</button>`).join('')}${pg.length?'<hr class="msep">':''}${pg.map((x,i)=>`<button class="mi perigo" data-mp="${i}">${esc(x.t)}</button>`).join('')}</div>`);
+  $('#shb').querySelectorAll('[data-mi]').forEach(b=>b.onclick=()=>{closeSheet();ok[+b.dataset.mi].fn()});
+  $('#shb').querySelectorAll('[data-mp]').forEach(b=>b.onclick=()=>{closeSheet();pg[+b.dataset.mp].fn()});
+}
+function hidrataSem(root){(root||document).querySelectorAll('img[data-img]:not([src])').forEach(async i=>{const d=await pegaImg(i.dataset.img);if(d)i.src=d;else i.remove()})}
+function chatAlvo(){const l=LS.get('rpgf.alvo.'+S.mesa.id,MESA_LID);return(l===MESA_LID||S.locais.some(x=>x.id===l))&&podeEscrever(l)?l:MESA_LID}
+async function compartilhaLink(m){
+  const url=SITE+'?c='+encodeURIComponent(m.codigo),txt='Entra na minha mesa de RPG "'+m.nome+'" no Grimório! Código: '+m.codigo;
+  try{if(navigator.share){await navigator.share({title:'Grimório',text:txt,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(txt+'\n'+url);toast('Link de convite copiado.')}catch{sheet(`<h2>Link de convite</h2><textarea readonly style="min-height:90px">${esc(txt+'\n'+url)}</textarea>`)}
+}
+
+/* ---------- falar como personagem / NPC ---------- */
+const comoKey=()=>'rpgf.como.'+S.mesa.id;
+function comoAtual(){const c=LS.get(comoKey(),null);if(!c)return null;if(c.t==='f'){const f=S.fichas.find(x=>x.id===c.id);return f&&(f.ownerId===uid||isHost())?{t:'f',id:f.id,nome:f.nome,foto:f.foto}:null}if(c.t==='n'&&isHost()){const n=(S.mesa.npcs||[]).find(x=>x.id===c.id);return n?{t:'n',id:n.id,nome:n.nome,imgId:n.imgId}:null}return null}
+const comoCampos=()=>{const c=comoAtual();return!c?{}:c.t==='f'?{fid:c.id}:{npc:c.id}};
+const comoPlaceholder=()=>{const c=comoAtual();return c?'Como '+c.nome+'…':'Escreva… (/r 1d20 rola)'};
+function avHTML(nome,foto,imgId){return okImg(foto)?`<img src="${esc(foto)}" alt="">`:imgId?`<img data-img="${esc(imgId)}" alt="">`:esc(sigla(nome))}
+function comoAv(){const c=comoAtual();return c?avHTML(c.nome,c.foto,c.imgId):`<span class="eu">${esc(sigla(nick()||'Eu'))}</span>`}
+function persona(x){
+  if(x.npc){const n=(S.mesa.npcs||[]).find(y=>y.id===x.npc);return{tipo:'npc',nome:n?n.nome:'NPC',sub:'NPC',av:n?avHTML(n.nome,null,n.imgId):'?'}}
+  if(x.fid){const f=S.fichas.find(y=>y.id===x.fid);if(f)return{tipo:'pers',nome:f.nome,sub:x.nick||'',av:avHTML(f.nome,f.foto)}}
+  return{tipo:'',nome:x.nick||'Jogador',sub:'',av:esc(sigla(x.nick))};
+}
+function escolheComo(lid){
+  const c=LS.get(comoKey(),null),fs=isHost()?S.fichas.filter(f=>f.ownerId===uid||!f.ownerId):minhasFichas(),ns=isHost()?(S.mesa.npcs||[]):[];
+  const op=(t,id,nome,av,sub)=>`<button class="mi como-op" data-ct="${t}" data-ci="${esc(id||'')}" aria-pressed="${(!c&&!t)||(c&&c.t===t&&c.id===id)}"><span class="cav">${av}</span><span><b>${esc(nome)}</b><span class="mu sm" style="display:block">${sub}</span></span></button>`;
+  sheet(`<h2>Falando como</h2><div class="menu">${op('','', nick()||'Eu','<span class="eu">'+esc(sigla(nick()||'Eu'))+'</span>','Você (fora do personagem)')}${fs.map(f=>op('f',f.id,f.nome,avHTML(f.nome,f.foto),'Personagem · nível '+num(f.nivel,1))).join('')}${ns.map(n=>op('n',n.id,n.nome,avHTML(n.nome,null,n.imgId),'NPC')).join('')}</div>${isHost()?'<p class="mu sm">Crie NPCs na aba Sessão.</p>':fs.length?'':'<p class="mu sm">Crie sua ficha para falar como o seu personagem.</p>'}`);
+  hidrataSem($('#shb'));
+  $('#shb').querySelectorAll('[data-ct]').forEach(b=>b.onclick=()=>{const t=b.dataset.ct;LS.set(comoKey(),t?{t,id:b.dataset.ci}:null);closeSheet();const cc=$('#cpC');if(cc){cc.innerHTML=comoAv();hidrataSem(cc)}const T=$('#cpT');if(T)T.placeholder=comoPlaceholder()});
+}
+function dadosSheet(lid){
+  sheet(`<h2>Rolar dados</h2>${diceHTML().replace('<h3 style="font-size:20px">Dados</h3>','')}`);
+  document.querySelectorAll('#shb [data-d]').forEach(b=>b.onclick=async()=>{
+    const q=Math.min(30,Math.max(1,num($('#dQ').value,1))),m=num($('#dM').value);const d=rolar(q+'d'+b.dataset.d+(m?(m>0?'+':'')+m:''));
+    b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');if(await enviaMsg(lid,{tipo:'dado',dado:d,...comoCampos()}))setTimeout(closeSheet,350)});
+}
+
+/* ---------- inventário ---------- */
+function invHTML(f){
+  const it=f.inv||[],h=isHost(),din=S.mesa.dinheiro||'Ouro';
+  return`<div class="inv"><div class="row" style="justify-content:space-between"><span class="ouro">${ic('bau','ics')} <b>${esc(num(f.ouro))}</b> ${esc(din)}</span>${h?'<span class="row" style="gap:6px"><button class="btn g sm2" id="ivO">Mudar '+esc(din)+'</button><button class="btn g sm2" id="ivA">+ Item</button></span>':''}</div>
+  ${it.length?`<div class="ivl">${it.map(x=>`<button class="ivi" data-iv="${esc(x.id)}" ${h?'':'data-ro'}>${x.imgId?`<img data-img="${esc(x.imgId)}" alt="">`:`<span class="ivs">${esc(sigla(x.nome))}</span>`}<span class="ivt"><b>${esc(x.nome)}</b>${x.desc?`<span class="mu sm cl2">${esc(x.desc)}</span>`:''}</span><span class="ivq">×${esc(num(x.qtd,1))}</span></button>`).join('')}</div>`:'<p class="mu sm" style="margin:6px 0 0">Nenhum item.</p>'}</div>`;
+}
+function ligaInv(f){
+  hidrataSem($('#shb .inv'));
+  const a=$('#ivA');if(a)a.onclick=()=>editInv(f,null);
+  const o=$('#ivO');if(o)o.onclick=()=>{const din=S.mesa.dinheiro||'Ouro';sheet(`<h2>${esc(din)} de ${esc(f.nome)}</h2><label for="oV">Quantidade</label><input id="oV" type="number" value="${esc(num(f.ouro))}"><div class="row" style="margin-top:8px;gap:6px">${[-100,-10,10,100].map(v=>`<button class="btn g sm2" data-ov="${v}">${v>0?'+':''}${v}</button>`).join('')}</div><div class="acts"><button class="btn g" id="oX">Voltar</button><button class="btn p" id="oOk">Salvar</button></div>`);
+    $('#shb').querySelectorAll('[data-ov]').forEach(b=>b.onclick=()=>{$('#oV').value=num($('#oV').value)+num(b.dataset.ov)});
+    $('#oX').onclick=()=>verFicha(f.id);$('#oOk').onclick=async()=>{if(await put('fichas',{...f,ouro:Math.max(0,num($('#oV').value))}))verFicha(f.id)}};
+  document.querySelectorAll('#shb [data-iv]').forEach(b=>b.onclick=()=>{const x=(f.inv||[]).find(y=>y.id===b.dataset.iv);if(!x)return;if(isHost())editInv(f,x);else sheet(`<h2>${esc(x.nome)}</h2>${x.imgId?`<img data-img="${esc(x.imgId)}" alt="" class="rimg" style="max-height:260px">`:''}<p>${esc(x.desc||'Sem descrição.')}</p><p class="mu sm">Quantidade: ${esc(num(x.qtd,1))}</p><div class="acts"><button class="btn" id="ivB">Voltar à ficha</button></div>`),hidrata($('#shb')),$('#ivB')&&($('#ivB').onclick=()=>verFicha(f.id))});
+}
+function editInv(f,x){
+  sheet(`<h2>${x?'Editar item':'Novo item'} · ${esc(f.nome)}</h2>
+  <div class="two"><div><label for="iN">Nome</label><input id="iN" maxlength="40" value="${esc(x?x.nome:'')}" placeholder="Ex.: Poção de vida"></div><div><label for="iQ">Quantidade</label><input id="iQ" type="number" min="0" value="${esc(x?num(x.qtd,1):1)}"></div></div>
+  <label for="iD">Descrição / efeito</label><textarea id="iD" maxlength="400">${esc(x?x.desc||'':'')}</textarea>
+  ${pickHTML('Imagem do item',x&&x.imgId?imgCache.get(S.mesa.id+'/'+x.imgId):null,false)}
+  <div class="acts"><button class="btn g" id="iX">Voltar</button>${x?'<button class="btn d" id="iDl">Tirar item</button>':''}<button class="btn p" id="iOk">Salvar</button></div>`);
+  const img=pickBind(x&&x.imgId?imgCache.get(S.mesa.id+'/'+x.imgId):null,240,true);
+  $('#iX').onclick=()=>verFicha(f.id);
+  const dl=$('#iDl');if(dl)dl.onclick=async()=>{if(await put('fichas',{...f,inv:(f.inv||[]).filter(y=>y.id!==x.id)}))verFicha(f.id)};
+  $('#iOk').onclick=async()=>{const nome=$('#iN').value.trim();if(!nome)return toast('Dê um nome ao item.');
+    const o={id:x?x.id:rid(8),nome,qtd:Math.max(0,num($('#iQ').value,1)),desc:$('#iD').value.trim()};
+    const im=img();if(im){if(x&&x.imgId&&im===imgCache.get(S.mesa.id+'/'+x.imgId))o.imgId=x.imgId;else{try{o.imgId=await guardaImg(im)}catch{return toast('Não deu para enviar a imagem.')}}}
+    const inv=x?(f.inv||[]).map(y=>y.id===x.id?o:y):[...(f.inv||[]),o];
+    if(await put('fichas',{...f,inv}))verFicha(f.id)};
+}
+
+/* ---------- não lidas + notificações ---------- */
+function pedeNotif(){const LN=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;
+  if(LN)return LN.requestPermissions().then(r=>r.display==='granted').catch(()=>false);
+  if('Notification' in window)return Notification.requestPermission().then(r=>r==='granted').catch(()=>false);
+  return Promise.resolve(false)}
+function notificar(t,b){
+  if(!LS.get('rpgf.notif',false))return;
+  const LN=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;
+  if(LN){if(document.hidden)LN.schedule({notifications:[{id:Math.floor(Math.random()*2e9),title:t,body:String(b).slice(0,140)}]}).catch(()=>{});return}
+  if(document.hidden&&'Notification' in window&&Notification.permission==='granted'){try{new Notification(t,{body:String(b).slice(0,140),icon:'icon.png'})}catch{}}
+}
+const lidoKey=()=>'rpgf.lido.'+S.mesa.id;
+function marcaLido(lid){if(!S.mesa||!chat||chat.lid!==lid)return;const L=LS.get(lidoKey(),{});const t=chat.msgs.reduce((m,x)=>Math.max(m,num(x.ts)),num(L[lid]));L[lid]=Math.max(t,Date.now()-1);LS.set(lidoKey(),L);if(S.unr)S.unr[lid]=0;atualizaBadges()}
+function contaNaoLidas(lid){const v=S.vig&&S.vig[lid];if(!v)return 0;const L=LS.get(lidoKey(),{});const t=num(L[lid]);return v.msgs.filter(x=>x.uid!==uid&&num(x.ts)>t).length}
+function atualizaBadges(){
+  if(!S.mesa||!S.vig)return;const set=(k,n)=>document.querySelectorAll(`[data-bdg="${k}"]`).forEach(e=>{e.textContent=n>9?'9+':n||'';e.classList.toggle('on',n>0)});
+  let loc=0;for(const lid of Object.keys(S.vig)){const n=(chat&&chat.lid===lid&&!document.hidden)?0:contaNaoLidas(lid);if(lid===MESA_LID)set('mesa',n);else{loc+=n;set('L:'+lid,n)}}
+  set('locais',loc);
+}
+function vigiaLocais(){
+  if(!S.mesa||S.src!=='cloud'||!db)return;S.vig=S.vig||{};
+  const ids=[MESA_LID,...S.locais.filter(l=>l.id!==MESA_LID).map(l=>l.id)].filter(l=>isHost()||!banidoEm(l));
+  for(const k of Object.keys(S.vig))if(!ids.includes(k)){try{S.vig[k].unsub()}catch{}delete S.vig[k]}
+  const mid=S.mesa.id,L=LS.get(lidoKey(),{});let mudou=false;
+  for(const lid of ids){if(S.vig[lid])continue;if(L[lid]==null){L[lid]=Date.now();mudou=true}
+    const v={msgs:[],t0:Date.now(),unsub:()=>{}};S.vig[lid]=v;
+    v.unsub=db.collection('mesas/'+mid+'/locais/'+lid+'/msgs').orderBy('ts','desc').limit(10).onSnapshot(q=>{
+      if(!S.mesa||S.mesa.id!==mid)return;v.msgs=q.docs.map(d=>d.data());
+      q.docChanges().forEach(c=>{const x=c.doc.data();if(c.type!=='added'||x.uid===uid||num(x.ts)<v.t0)return;const vendo=chat&&chat.lid===lid&&!document.hidden;
+        if(!vendo){const P=persona(x),onde=lid===MESA_LID?'Mesa':(localDoc(lid).nome||'Local');notificar(P.nome+' · '+onde,x.tipo==='dado'?'rolou '+((x.dado||{}).rot||(x.dado||{}).expr)+': '+(x.dado||{}).total:x.txt||'📷 Imagem')}});
+      atualizaBadges()},()=>{});
+  }
+  if(mudou)LS.set(lidoKey(),L);atualizaBadges();
+}
+function vigiaFicha(){
+  S.fprev=S.fprev||{};
+  for(const f of minhasFichas()){const p=S.fprev[f.id];const n={nivel:num(f.nivel,1),xp:num(f.xp),inv:(f.inv||[]).length};
+    if(p){if(n.nivel>p.nivel){toast('✦ '+f.nome+' subiu para o nível '+n.nivel+'!');notificar('Subiu de nível!',f.nome+' agora é nível '+n.nivel+'.')}
+      else if(n.xp>p.xp){toast('+'+(n.xp-p.xp)+' XP para '+f.nome);notificar('XP recebido','+'+(n.xp-p.xp)+' XP para '+f.nome)}
+      if(n.inv>p.inv){toast(f.nome+' recebeu um item.');notificar('Item recebido',f.nome+' recebeu um item novo.')}}
+    S.fprev[f.id]=n}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&chat)marcaLido(chat.lid);atualizaBadges()});
+
+/* ---------- cabeçalho some ao rolar ---------- */
+let ultY=0;addEventListener('scroll',()=>{const y=scrollY;if(y>ultY+10&&y>90)document.body.classList.add('hdOff');else if(y<ultY-10||y<40)document.body.classList.remove('hdOff');ultY=y},{passive:true});
+
+/* ---------- busca ---------- */
+function busca(){
+  sheet(`<h2>Buscar na mesa</h2><input id="bQ" placeholder="Habilidade, sistema, ficha, local…" autocomplete="off"><div id="bR" class="menu" style="margin-top:12px"></div>`);
+  const tira=t=>String(t||'').replace(/\[img:[^\]]+\]/g,'').replace(/[*_~=|#-]{2,}/g,'');
+  const Q=$('#bQ');Q.focus();
+  const run=()=>{const q=Q.value.trim().toLowerCase();const R=[];if(q.length<2){$('#bR').innerHTML='<p class="mu sm">Digite pelo menos 2 letras.</p>';return}
+    const tem=(...xs)=>xs.some(x=>tira(x).toLowerCase().includes(q));
+    (S.mesa.sistemas||[]).forEach(s=>(s.itens||[]).filter(x=>isHost()||!x.secreto).forEach(x=>{if(tem(x.titulo,x.texto,s.nome))R.push({t:x.titulo,s:'Sistema · '+s.nome,ic:'sistemas',go:()=>{S.tab='sistemas';S.localAberto=null;S.sisAberto=s.id;render(true);setTimeout(()=>{const e=document.getElementById('e-'+x.id);if(e)e.scrollIntoView({block:'start'})},60)}})}));
+    S.arvores.forEach(a=>(a.nos||[]).forEach(n=>{if(tem(n.nome,n.desc))R.push({t:n.nome,s:'Habilidade · '+a.nome,ic:'arvores',go:()=>{S.tab='arvores';S.arv=a.id;S.localAberto=null;render(true);verNo(a,n.id)}})}));
+    S.fichas.forEach(f=>{if(tem(f.nome,f.jogador,...(f.inv||[]).map(x=>x.nome)))R.push({t:f.nome,s:'Ficha · '+(f.jogador||'sem jogador'),ic:'fichas',go:()=>verFicha(f.id)})});
+    S.locais.filter(l=>l.id!==MESA_LID).forEach(l=>{if(tem(l.nome,l.desc))R.push({t:l.nome,s:'Local',ic:'locais',go:()=>{S.tab='locais';S.localAberto=l.id;render(true);scrollTo(0,0)}})});
+    (S.diario||[]).forEach(d=>{if(tem(d.titulo,d.texto))R.push({t:d.titulo,s:'Diário · '+(d.data||''),ic:'diario',go:()=>{irTab('diario');setTimeout(()=>{const e=document.getElementById('d-'+d.id);if(e)e.scrollIntoView({block:'start'})},60)}})});
+    $('#bR').innerHTML=R.length?R.slice(0,40).map((r,i)=>`<button class="mi br" data-br="${i}">${ic(r.ic)}<span><b>${esc(r.t)}</b><span class="mu sm" style="display:block">${esc(r.s)}</span></span></button>`).join(''):'<p class="mu sm">Nada encontrado.</p>';
+    $('#bR').querySelectorAll('[data-br]').forEach(b=>b.onclick=()=>{closeSheet();R[+b.dataset.br].go()})};
+  Q.oninput=run;run();
+}
+
+/* ---------- backup: exportar / importar / duplicar / migrar ---------- */
+async function pacoteMesa(comFichas){
+  const m={...S.mesa};delete m._src;delete m._joined;
+  const imgs={};const refs=new Set();
+  const coleta=t=>{String(t||'').replace(/\[img:([A-Za-z0-9_-]{4,40})\]/g,(a,id)=>{refs.add(id);return a})};
+  coleta(m.desc);(m.sistemas||[]).forEach(s=>(s.itens||[]).forEach(x=>coleta(x.texto)));(m.npcs||[]).forEach(n=>n.imgId&&refs.add(n.imgId));
+  S.arvores.forEach(a=>(a.nos||[]).forEach(n=>n.imgId&&refs.add(n.imgId)));
+  if(comFichas){S.fichas.forEach(f=>{coleta(f.notas);(f.inv||[]).forEach(x=>x.imgId&&refs.add(x.imgId))});(S.diario||[]).forEach(d=>coleta(d.texto))}
+  for(const id of refs){const d=await pegaImg(id);if(d)imgs[id]=d}
+  const loc=S.locais.map(l=>{const o={...l};delete o.banidos;delete o.mutados;delete o.silenciados;return o});
+  return{grimorio:1,exportado:Date.now(),mesa:m,arvores:S.arvores,fichas:comFichas?S.fichas:[],diario:comFichas?(S.diario||[]):[],locais:loc,imagens:imgs};
+}
+async function exportarMesa(){
+  toast('Montando o backup…');
+  const p=await pacoteMesa(true),nome='Grimorio - '+String(S.mesa.nome).replace(/[^\p{L}\p{N} _-]/gu,'').trim()+'.json';
+  const blob=new Blob([JSON.stringify(p)],{type:'application/json'});
+  try{const file=new File([blob],nome,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:nome});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast('Backup baixado: '+nome);
+}
+async function criaDePacote(p,nome){
+  if(!db||!canWrite)return toast('Sem conexão com a nuvem agora.');
+  const id=rid(),base='mesas/'+id;
+  const m={...p.mesa,id,nome:nome||p.mesa.nome||'Mesa',codigo:rid(6).toUpperCase(),hostId:uid,coHosts:[],criado:Date.now()};
+  try{
+    S.hosted.add(id);await db.doc(base).set(JSON.parse(JSON.stringify(m)));
+    for(const [k,v] of Object.entries(p.imagens||{}))if(okImg(v)&&/^[A-Za-z0-9_-]{4,40}$/.test(k))await db.doc(base+'/imagens/'+k).set({data:v,uid,ts:Date.now()});
+    for(const a of p.arvores||[])await db.doc(base+'/arvores/'+sid(a.id)).set(JSON.parse(JSON.stringify(a)));
+    for(const f of p.fichas||[]){const g={...f};delete g.ownerId;await db.doc(base+'/fichas/'+sid(f.id)).set(JSON.parse(JSON.stringify(g)))}
+    for(const d of p.diario||[])await db.doc(base+'/diario/'+sid(d.id)).set(JSON.parse(JSON.stringify(d)));
+    for(const l of p.locais||[])await db.doc(base+'/locais/'+sid(l.id)).set(JSON.parse(JSON.stringify(l)));
+  }catch(e){toast(errMsg(e));return}
+  closeSheet();toast('Mesa "'+m.nome+'" criada.');openMesa({...m,_src:'cloud'});refreshHome();
+}
+async function importarMesa(file){
+  let p;try{p=JSON.parse(await file.text())}catch{return toast('Arquivo inválido.')}
+  if(!p||p.grimorio!==1||!p.mesa)return toast('Esse arquivo não é um backup do Grimório.');
+  if(JSON.stringify(p).length>40e6)return toast('Backup grande demais.');
+  toast('Importando…');await criaDePacote(p,($('#nNome')&&$('#nNome').value.trim())||p.mesa.nome);
+}
+async function duplicarMesa(){
+  if(!await ask('Criar uma cópia de "'+S.mesa.nome+'" com sistemas, árvores, locais, modelo da ficha e níveis (sem fichas, diário nem mensagens)?','Duplicar'))return;
+  toast('Duplicando…');const p=await pacoteMesa(false);await criaDePacote(p,S.mesa.nome+' (cópia)');
+}
+async function migrarLocal(m){
+  if(!db||!canWrite)return toast('Sem conexão com a nuvem agora.');
+  if(!await ask('"'+m.nome+'" está salva só neste aparelho. Mover para a nuvem? Assim ela ganha Mesa, Locais, convite e tudo o que é novo.','Mover pra nuvem'))return;
+  const M=loc.all().mesas[m.id];if(!M)return;
+  const p={grimorio:1,mesa:M.info,arvores:Object.values(M.arvores||{}),fichas:Object.values(M.fichas||{}),imagens:M.imagens||{},locais:[],diario:[]};
+  toast('Enviando para a nuvem…');await criaDePacote(p,m.nome);
+  const L=loc.all();delete L.mesas[m.id];loc.save(L);refreshHome();
+}
+
+/* ================= aba Sessão (mestre) ================= */
+function tabSessao(){
+  if(!isHost())return irTab('geral');
+  if(S.src!=='cloud'){$('#tb').innerHTML='<div class="empty">A Sessão funciona em mesas na nuvem.</div>';return}
+  const at=S.mesa.atributos||[],passo=LS.get('rpgf.passo',1),npcs=S.mesa.npcs||[];
+  $('#tb').innerHTML=`${ttl('Personagens')}
+  <div class="row" style="margin-bottom:10px"><span class="mu sm">Ajustar de</span>${[1,5,10].map(v=>`<button class="chip" data-ps="${v}" aria-pressed="${passo===v}">${v}</button>`).join('')}<button class="btn sm2" id="sXp" style="margin-left:auto">Dar XP</button></div>
+  ${S.fichas.length?`<div class="sgrid">${S.fichas.map(f=>`<div class="card scard"><div class="row" style="flex-wrap:nowrap;gap:10px">${okImg(f.foto)?`<img class="fav" src="${esc(f.foto)}" alt="">`:`<span class="fav">${esc(sigla(f.nome))}</span>`}<button class="snm" data-vf="${esc(f.id)}"><b>${esc(f.nome)}</b><span class="mu sm">${esc(f.jogador||'—')} · NV ${esc(num(f.nivel,1))} · ${esc(num(f.xp))} XP</span></button><span class="dot ${S.jogadores.some(j=>j.uid===f.ownerId&&online(j))?'on':''}"></span></div>
+    ${at.map(x=>{const v=num((f.attrs||{})[x.id]);return`<div class="sat"><span class="sm">${esc(x.nome)}</span><button class="sb" data-sa="${esc(f.id)}|${esc(x.id)}|-1" aria-label="Diminuir">−</button><div class="bar"><i style="width:${Math.min(100,v/num(x.max,100)*100)}%;${barCor(x.cor)}"></i></div><button class="sb" data-sa="${esc(f.id)}|${esc(x.id)}|1" aria-label="Aumentar">+</button><b class="sv">${esc(v)}/${esc(x.max)}</b></div>`}).join('')}
+    </div>`).join('')}</div>`:'<div class="empty">Nenhuma ficha ainda.</div>'}
+  ${ttl('NPCs')}
+  <p class="mu sm" style="margin-top:0">Personagens do mestre. No chat, toque no seu avatar ao lado da caixa de texto para falar como um NPC.</p>
+  <div class="npcs">${npcs.map(n=>`<button class="npcb" data-np="${esc(n.id)}"><span class="fav">${avHTML(n.nome,null,n.imgId)}</span><span>${esc(n.nome)}</span></button>`).join('')}<button class="npcb nv" id="nNpc"><span class="fav">+</span><span>Novo NPC</span></button></div>
+  ${ttl('Notas secretas do mestre')}
+  <p class="mu sm" style="margin-top:0">Só você e os coanfitriões veem.</p>
+  ${ricoBar('sNt')}<textarea id="sNt" style="min-height:180px" placeholder="Planos, segredos, ganchos da próxima sessão…"></textarea>
+  <div class="row" style="margin-top:8px"><button class="btn p" id="sNtOk">Salvar notas</button><span class="mu sm" id="sNtSt"></span></div>`;
+  hidrataSem($('#tb'));ligaRico('sNt');
+  document.querySelectorAll('[data-ps]').forEach(b=>b.onclick=()=>{LS.set('rpgf.passo',+b.dataset.ps);render(true)});
+  $('#sXp').onclick=()=>darXP();
+  document.querySelectorAll('[data-vf]').forEach(b=>b.onclick=()=>verFicha(b.dataset.vf));
+  document.querySelectorAll('[data-sa]').forEach(b=>b.onclick=async()=>{const[fid,aid,sg]=b.dataset.sa.split('|');const f=S.fichas.find(x=>x.id===fid),x=at.find(y=>y.id===aid);if(!f||!x)return;
+    const v=Math.min(num(x.max,100),Math.max(0,num((f.attrs||{})[aid])+num(sg)*passo));b.disabled=true;await put('fichas',{...f,attrs:{...(f.attrs||{}),[aid]:v}});b.disabled=false});
+  document.querySelectorAll('[data-np]').forEach(b=>b.onclick=()=>editNpc(npcs.find(n=>n.id===b.dataset.np)));
+  $('#nNpc').onclick=()=>editNpc(null);
+  const T=$('#sNt'),st=$('#sNtSt');
+  if(S.notasRasc!=null){T.value=S.notasRasc;st.textContent='Não salvo'}
+  else db.doc('mesas/'+S.mesa.id+'/privado/notas').get().then(d=>{if(S.notasRasc==null&&d.exists)T.value=d.data().texto||''}).catch(()=>{st.textContent='Não deu para carregar as notas.'});
+  T.oninput=()=>{S.notasRasc=T.value;st.textContent='Não salvo'};
+  $('#sNtOk').onclick=async()=>{try{await db.doc('mesas/'+S.mesa.id+'/privado/notas').set({texto:T.value,ts:Date.now()});st.textContent='Salvo às '+hora(Date.now());S.notasRasc=null}catch(e){toast(errMsg(e))}};
+}
+function editNpc(n){
+  sheet(`<h2>${n?'Editar NPC':'Novo NPC'}</h2><label for="npN">Nome</label><input id="npN" maxlength="40" value="${esc(n?n.nome:'')}" placeholder="Ex.: Taverneiro Bruk">
+  ${pickHTML('Imagem do NPC',n&&n.imgId?imgCache.get(S.mesa.id+'/'+n.imgId):null,false)}
+  <div class="acts"><button class="btn g" data-close>Cancelar</button>${n?'<button class="btn d" id="npX">Apagar NPC</button>':''}<button class="btn p" id="npOk">Salvar</button></div>`);
+  const img=pickBind(n&&n.imgId?imgCache.get(S.mesa.id+'/'+n.imgId):null,240,true);const npcs=S.mesa.npcs||[];
+  const x=$('#npX');if(x)x.onclick=async()=>{if(await put('mesa',{...S.mesa,npcs:npcs.filter(y=>y.id!==n.id)}))closeSheet()};
+  $('#npOk').onclick=async()=>{const nome=$('#npN').value.trim();if(!nome)return toast('Dê um nome ao NPC.');const o={id:n?n.id:rid(8),nome};
+    const im=img();if(im){if(n&&n.imgId&&im===imgCache.get(S.mesa.id+'/'+n.imgId))o.imgId=n.imgId;else{try{o.imgId=await guardaImg(im)}catch{return toast('Não deu para enviar a imagem.')}}}
+    if(await put('mesa',{...S.mesa,npcs:n?npcs.map(y=>y.id===n.id?o:y):[...npcs,o]}))closeSheet()};
+}
+
+/* ================= aba Diário ================= */
+function tabDiario(){
+  if(S.src!=='cloud'){$('#tb').innerHTML='<div class="empty">O Diário funciona em mesas na nuvem.</div>';return}
+  const h=isHost(),ds=(S.diario||[]).slice().sort((a,b)=>String(b.data||'').localeCompare(String(a.data||''))||num(b.criado)-num(a.criado));
+  const dt=d=>{try{return new Date(d+'T12:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'})}catch{return d}};
+  $('#tb').innerHTML=`<p class="mu" style="margin-top:0;max-width:62ch">O registro da campanha: o que aconteceu em cada sessão, para ninguém esquecer.</p>
+  ${h?'<button class="btn p" id="nD" style="margin-bottom:14px">+ Nova sessão</button>':''}
+  ${ds.length?ds.map((d,i)=>`<article class="card ent dia" id="d-${esc(d.id)}"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><div><span class="lbl">Sessão ${ds.length-i} · ${esc(dt(d.data))}</span><h3 style="font-size:22px;margin-top:2px">${esc(d.titulo)}</h3></div>${h?menuBtn('',`data-dm="${esc(d.id)}"`):''}</div>
+    ${(d.part||[]).length?`<div class="row" style="gap:6px;margin:8px 0">${d.part.map(fid=>{const f=S.fichas.find(x=>x.id===fid);return f?`<span class="tag">${esc(f.nome)}</span>`:''}).join('')}</div>`:''}<div class="rico">${rico(d.texto)}</div></article>`).join(''):`<div class="empty">${h?'Escreva o resumo da primeira sessão.':'O anfitrião ainda não escreveu no diário.'}</div>`}`;
+  hidrata($('#tb'));
+  const n=$('#nD');if(n)n.onclick=()=>editDiario(null);
+  document.querySelectorAll('[data-dm]').forEach(b=>b.onclick=()=>{const d=S.diario.find(x=>x.id===b.dataset.dm);abrirMenu(d.titulo,[{t:'Editar sessão',fn:()=>editDiario(d)},{t:'Apagar sessão',perigo:true,fn:async()=>{if(await ask('Apagar "'+d.titulo+'" do diário?','Apagar'))del('diario',d.id)}}])});
+}
+function editDiario(d){
+  const hoje=new Date().toISOString().slice(0,10);
+  sheet(`<h2>${d?'Editar sessão':'Nova sessão'}</h2>
+  <div class="two"><div><label for="dT">Título</label><input id="dT" maxlength="80" value="${esc(d?d.titulo:'')}" placeholder="Ex.: A emboscada na ponte"></div><div><label for="dD">Data</label><input id="dD" type="date" value="${esc(d?d.data:hoje)}"></div></div>
+  ${S.fichas.length?`<label>Quem participou</label>${S.fichas.map(f=>`<label class="ck"><input type="checkbox" data-dp="${esc(f.id)}" ${d&&(d.part||[]).includes(f.id)?'checked':''}> ${esc(f.nome)}</label>`).join('')}`:''}
+  <label for="dX">O que aconteceu</label>${ricoBar('dX')}<textarea id="dX" maxlength="12000" style="min-height:200px">${esc(d?d.texto:'')}</textarea>
+  <div class="acts"><button class="btn g" data-close>Cancelar</button><button class="btn p" id="dOk">Salvar</button></div>`);
+  ligaRico('dX');
+  $('#dOk').onclick=async()=>{const t=$('#dT').value.trim();if(!t)return toast('Dê um título à sessão.');
+    const o={...(d||{id:rid(),criado:Date.now()}),titulo:t,data:$('#dD').value||hoje,texto:$('#dX').value.trim(),part:[...document.querySelectorAll('[data-dp]:checked')].map(c=>c.dataset.dp)};
+    if(await put('diario',o))closeSheet()};
+}
 
 /* ---------- start ---------- */
 S.mesas=Object.values(loc.all().mesas).map(m=>({...m.info,_src:'local'}));
@@ -1452,6 +1786,7 @@ if(api)api.onUser(async u=>{
   if(!nick()&&u.displayName)LS.set('rpgf.nick',u.displayName);
   await puxaJoined();salvaJoined();
   S.view='home';S.loading=true;render();refreshHome();
+  const cv=new URLSearchParams(location.search).get('c');if(cv&&/^[A-Z0-9]{6}$/i.test(cv)){history.replaceState(null,'',location.pathname);entrar(cv.toUpperCase())}
 });
 }
 </script>
