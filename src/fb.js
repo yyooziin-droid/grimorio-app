@@ -10,6 +10,8 @@ import {
   initializeFirestore, persistentLocalCache, doc as fdoc, collection as fcol,
   getDoc, getDocs, setDoc, deleteDoc, onSnapshot, query, where, orderBy as forder, limit as flimit
 } from 'firebase/firestore';
+import { getAI, getGenerativeModel, GoogleAIBackend } from 'firebase/ai';
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check';
 
 const mapErr = e => {
   const c = (e && e.code) || '';
@@ -46,6 +48,8 @@ function makeDb(fs) {
 window.FB = {
   init(config) {
     const app = initializeApp(config);
+    if (config.appCheckKey) { try { initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(config.appCheckKey), isTokenAutoRefreshEnabled: true }); } catch (e) {} }
+    let ai = null;
     const auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] });
     let fs;
     try { fs = initializeFirestore(app, { localCache: persistentLocalCache() }); }
@@ -75,7 +79,27 @@ window.FB = {
         catch (x) { throw err(x); }
       },
       recuperar: e => sendPasswordResetEmail(auth, e).catch(x => { throw err(x); }),
-      sair: () => signOut(auth)
+      sair: () => signOut(auth),
+      // Grimório Agent: conversa com o Gemini pelo Firebase AI Logic (sem chave no app)
+      ia: (systemInstruction, model) => {
+        if (!ai) ai = getAI(app, { backend: new GoogleAIBackend() });
+        const m = getGenerativeModel(ai, { model: model || 'gemini-3.5-flash-lite', systemInstruction, generationConfig: { maxOutputTokens: 1024, temperature: 0.4 } });
+        return {
+          conversa: (history) => {
+            const c = m.startChat({ history: history || [] });
+            return {
+              enviar: async (texto, onParte) => {
+                try {
+                  const r = await c.sendMessageStream(texto);
+                  let tudo = '';
+                  for await (const ch of r.stream) { const t = ch.text(); if (t) { tudo += t; onParte && onParte(tudo); } }
+                  return tudo;
+                } catch (e) { const x = new Error((e && e.message) || 'IA indisponível'); x.code = (e && e.code) || ''; throw x; }
+              }
+            };
+          }
+        };
+      }
     };
   }
 };
