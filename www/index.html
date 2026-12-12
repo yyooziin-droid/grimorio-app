@@ -1053,14 +1053,14 @@ function estado(a,n,f){
 }
 function tabArvores(){
   const h=isHost();
-  if(!h){const mf=minhasFichas();if(!mf.length){$('#tb').innerHTML=`<div class="empty">${ic('arvores','big')}<b>Você ainda não tem ficha</b><span>Crie sua ficha e escolha uma classe para ver a árvore de habilidades.</span></div>`;return}
+  if(!h){const mf=minhasFichas();if(!mf.length){$('#tb').innerHTML=`<div class="empty">${ic('arvores','big')}<b>Você ainda não tem ficha</b><span>Crie sua ficha e faça suas escolhas para ver as árvores de habilidades.</span></div>`;return}
     if(!mf.some(x=>x.id===S.ficha))S.ficha=mf[0].id;const fv=arvoresDe(mf.find(x=>x.id===S.ficha));if(!fv.some(a=>a.id===S.arv))S.arv=fv[0]?fv[0].id:null;
-    if(!fv.length){$('#tb').innerHTML=`<div class="empty">${ic('arvores','big')}<b>Nenhuma árvore ainda</b><span>${arvClasses().length?'Escolha uma classe na sua ficha (Editar minha ficha) ou peça ao mestre.':'O mestre ainda não te deu nenhuma árvore.'}</span></div>`;return}}
+    if(!fv.length){$('#tb').innerHTML=`<div class="empty">${ic('arvores','big')}<b>Nenhuma árvore ainda</b><span>${arvClasses().length?'Faça suas escolhas na ficha (Editar minha ficha) ou peça ao mestre.':'O mestre ainda não te deu nenhuma árvore.'}</span></div>`;return}}
   const lista=h?S.arvores:arvoresDe(S.fichas.find(x=>x.id===S.ficha));
   const a=lista.find(x=>x.id===S.arv),f=S.fichas.find(x=>x.id===S.ficha);
   const moeda=S.mesa.moeda||'Pontos';
   $('#tb').innerHTML=`
-  <div class="chips">${lista.map(x=>`<button class="chip" data-arv="${esc(x.id)}" aria-pressed="${x.id===S.arv}">${esc(x.nome)}${h?`<i class="tpa">${tipoArv(x)==='poder'?'poder':'classe'}</i>`:''}</button>`).join('')}${h?'<button class="chip" id="nArv">+ Nova árvore</button>':''}</div>
+  <div class="chips">${lista.map(x=>`<button class="chip" data-arv="${esc(x.id)}" aria-pressed="${x.id===S.arv}">${esc(x.nome)}${h?`<i class="tpa">${esc(tipoNome(tipoArv(x)).toLowerCase())}</i>`:''}</button>`).join('')}${h?'<button class="chip" id="nArv">+ Nova árvore</button>':''}</div>
   ${h&&a?`<div class="seg" role="tablist"><button data-md="ed" aria-pressed="${!S.ficha}">${ic('engrenagem','ics')} Editar árvore</button><button data-md="pg" aria-pressed="${!!S.ficha}">${ic('fichas','ics')} Ver progresso de uma ficha</button></div>`:''}
   ${!a?`<div class="empty" style="margin-top:14px">${h?'Crie a primeira árvore de habilidades.':'O anfitrião ainda não criou árvores.'}</div>`:`
   <div class="row" style="margin-top:14px;justify-content:space-between">
@@ -1120,14 +1120,16 @@ function verNo(a,id){
     {t:'+ Habilidade depois desta',fn:()=>editNo(a,null,n.id)},
     {t:'Apagar habilidade',perigo:true,fn:async()=>{if(!await ask('Apagar a habilidade "'+n.nome+'"?','Apagar'))return;await put('arvores',{...a,nos:a.nos.filter(x=>x.id!==n.id).map(x=>({...x,req:(x.req||[]).filter(r=>r!==n.id)}))})}}]);
 }
-function editArvore(a){
+function editArvore(a,rasc){
+  const tv=rasc?rasc.tipo:a?tipoArv(a):tiposArv()[0].id;
   sheet(`<h2>${a?'Editar árvore':'Nova árvore'}</h2>
-  <label for="aN">Nome</label><input id="aN" maxlength="40" value="${esc(a?a.nome:'')}" placeholder="Ex.: Mago de Fogo, Classe Ladino…">
-  <label for="aT">Tipo</label><select id="aT"><option value="classe" ${tipoArv(a)==='classe'?'selected':''}>Classe (o jogador escolhe na ficha)</option><option value="poder" ${a&&tipoArv(a)==='poder'?'selected':''}>Poder (só o mestre dá)</option></select>
-  <label for="aD">Descrição</label><textarea id="aD" maxlength="300">${esc(a?a.desc:'')}</textarea>
+  <label for="aN">Nome</label><input id="aN" maxlength="40" value="${esc(rasc?rasc.nome:a?a.nome:'')}" placeholder="Ex.: Mago de Fogo, Elfo, Ladino…">
+  <label for="aT">Tipo</label><div class="row" style="flex-wrap:nowrap;gap:8px"><select id="aT" style="flex:1">${tiposArv().map(t=>`<option value="${esc(t.id)}" ${t.id===tv?'selected':''}>${esc(t.nome)} ${t.ficha?'(o jogador escolhe na ficha)':'(só o mestre dá)'}</option>`).join('')}</select><button class="btn g sm2" id="aTg" type="button">Gerenciar tipos</button></div>
+  <label for="aD">Descrição</label><textarea id="aD" maxlength="300">${esc(rasc?rasc.desc:a?a.desc:'')}</textarea>
   ${pickHTML('Imagem de capa da árvore',a&&a.capa,true)}
   <div class="acts"><button class="btn g" data-close>Cancelar</button><button class="btn p" id="aOk">Salvar</button></div>`);
   const img=pickBind(a&&a.capa,480,false);
+  $('#aTg').onclick=()=>{const r={nome:$('#aN').value,desc:$('#aD').value,tipo:$('#aT').value};editTipos(()=>editArvore(a&&S.arvores.find(x=>x.id===a.id)||a,{...r,tipo:tiposArv().some(t=>t.id===r.tipo)?r.tipo:tiposArv()[0].id}))};
   $('#aOk').onclick=async()=>{const nome=$('#aN').value.trim();if(!nome)return toast('Dê um nome à árvore.');const obj=a?{...a,nome,desc:$('#aD').value.trim(),tipo:$('#aT').value}:{id:rid(),nome,desc:$('#aD').value.trim(),tipo:$('#aT').value,nos:[]};if(img())obj.capa=img();else delete obj.capa;S.arv=obj.id;await put('arvores',obj);closeSheet();render()};
 }
 function editNo(a,n,pai){
@@ -1215,7 +1217,7 @@ function verFicha(id){
   const f=S.fichas.find(x=>x.id===id);if(!f)return;const h=isHost(),at=S.mesa.atributos||[],C=attrCalc(f,S.mesa);
   const skills=S.arvores.map(a=>({a,l:(a.nos||[]).filter(n=>(f.skills||[]).includes(a.id+':'+n.id))})).filter(x=>x.l.length);
   sheet(`<div class="fhead">${okImg(f.foto)?`<img class="fot" src="${esc(f.foto)}" alt="">`:`<span class="fot fs">${esc(sigla(f.nome))}</span>`}<div class="fid"><h2>${esc(f.nome)}</h2><span class="mu sm">${esc(f.jogador||'Sem jogador')}</span><span class="fpts"><b>${esc(num(f.pontos))}</b> ${esc(S.mesa.moeda||'Pontos')} livres</span></div><div class="lvb">${lvbHTML(S.mesa,num(f.nivel,1))}</div></div>
-  ${(()=>{const cl=S.arvores.find(a=>a.id===f.classe),pw=S.arvores.filter(a=>(f.arvs||[]).includes(a.id));return cl||pw.length?`<div class="row" style="gap:6px;margin:-4px 0 10px">${cl?`<span class="tag a">Classe: ${esc(cl.nome)}</span>`:''}${pw.map(a=>`<span class="tag">${esc(a.nome)}</span>`).join('')}</div>`:''})()}
+  ${(()=>{const ch=escolhidas(f).map(id=>S.arvores.find(a=>a.id===id)).filter(Boolean),pw=S.arvores.filter(a=>(f.arvs||[]).includes(a.id)&&!ch.includes(a));return ch.length||pw.length?`<div class="row" style="gap:6px;margin:-4px 0 10px">${ch.map(a=>`<span class="tag a">${esc(tipoNome(tipoArv(a)))}: ${esc(a.nome)}</span>`).join('')}${pw.map(a=>`<span class="tag">${esc(a.nome)}</span>`).join('')}</div>`:''})()}
   <div class="xpw">${barraXP(f,S.mesa)}</div>
   ${at.length?`<h3 class="sh3">Atributos</h3><div class="atls">${at.map(x=>attrLinha(x,C,f,canPlay(f)&&S.src==='cloud')).join('')}</div>${canPlay(f)&&S.src==='cloud'?`<p class="mu sm" style="margin:6px 0 0">Dado: ${esc(ROLAGENS[S.mesa.rolagem||'soma'])}.</p>`:''}`:''}
   ${camposVer(f)}
@@ -1228,7 +1230,7 @@ function verFicha(id){
   $('#shb').querySelectorAll('[data-rl]').forEach(b=>b.onclick=()=>{const x=at.find(y=>y.id===b.dataset.rl);if(!x)return;const d=rolaAttr(x,C,S.mesa.rolagem||'soma');const alvo=chatAlvo();closeSheet();enviaMsg(alvo,{tipo:'dado',dado:d,fid:f.id}).then(ok=>{if(ok)toast(f.nome+' rolou '+x.nome+': '+(d.res||d.total))})});
   const fm=$('#fMn');if(fm)fm.onclick=()=>abrirMenu(f.nome,[
     ...(nivelMax(S.mesa)&&num(f.nivel,1)>=nivelMax(S.mesa)?[]:[{t:'Subir de nível (+'+ptsDoNivel(S.mesa,num(f.nivel,1)+1)+' pts)',fn:async()=>{const g=sobeNivel(f,S.mesa);if(!g)return;const t=tabNiv(S.mesa);if(t&&num(g.xp)<num(t[g.nivel-1].xp))g.xp=num(t[g.nivel-1].xp);await put('fichas',g);toast(f.nome+' subiu para o nível '+(num(f.nivel,1)+1)+'!')}}]),
-    {t:'Classe e poderes',fn:()=>classePoderes(f)},
+    {t:'Árvores do personagem',fn:()=>classePoderes(f)},
     {t:'Dar habilidade avulsa',fn:()=>darHabilidade(f)},
     {t:'Editar ficha',fn:()=>editFicha(f)},
     {t:'Apagar ficha',perigo:true,fn:async()=>{if(await ask('Apagar a ficha de "'+f.nome+'"?','Apagar'))del('fichas',f.id)}}]);
@@ -1245,7 +1247,7 @@ function editFicha(f,minha){
   ${pickHTML('Imagem do personagem',f&&f.foto,false)}
   ${h?`<div class="two"><div><label for="fL">Nível</label><input id="fL" type="number" min="1" value="${esc(f?num(f.nivel,1):1)}"></div><div><label for="fX">XP</label><input id="fX" type="number" min="0" value="${esc(f?num(f.xp):0)}"></div></div>
   <label for="fP">${esc(S.mesa.moeda||'Pontos')} livres</label><input id="fP" type="number" min="0" value="${esc(f?num(f.pontos):num(S.mesa.pontosPorNivel,2))}">`:''}
-  ${arvClasses().length?`<label for="fCl">Classe</label>${(h||(minha&&!f))?`<select id="fCl"><option value="">— escolha —</option>${arvClasses().map(a=>`<option value="${esc(a.id)}" ${f&&f.classe===a.id?'selected':''}>${esc(a.nome)}</option>`).join('')}</select>`:`<input disabled value="${esc((S.arvores.find(a=>a.id===(f&&f.classe))||{}).nome||'Sem classe')}">`}<p class="mu sm" style="margin:4px 0 0">A árvore de habilidades da classe aparece na sua ficha.</p>`:''}
+  ${tiposFicha().length?tiposFicha().map(t=>`<label for="fE_${esc(t.id)}">${esc(t.nome)}</label>${(h||(minha&&!f))?`<select id="fE_${esc(t.id)}" data-esc="${esc(t.id)}"><option value="">— escolha —</option>${arvsTipo(t.id).map(a=>`<option value="${esc(a.id)}" ${escolha(f,t.id)===a.id?'selected':''}>${esc(a.nome)}</option>`).join('')}</select>`:`<input disabled value="${esc((S.arvores.find(a=>a.id===escolha(f,t.id))||{}).nome||'—')}">`}`).join('')+'<p class="mu sm" style="margin:4px 0 0">As árvores de habilidades escolhidas aparecem na sua ficha.</p>':''}
   ${livre&&at.filter(x=>x.tipo!=='calc').length?(()=>{const C0=attrCalc(f||{attrs:{}},S.mesa);return`<h3 style="margin:20px 0 0;font-size:18px">Atributos</h3><div class="two">${at.filter(x=>x.tipo!=='calc').map(x=>{const mx=C0.max(x);const v=f&&(f.attrs||{})[x.id]!=null?num(f.attrs[x.id]):x.ini!=null?num(x.ini):x.tipo==='barra'&&mx!=null?mx:0;return`<div><label for="at_${esc(x.id)}">${esc(x.nome)}${mx!=null?' (máx '+esc(fmtN(mx))+')':''}</label><input id="at_${esc(x.id)}" data-at="${esc(x.id)}" type="number" ${mx!=null?`max="${esc(mx)}"`:''} value="${esc(v)}"></div>`}).join('')}</div>`})():''}
   ${camposHTML(f)}
   <label for="fO">Anotações / história</label>${ricoBar('fO')}<textarea id="fO" maxlength="${h?8000:4000}" style="min-height:140px">${esc(f?f.notas:'')}</textarea>
@@ -1257,7 +1259,7 @@ function editFicha(f,minha){
     base.nome=nome;base.jogador=$('#fJ').value.trim();base.notas=$('#fO').value.trim();base.campos=lerCampos();
     if(minha&&!f)base.ownerId=uid;
     if(h){base.nivel=Math.max(1,num($('#fL').value,1));base.xp=num($('#fX').value);base.pontos=Math.max(0,num($('#fP').value))}
-    const cl=$('#fCl');if(cl&&!cl.disabled){if(cl.value)base.classe=cl.value;else delete base.classe}
+    $('#shb').querySelectorAll('[data-esc]').forEach(c=>poeEscolha(base,c.dataset.esc,c.value));
     if(livre){const A={...(base.attrs||{})},C1=attrCalc({...base,attrs:{}},S.mesa);$('#shb').querySelectorAll('[data-at]').forEach(i=>{const x=at.find(y=>y.id===i.dataset.at);const mx=x?C1.max(x):null;let v=num(i.value);if(mx!=null&&x.tipo==='barra')v=Math.max(0,v);A[i.dataset.at]=v});base.attrs=A}
     if(h&&S.src==='cloud'){const dn=$('#fDn').value;if(dn)base.ownerId=dn;else delete base.ownerId}
     if(await put('fichas',base)){closeSheet();if(minha)S.ficha=base.id}};
@@ -2464,19 +2466,41 @@ const lvbHTML=(m,n)=>(m&&m.nomeNivel==='NEX')?`<span>NEX</span><b>${n>=20?99:n*5
 const sealHTML=(m,cls='')=>okImg(m&&m.icone)?`<span class="seal img ${cls}"><img src="${esc(m.icone)}" alt=""></span>`:`<span class="seal ${cls}">${esc(sigla(m&&m.nome))}</span>`;
 
 /* ---------- classes e poderes ---------- */
-const tipoArv=a=>a&&a.tipo==='poder'?'poder':'classe';
-const arvClasses=()=>S.arvores.filter(a=>tipoArv(a)==='classe');
-function arvoresDe(f){if(!f)return[];const sk=f.skills||[];return S.arvores.filter(a=>a.id===f.classe||(f.arvs||[]).includes(a.id)||sk.some(k=>k.startsWith(a.id+':')))}
+const TIPOS_ARV0=[{id:'classe',nome:'Classe',ficha:true},{id:'poder',nome:'Poder',ficha:false}];
+const tiposArv=()=>{const t=S.mesa&&S.mesa.tiposArv;return Array.isArray(t)&&t.length?t:TIPOS_ARV0};
+const tipoArv=a=>{const ts=tiposArv();return a&&ts.some(t=>t.id===a.tipo)?a.tipo:a&&!a.tipo&&ts.some(t=>t.id==='classe')?'classe':ts[0].id};
+const tipoNome=id=>(tiposArv().find(t=>t.id===id)||{}).nome||'Árvore';
+const tiposFicha=()=>tiposArv().filter(t=>t.ficha&&S.arvores.some(a=>tipoArv(a)===t.id));
+const arvsTipo=tid=>S.arvores.filter(a=>tipoArv(a)===tid);
+const arvClasses=()=>S.arvores.filter(a=>tiposFicha().some(t=>t.id===tipoArv(a)));
+const escolha=(f,tid)=>f?(tid==='classe'?f.classe:(f.esc||{})[tid]):null;
+const escolhidas=f=>f?[f.classe,...Object.values(f.esc||{})].filter(Boolean):[];
+function poeEscolha(g,tid,v){if(tid==='classe'){if(v)g.classe=v;else delete g.classe;return}const e={...(g.esc||{})};if(v)e[tid]=v;else delete e[tid];if(Object.keys(e).length)g.esc=e;else delete g.esc}
+function arvoresDe(f){if(!f)return[];const sk=f.skills||[],ch=escolhidas(f);return S.arvores.filter(a=>ch.includes(a.id)||(f.arvs||[]).includes(a.id)||sk.some(k=>k.startsWith(a.id+':')))}
+function editTipos(volta){
+  let L=JSON.parse(JSON.stringify(tiposArv()));
+  const draw=()=>{sheet(`<h2>Tipos de árvore</h2><p class="mu sm">Crie os tipos que sua campanha usar: classe, raça, origem, poderes secundários… Marque "na ficha" para o jogador escolher um desse tipo ao montar o personagem. Os outros só o mestre entrega.</p>
+  <div id="tpL">${L.map((t,i)=>`<div class="row" style="flex-wrap:nowrap;gap:8px;margin:8px 0"><input data-tn="${i}" maxlength="24" value="${esc(t.nome)}" aria-label="Nome do tipo" style="flex:1"><label class="ck" style="margin:0;white-space:nowrap"><input type="checkbox" data-tf="${i}" ${t.ficha?'checked':''}> na ficha</label><button class="btn g sm2" data-tx="${i}" aria-label="Apagar tipo" ${L.length<2?'disabled':''}>×</button></div>`).join('')}</div>
+  <button class="btn g" id="tpN">+ Novo tipo</button>
+  <p class="mu sm">Ao apagar um tipo, as árvores dele passam para o primeiro tipo da lista.</p>
+  <div class="acts"><button class="btn g" id="tpV">Voltar</button><button class="btn p" id="tpOk">Salvar</button></div>`);
+    const le=()=>{document.querySelectorAll('[data-tn]').forEach(i=>L[+i.dataset.tn].nome=i.value);document.querySelectorAll('[data-tf]').forEach(i=>L[+i.dataset.tf].ficha=i.checked)};
+    document.querySelectorAll('[data-tx]').forEach(b=>b.onclick=()=>{le();L.splice(+b.dataset.tx,1);draw()});
+    $('#tpN').onclick=()=>{le();if(L.length>=12)return toast('Máximo de 12 tipos.');L.push({id:rid(),nome:'',ficha:false});draw();const u=document.querySelectorAll('[data-tn]');u[u.length-1].focus()};
+    $('#tpV').onclick=()=>volta?volta():closeSheet();
+    $('#tpOk').onclick=async()=>{le();const ok=L.map(t=>({id:t.id,nome:t.nome.trim().slice(0,24),ficha:!!t.ficha})).filter(t=>t.nome);if(!ok.length)return toast('Deixe pelo menos um tipo.');if(await put('mesa',{...S.mesa,tiposArv:ok})){toast('Tipos salvos.');volta?volta():(closeSheet(),render())}};
+  };draw();
+}
 function visivel(a,n,f){if(isHost())return true;if(!f)return false;const has=f.skills||[];if(has.includes(a.id+':'+n.id))return true;return(n.req||[]).every(r=>has.includes(a.id+':'+r))}
 function classePoderes(f){
-  const cl=arvClasses(),outras=S.arvores.filter(a=>a.id!==f.classe);
-  sheet(`<h2>Classe e poderes · ${esc(f.nome)}</h2>
-  <label for="cpCl">Classe</label><select id="cpCl"><option value="">Sem classe</option>${cl.map(a=>`<option value="${esc(a.id)}" ${f.classe===a.id?'selected':''}>${esc(a.nome)}</option>`).join('')}</select>
-  <label>Árvores extras dadas pelo mestre</label>${outras.length?outras.map(a=>`<label class="ck"><input type="checkbox" data-pa="${esc(a.id)}" ${(f.arvs||[]).includes(a.id)?'checked':''}> ${esc(a.nome)} <span class="tag">${tipoArv(a)==='poder'?'Poder':'Classe'}</span></label>`).join(''):'<p class="mu sm">Crie árvores do tipo "Poder" na aba Árvores.</p>'}
+  const tf=tiposFicha(),ch=escolhidas(f),outras=S.arvores.filter(a=>!ch.includes(a.id));
+  sheet(`<h2>Árvores do personagem · ${esc(f.nome)}</h2>
+  ${tf.map(t=>`<label for="cp_${esc(t.id)}">${esc(t.nome)}</label><select id="cp_${esc(t.id)}" data-cpe="${esc(t.id)}"><option value="">Nenhum</option>${arvsTipo(t.id).map(a=>`<option value="${esc(a.id)}" ${escolha(f,t.id)===a.id?'selected':''}>${esc(a.nome)}</option>`).join('')}</select>`).join('')}
+  <label>Árvores extras dadas pelo mestre</label>${outras.length?outras.map(a=>`<label class="ck"><input type="checkbox" data-pa="${esc(a.id)}" ${(f.arvs||[]).includes(a.id)?'checked':''}> ${esc(a.nome)} <span class="tag">${esc(tipoNome(tipoArv(a)))}</span></label>`).join(''):'<p class="mu sm">Crie mais árvores na aba Árvores.</p>'}
   <div class="acts"><button class="btn g" id="cpX">Voltar</button><button class="btn" id="cpH">Dar habilidade avulsa</button><button class="btn p" id="cpOk">Salvar</button></div>`);
   $('#cpX').onclick=()=>verFicha(f.id);
   $('#cpH').onclick=()=>darHabilidade(f);
-  $('#cpOk').onclick=async()=>{const cls=$('#cpCl').value||null;const arvs=[...document.querySelectorAll('[data-pa]:checked')].map(c=>c.dataset.pa).filter(x=>x!==cls);const g={...f,arvs};if(cls)g.classe=cls;else delete g.classe;if(await put('fichas',g)){toast('Classe e poderes salvos.');verFicha(f.id)}};
+  $('#cpOk').onclick=async()=>{const g={...f};document.querySelectorAll('[data-cpe]').forEach(c=>poeEscolha(g,c.dataset.cpe,c.value));const ch2=escolhidas(g);g.arvs=[...document.querySelectorAll('[data-pa]:checked')].map(c=>c.dataset.pa).filter(x=>!ch2.includes(x));if(await put('fichas',g)){toast('Árvores salvas.');verFicha(f.id)}};
 }
 function darHabilidade(f){
   const has=f.skills||[];
@@ -2484,7 +2508,7 @@ function darHabilidade(f){
   ${S.arvores.map(a=>{const ns=(a.nos||[]).filter(n=>!has.includes(a.id+':'+n.id));return ns.length?`<h3 class="sh3">${esc(a.nome)}</h3><div class="chips" style="flex-wrap:wrap">${ns.map(n=>`<button class="chip" data-dh="${esc(a.id)}|${esc(n.id)}">${esc(n.nome)}</button>`).join('')}</div>`:''}).join('')||'<p class="mu">Nenhuma habilidade disponível.</p>'}
   <div class="acts"><button class="btn g" id="dhX">Voltar</button></div>`);
   $('#dhX').onclick=()=>classePoderes(f);
-  document.querySelectorAll('[data-dh]').forEach(b=>b.onclick=async()=>{const[aid,nid]=b.dataset.dh.split('|');const g={...f,skills:[...(f.skills||[]),aid+':'+nid]};if(aid!==g.classe&&!(g.arvs||[]).includes(aid))g.arvs=[...(g.arvs||[]),aid];if(await put('fichas',g)){toast('Habilidade entregue.');f=g;darHabilidade(g)}});
+  document.querySelectorAll('[data-dh]').forEach(b=>b.onclick=async()=>{const[aid,nid]=b.dataset.dh.split('|');const g={...f,skills:[...(f.skills||[]),aid+':'+nid]};if(!escolhidas(g).includes(aid)&&!(g.arvs||[]).includes(aid))g.arvs=[...(g.arvs||[]),aid];if(await put('fichas',g)){toast('Habilidade entregue.');f=g;darHabilidade(g)}});
 }
 
 /* ================= modelos de campanha ================= */
@@ -2605,10 +2629,10 @@ FICHAS
 - Na criação o jogador escolhe a **Classe** numa lista (só as árvores do tipo Classe; não dá para digitar). Depois só o mestre troca.
 - Ficha mostra foto, nível (ou NEX), pontos livres, barra de XP, classe e poderes, atributos, habilidades, **Inventário** (itens e dinheiro; só o mestre dá) e anotações.
 - Botão de dado ao lado de cada atributo rola no chat conforme o sistema da mesa.
-- Menu **⋮** da ficha (mestre): Subir de nível, **Classe e poderes**, **Dar habilidade avulsa**, Editar, Apagar. **Dar XP** sobe de nível sozinho quando atinge a tabela.
+- Menu **⋮** da ficha (mestre): Subir de nível, **Árvores do personagem**, **Dar habilidade avulsa**, Editar, Apagar. **Dar XP** sobe de nível sozinho quando atinge a tabela.
 
 ÁRVORES DE HABILIDADES
-- Tipos: **Classe** (o jogador escolhe na ficha) e **Poder** (só o mestre dá em Classe e poderes). Definido em **Nome e capa** da árvore.
+- Tipos de árvore são livres: o mestre cria quantos quiser (Classe, Raça, Origem, Poderes secundários…) em **Gerenciar tipos**, ao editar o nome e capa de uma árvore. Tipo marcado "na ficha": o jogador escolhe um ao montar o personagem. Os outros só o mestre entrega em **Árvores do personagem** (menu ⋮ da ficha). Padrão: Classe (na ficha) e Poder.
 - O jogador só vê as árvores que possui, e dentro delas só as habilidades já desbloqueadas e a próxima; o resto aparece preto com cadeado e "???". O mestre vê tudo.
 - Mestre: **+ Nova árvore**, **+ Habilidade** (nome, imagem, custo, nível mínimo, requisitos), chave **Editar árvore / Ver progresso de uma ficha**. Toque numa habilidade e **⋮** para editar, criar habilidade depois dela ou apagar.
 - Jogador: toque numa habilidade disponível e **Desbloquear** (gasta pontos).
@@ -2629,7 +2653,7 @@ JOGADORES: lista de quem entrou, quem está online e onde. O dono pode, pelo **�
 
 PROBLEMAS COMUNS
 - "Não consigo criar ficha": o anfitrião precisa liberar as fichas.
-- "Não vejo a árvore": escolha uma classe na ficha ou peça ao mestre para dar o poder.
+- "Não vejo a árvore": faça suas escolhas (classe, raça…) na ficha ou peça ao mestre para entregar a árvore.
 - "Não consigo escrever no local": o local pode estar bloqueado (só avisos) ou você foi mutado/banido pelo anfitrião.
 - "Notificação não chega": ligue em Sua conta > Notificações e permita no celular; com o app totalmente fechado os avisos não chegam.
 - "Microfone na call": permita o microfone no navegador/celular.
@@ -2733,7 +2757,7 @@ body.tm .bar{background:color-mix(in srgb,${c.pn2} 70%,#000 25%)}`;
 function aplicaTema(prev){
   let st=$('#temaMesa');if(!st){st=document.createElement('style');st.id='temaMesa';document.body.appendChild(st)}
   const t=prev||(S.view==='mesa'&&S.mesa&&S.mesa.tema);
-  if(!t){st.textContent='';document.body.classList.remove('tm');return}
+  if(!t){st.textContent='';delete st.dataset.k;document.body.classList.remove('tm');return}
   const c=temaCores(t),k=JSON.stringify(c);if(st.dataset.k!==k){st.textContent=cssTema(c);st.dataset.k=k}document.body.classList.add('tm');
   const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=c.hd2;
 }
