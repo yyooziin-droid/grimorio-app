@@ -1086,7 +1086,7 @@ function tabArvores(){
     ${f?`<div style="text-align:end"><span class="mu sm">${esc(moeda)} livres</span><div class="pts" id="ptsN">${esc(num(f.pontos))}</div></div>`:''}
   </div>
   ${okImg(a.capa)?`<img class="cover" src="${esc(a.capa)}" alt="">`:''}
-  ${a.desc?`<p class="mu sm" style="margin:10px 0 0">${esc(a.desc)}</p>`:''}
+  ${a.desc?`<p class="mu sm" style="margin:10px 0 0;white-space:pre-wrap">${esc(a.desc)}</p>`:''}
   <div class="tree" id="tree"></div>
   <div class="legend">${f?'<span><i style="background:var(--ac);border-color:var(--ac)"></i>Desbloqueada</span><span><i style="border-color:var(--ac)"></i>Pode desbloquear</span><span><i style="opacity:.5"></i>Bloqueada</span>':'<span>Toque numa habilidade para ver os detalhes'+(h?' ou editar':'')+'.</span>'}</div>
   ${h&&!S.ficha?`<div class="acts" style="max-width:640px"><button class="btn p" id="nNo">+ Habilidade</button><button class="btn" id="eArv">Nome e capa</button>${menuBtn('mArv')}</div>`:''}`}`;
@@ -1116,7 +1116,7 @@ function verNo(a,id){
   const f=S.fichas.find(x=>x.id===S.ficha),st=estado(a,n,f),h=isHost();
   const nome=r=>{const x=(a.nos||[]).find(y=>y.id===r);return x?x.nome:'?'};
   const msg={on:'Desbloqueada nesta ficha.',pode:'Pronta para desbloquear.',off:'Precisa das habilidades anteriores.',nivel:'Precisa de nível '+num(n.nivel,1)+'.',caro:'Faltam pontos.'}[st]||'';
-  sheet(`${okImg(n.img)||n.imgId?`<img ${okImg(n.img)?`src="${esc(n.img)}"`:`data-img="${esc(n.imgId)}"`} alt="" class="noimg">`:''}<h2>${esc(n.nome)}</h2><p>${esc(n.desc||'Sem descrição.')}</p>
+  sheet(`${okImg(n.img)||n.imgId?`<img ${okImg(n.img)?`src="${esc(n.img)}"`:`data-img="${esc(n.imgId)}"`} alt="" class="noimg">`:''}<h2>${esc(n.nome)}</h2><p style="white-space:pre-wrap">${esc(n.desc||'Sem descrição.')}</p>
   <div class="row"><span class="tag a">Custo ${esc(num(n.custo,1))}</span><span class="tag">Nível mínimo ${esc(num(n.nivel,1))}</span></div>
   ${(n.req||[]).length?`<p class="sm mu">Requer: ${n.req.map(r=>esc(nome(r))).join(', ')}</p>`:'<p class="sm mu">Habilidade inicial, sem requisito.</p>'}
   ${f?`<p class="sm"><b>${esc(f.nome)}:</b> ${esc(msg)}</p>`:''}
@@ -1143,7 +1143,7 @@ function editArvore(a,rasc){
   sheet(`<h2>${a?'Editar árvore':'Nova árvore'}</h2>
   <label for="aN">Nome</label><input id="aN" maxlength="40" value="${esc(rasc?rasc.nome:a?a.nome:'')}" placeholder="Ex.: Mago de Fogo, Elfo, Ladino…">
   <label for="aT">Tipo</label><div class="row" style="flex-wrap:nowrap;gap:8px"><select id="aT" style="flex:1">${tiposArv().map(t=>`<option value="${esc(t.id)}" ${t.id===tv?'selected':''}>${esc(t.nome)} ${t.ficha?'(o jogador escolhe na ficha)':'(só o mestre dá)'}</option>`).join('')}</select><button class="btn g sm2" id="aTg" type="button">Gerenciar tipos</button></div>
-  <label for="aD">Descrição</label><textarea id="aD" maxlength="300">${esc(rasc?rasc.desc:a?a.desc:'')}</textarea>
+  <label for="aD">Descrição</label><textarea id="aD" maxlength="3000" style="min-height:120px">${esc(rasc?rasc.desc:a?a.desc:'')}</textarea>
   ${pickHTML('Imagem de capa da árvore',a&&a.capa,true)}
   <div class="acts"><button class="btn g" data-close>Cancelar</button><button class="btn p" id="aOk">Salvar</button></div>`);
   const img=pickBind(a&&a.capa,480,false);
@@ -1156,7 +1156,7 @@ function editNo(a,n,pai){
   const req=n?(n.req||[]):pai?[pai]:[];
   sheet(`<h2>${n?'Editar habilidade':'Nova habilidade'}</h2>
   <label for="kN">Nome</label><input id="kN" maxlength="40" value="${esc(n?n.nome:'')}">
-  <label for="kD">Descrição / efeito</label><textarea id="kD" maxlength="500">${esc(n?n.desc:'')}</textarea>
+  <label for="kD">Descrição / efeito</label><textarea id="kD" maxlength="3000" style="min-height:120px">${esc(n?n.desc:'')}</textarea>
   <div class="two"><div><label for="kC">Custo em pontos</label><input id="kC" type="number" min="0" value="${esc(n?num(n.custo,1):1)}"></div><div><label for="kL">Nível mínimo</label><input id="kL" type="number" min="1" value="${esc(n?num(n.nivel,1):1)}"></div></div>
   ${pickHTML('Imagem da habilidade (aparece no círculo)',n&&(okImg(n.img)?n.img:imgCache.get(S.mesa.id+'/'+n.imgId)),false)}
   <label for="kS">Sigla no círculo, se não tiver imagem (até 3 letras)</label><input id="kS" maxlength="3" value="${esc(n?n.sig||'':'')}" placeholder="Automática">
