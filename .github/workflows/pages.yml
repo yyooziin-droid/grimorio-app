@@ -23,6 +23,10 @@ jobs:
           node-version: 22
       - run: npm install --no-audit --no-fund
       - run: npm run build
+      - name: Ícones do app instalável
+        run: |
+          npm run icons
+          node --input-type=module -e "import s from 'sharp';await s('resources/icon.png').resize(512,512).png().toFile('www/icon-512.png');await s('resources/icon.png').resize(192,192).png().toFile('www/icon-192.png');await s('resources/icon.png').resize(192,192).png().toFile('www/icon.png')"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
