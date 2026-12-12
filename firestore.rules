@@ -41,6 +41,10 @@ service cloud.firestore {
       match /locais/{l} {
         allow read: if logado();
         allow write: if anfitriao(m);
+        match /digitando/{u} {
+          allow read: if logado();
+          allow write: if logado() && request.auth.uid == u;
+        }
         match /msgs/{x} {
           allow read: if logado() && (anfitriao(m) || !banido(m, l));
           allow create: if logado()
