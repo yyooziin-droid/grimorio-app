@@ -673,6 +673,14 @@ body.tmed #sh .bk{background:rgb(0 0 0/.12);backdrop-filter:none}
 .rgt{display:flex;flex-direction:column;min-width:0;margin-right:6px}.rgt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rgt small{color:var(--mu)}
 #ring .cb.sm{min-width:44px;height:44px;border-radius:50%}.rgok{background:#23a55a!important;color:#fff!important}
 </style>
+<style id="cam-ui">
+.nd.fechado .o{opacity:.3;filter:grayscale(1);border-style:dashed}
+.nd.fechado .o img{filter:grayscale(1)}
+.nd.fechado .t{opacity:.45;text-decoration:line-through}
+.nd.fechado .c{color:var(--hot)}
+#tree svg path.fx{stroke-dasharray:4 5;opacity:.35}
+.legend .lgfx{border-style:dashed!important;opacity:.4}
+</style>
 <style id="gan-ui">
 .gnf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px}
 .gnc{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--ln);border-radius:999px;font-size:14px;color:var(--mu)}
@@ -1066,9 +1074,14 @@ const moedaArv=a=>a&&a.moeda?ganhosM(S.mesa).find(g=>g.id===a.moeda)||null:null;
 const nomeMoedaArv=a=>{const g=moedaArv(a);return g?g.nome:(S.mesa.moeda||'Pontos')};
 const saldoArv=(f,a)=>{const g=moedaArv(a);return g?num(((f&&f.ganhos)||{})[g.id]):num(f&&f.pontos)};
 function gastaArv(f,a,d){const g=moedaArv(a);if(!g)return{...f,pontos:num(f.pontos)-d};return{...f,ganhos:{...(f.ganhos||{}),[g.id]:num((f.ganhos||{})[g.id])-d}}}
+const parceiros=(a,n)=>(a.nos||[]).filter(x=>x.id!==n.id&&((n.excl||[]).includes(x.id)||(x.excl||[]).includes(n.id)));
+function fechado(a,n,f,vis){if(!f)return null;const has=f.skills||[],k=a.id+':';if(has.includes(k+n.id))return null;vis=vis||new Set();if(vis.has(n.id))return null;vis.add(n.id);
+  const p=parceiros(a,n).find(x=>has.includes(k+x.id));if(p)return p;
+  for(const r of n.req||[]){const rn=(a.nos||[]).find(x=>x.id===r);if(rn){const q=fechado(a,rn,f,vis);if(q)return q}}return null}
 function estado(a,n,f){
   if(!f)return'neutro';const has=f.skills||[];
   if(has.includes(a.id+':'+n.id))return'on';
+  if(fechado(a,n,f))return'fechado';
   if(!(n.req||[]).every(r=>has.includes(a.id+':'+r)))return'off';
   if(num(f.nivel,1)<num(n.nivel,1))return'nivel';
   return saldoArv(f,a)>=num(n.custo,1)?'pode':'caro';
@@ -1092,7 +1105,7 @@ function tabArvores(){
   ${okImg(a.capa)?`<img class="cover" src="${esc(a.capa)}" alt="">`:''}
   ${a.desc?`<p class="mu sm" style="margin:10px 0 0;white-space:pre-wrap">${esc(a.desc)}</p>`:''}
   <div class="tree" id="tree"></div>
-  <div class="legend">${f?'<span><i style="background:var(--ac);border-color:var(--ac)"></i>Desbloqueada</span><span><i style="border-color:var(--ac)"></i>Pode desbloquear</span><span><i style="opacity:.5"></i>Bloqueada</span>':'<span>Toque numa habilidade para ver os detalhes'+(h?' ou editar':'')+'.</span>'}</div>
+  <div class="legend">${f?'<span><i style="background:var(--ac);border-color:var(--ac)"></i>Desbloqueada</span><span><i style="border-color:var(--ac)"></i>Pode desbloquear</span><span><i style="opacity:.5"></i>Bloqueada</span>'+((a.nos||[]).some(n=>(n.excl||[]).length)?'<span><i class="lgfx"></i>Caminho fechado</span>':''):'<span>Toque numa habilidade para ver os detalhes'+(h?' ou editar':'')+'.</span>'}</div>
   ${h&&!S.ficha?`<div class="acts" style="max-width:640px"><button class="btn p" id="nNo">+ Habilidade</button><button class="btn" id="eArv">Nome e capa</button>${menuBtn('mArv')}</div>`:''}`}`;
   document.querySelectorAll('[data-arv]').forEach(b=>b.onclick=()=>{S.arv=b.dataset.arv;render()});
   const na=$('#nArv');if(na)na.onclick=()=>editArvore(null);
@@ -1109,9 +1122,9 @@ function drawTree(a,f){
   const RH=132,TOP=24,H=TOP+rows.length*RH,pos={};
   rows.forEach((r,y)=>r.forEach((n,i)=>pos[n.id]={x:(i+1)/(r.length+1)*100,y:TOP+y*RH+31}));
   const has=f?f.skills||[]:[];
-  const lines=nos.flatMap(n=>(n.req||[]).filter(r=>pos[r]).map(r=>{const A=pos[r],B=pos[n.id],m=(A.y+B.y)/2;const on=has.includes(a.id+':'+r)&&has.includes(a.id+':'+n.id);const oc=!visivel(a,n,f);return`<path class="${on?'on':oc?'oc':''}" vector-effect="non-scaling-stroke" d="M${A.x} ${A.y}C${A.x} ${m} ${B.x} ${m} ${B.x} ${B.y}"/>`})).join('');
+  const lines=nos.flatMap(n=>(n.req||[]).filter(r=>pos[r]).map(r=>{const A=pos[r],B=pos[n.id],m=(A.y+B.y)/2;const on=has.includes(a.id+':'+r)&&has.includes(a.id+':'+n.id);const oc=!visivel(a,n,f),fx=f&&estado(a,n,f)==='fechado';return`<path class="${on?'on':oc?'oc':fx?'fx':''}" vector-effect="non-scaling-stroke" d="M${A.x} ${A.y}C${A.x} ${m} ${B.x} ${m} ${B.x} ${B.y}"/>`})).join('');
   el.style.height=H+'px';
-  el.innerHTML=`<svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" style="height:${H}px">${lines}</svg>`+nos.map(n=>{const p=pos[n.id],st=estado(a,n,f);if(!visivel(a,n,f))return`<button class="nd oculta" data-oc="1" style="left:${p.x}%;top:${p.y-31}px"><span class="o">${ic('cadeado')}</span><span class="t">???</span><span class="c">bloqueada</span></button>`;return`<button class="nd ${st}" data-no="${esc(n.id)}" style="left:${p.x}%;top:${p.y-31}px"><span class="o">${okImg(n.img)?`<img src="${esc(n.img)}" alt="">`:n.imgId?`<img data-img="${esc(n.imgId)}" alt="">`:esc((n.sig||sigla(n.nome)).slice(0,3))}</span><span class="t">${esc(n.nome)}</span><span class="c">${esc(num(n.custo,1))} pt · nv ${esc(num(n.nivel,1))}</span></button>`}).join('');
+  el.innerHTML=`<svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" style="height:${H}px">${lines}</svg>`+nos.map(n=>{const p=pos[n.id],st=estado(a,n,f);if(!visivel(a,n,f))return`<button class="nd oculta" data-oc="1" style="left:${p.x}%;top:${p.y-31}px"><span class="o">${ic('cadeado')}</span><span class="t">???</span><span class="c">bloqueada</span></button>`;return`<button class="nd ${st}" data-no="${esc(n.id)}" style="left:${p.x}%;top:${p.y-31}px"><span class="o">${okImg(n.img)?`<img src="${esc(n.img)}" alt="">`:n.imgId?`<img data-img="${esc(n.imgId)}" alt="">`:esc((n.sig||sigla(n.nome)).slice(0,3))}</span><span class="t">${esc(n.nome)}</span><span class="c">${st==='fechado'?'caminho fechado':esc(num(n.custo,1))+' pt · nv '+esc(num(n.nivel,1))+(parceiros(a,n).length?' · ⑂':'')}</span></button>`}).join('');
   hidrataSem(el);el.querySelectorAll('[data-no]').forEach(b=>b.onclick=()=>verNo(a,b.dataset.no));
   el.querySelectorAll('[data-oc]').forEach(b=>b.onclick=()=>toast('Desbloqueie a habilidade anterior para revelar esta.'));
 }
@@ -1119,10 +1132,11 @@ function verNo(a,id){
   const n=(a.nos||[]).find(x=>x.id===id);if(!n)return;
   const f=S.fichas.find(x=>x.id===S.ficha),st=estado(a,n,f),h=isHost();
   const nome=r=>{const x=(a.nos||[]).find(y=>y.id===r);return x?x.nome:'?'};
-  const msg={on:'Desbloqueada nesta ficha.',pode:'Pronta para desbloquear.',off:'Precisa das habilidades anteriores.',nivel:'Precisa de nível '+num(n.nivel,1)+'.',caro:'Faltam pontos.'}[st]||'';
+  const fq=st==='fechado'?fechado(a,n,f):null;const msg={on:'Desbloqueada nesta ficha.',pode:'Pronta para desbloquear.',off:'Precisa das habilidades anteriores.',nivel:'Precisa de nível '+num(n.nivel,1)+'.',caro:'Faltam pontos.',fechado:'Caminho fechado: escolheu '+(fq?fq.nome:'outro caminho')+'.'}[st]||'';
   sheet(`${okImg(n.img)||n.imgId?`<img ${okImg(n.img)?`src="${esc(n.img)}"`:`data-img="${esc(n.imgId)}"`} alt="" class="noimg">`:''}<h2>${esc(n.nome)}</h2><p style="white-space:pre-wrap">${esc(n.desc||'Sem descrição.')}</p>
   <div class="row"><span class="tag a">Custo ${esc(num(n.custo,1))} ${esc(nomeMoedaArv(a))}</span><span class="tag">Nível mínimo ${esc(num(n.nivel,1))}</span></div>
   ${(n.req||[]).length?`<p class="sm mu">Requer: ${n.req.map(r=>esc(nome(r))).join(', ')}</p>`:'<p class="sm mu">Habilidade inicial, sem requisito.</p>'}
+  ${parceiros(a,n).length?`<p class="sm mu">⑂ Caminho exclusivo: escolher esta fecha ${parceiros(a,n).map(x=>esc(x.nome)).join(', ')} (e o que vem depois).</p>`:''}
   ${f?`<p class="sm"><b>${esc(f.nome)}:</b> ${esc(msg)}</p>`:''}
   <div class="acts">
     ${f&&canPlay(f)&&st==='pode'?'<button class="btn p" id="up">Desbloquear</button>':''}
@@ -1140,7 +1154,7 @@ function verNo(a,id){
     ...(f&&st==='on'?[{t:'Remover de '+f.nome+' e devolver pontos',fn:tirar}]:[]),
     {t:'Editar habilidade',fn:()=>editNo(a,n)},
     {t:'+ Habilidade depois desta',fn:()=>editNo(a,null,n.id)},
-    {t:'Apagar habilidade',perigo:true,fn:async()=>{if(!await ask('Apagar a habilidade "'+n.nome+'"?','Apagar'))return;await put('arvores',{...a,nos:a.nos.filter(x=>x.id!==n.id).map(x=>({...x,req:(x.req||[]).filter(r=>r!==n.id)}))})}}]);
+    {t:'Apagar habilidade',perigo:true,fn:async()=>{if(!await ask('Apagar a habilidade "'+n.nome+'"?','Apagar'))return;await put('arvores',{...a,nos:a.nos.filter(x=>x.id!==n.id).map(x=>{const y={...x,req:(x.req||[]).filter(r=>r!==n.id)};if(y.excl){y.excl=y.excl.filter(r=>r!==n.id);if(!y.excl.length)delete y.excl}return y})})}}]);
 }
 function editArvore(a,rasc){
   const tv=rasc?rasc.tipo:a?tipoArv(a):tiposArv()[0].id;
@@ -1168,13 +1182,18 @@ function editNo(a,n,pai){
   ${pickHTML('Imagem da habilidade (aparece no círculo)',n&&(okImg(n.img)?n.img:imgCache.get(S.mesa.id+'/'+n.imgId)),false)}
   <label for="kS">Sigla no círculo, se não tiver imagem (até 3 letras)</label><input id="kS" maxlength="3" value="${esc(n?n.sig||'':'')}" placeholder="Automática">
   <label>Requisitos (precisa ter antes)</label>${opts.length?opts.map(x=>`<label class="ck"><input type="checkbox" value="${esc(x.id)}" data-rq ${req.includes(x.id)?'checked':''}>${esc(x.nome)}</label>`).join(''):'<p class="mu sm">Nenhuma outra habilidade ainda: esta será inicial.</p>'}
+  ${(()=>{const anc=n?(()=>{const o=new Set(),go=id=>{const x=nos.find(y=>y.id===id);(x&&x.req||[]).forEach(r=>{if(!o.has(r)){o.add(r);go(r)}})};go(n.id);return o})():new Set(req);const ex=nos.filter(x=>(!n||x.id!==n.id)&&!bloq.has(x.id)&&!anc.has(x.id));const pc=n?parceiros(a,n).map(x=>x.id):[];
+    return ex.length?`<label>⑂ Caminho exclusivo (opcional)</label><p class="mu sm" style="margin:0 0 4px">Escolher esta habilidade fecha as marcadas, e o que vem depois delas, para sempre nessa ficha. Vale nos dois sentidos.</p>${ex.map(x=>`<label class="ck"><input type="checkbox" value="${esc(x.id)}" data-ex ${pc.includes(x.id)?'checked':''}>${esc(x.nome)}</label>`).join('')}`:''})()}
   <div class="acts"><button class="btn g" data-close>Cancelar</button><button class="btn p" id="kOk">Salvar</button></div>`);
   const img=pickBind(n&&n.img,96,true);
   $('#kOk').onclick=async()=>{const nome=$('#kN').value.trim();if(!nome)return toast('Dê um nome à habilidade.');
     const obj={id:n?n.id:rid(8),nome,desc:$('#kD').value.trim(),custo:Math.max(0,num($('#kC').value,1)),nivel:Math.max(1,num($('#kL').value,1)),sig:$('#kS').value.trim().toUpperCase()||sigla(nome),req:[...document.querySelectorAll('[data-rq]:checked')].map(c=>c.value)};
     const im=img();
     if(im){if(n&&(im===n.img||im===imgCache.get(S.mesa.id+'/'+n.imgId))){if(n.img)obj.img=n.img;else obj.imgId=n.imgId}else if(S.src==='cloud'){try{obj.imgId=await guardaImg(im)}catch{return toast('Não deu para enviar a imagem.')}}else obj.img=im}
-    await put('arvores',{...a,nos:n?nos.map(x=>x.id===n.id?obj:x):[...nos,obj]});closeSheet()};
+    const exs=[...document.querySelectorAll('[data-ex]:checked')].map(c=>c.value);if(exs.length)obj.excl=exs;
+    let nn=n?nos.map(x=>x.id===n.id?obj:x):[...nos,obj];
+    nn=nn.map(x=>{if(x.id===obj.id)return x;let e=(x.excl||[]).filter(y=>y!==obj.id);if(exs.includes(x.id))e=[...e,obj.id];const y={...x};if(e.length)y.excl=e;else delete y.excl;return y});
+    await put('arvores',{...a,nos:nn});closeSheet()};
 }
 
 function pickHTML(rot,atual,larga){
@@ -2758,6 +2777,7 @@ FICHAS
 - Cada árvore escolhe os **Pontos usados para upar**: os pontos padrão da mesa ou qualquer ganho criado em **O que ganha por nível** (ex.: "Pontos de raça" só para árvores de raça). Botão **Criar pontos** ao editar a árvore.
 - Mestre: **+ Nova árvore**, **+ Habilidade** (nome, imagem, custo, nível mínimo, requisitos), chave **Editar árvore / Ver progresso de uma ficha**. Toque numa habilidade e **⋮** para editar, criar habilidade depois dela ou apagar.
 - Jogador: toque numa habilidade disponível e **Desbloquear** (gasta pontos).
+- **Caminhos exclusivos (⑂)**: ao editar uma habilidade, o mestre marca em **Caminho exclusivo** quais outras ela fecha. Quando o jogador escolhe uma, as outras e tudo o que vem depois delas ficam **fechados** para sempre naquela ficha (o mestre pode desfazer tirando a habilidade).
 
 ATRIBUTOS E FÓRMULAS (Editar mesa > Atributos)
 - Cada atributo tem nome, **sigla** (usada nas fórmulas, ex.: FOR), cor e tipo: **Barra** (atual/máximo; o máximo pode ser fórmula), **Número** (valor fixo) ou **Calculado** (fórmula).
@@ -2829,6 +2849,9 @@ O mestre também pode criar a ficha com **+ Nova ficha** e escolher o **Dono da 
 3. Para continuar um ramo, toque numa habilidade > **⋮** > **+ Habilidade depois desta**.`},
  {q:'Como uso pontos diferentes em cada árvore?',k:['pontos usados','pontos para upar','pontos pra upar','moeda da arvore','pontos de raca','pontos da arvore','pontos diferentes','outro tipo de ponto'],r:`Ao criar ou editar uma árvore, escolha em **Pontos usados para upar** quais pontos ela gasta: os pontos padrão da mesa ou outro que você criou (ex.: "Pontos de raça").
 Para criar pontos novos, toque em **Criar pontos** ali mesmo (ou em **Início** > **Níveis e XP** > **O que ganha por nível**) e defina quanto o personagem ganha por nível.`},
+ {q:'Como faço caminhos que se excluem?',k:['caminho','caminhos','exclusivo','escolher um caminho','fecha o outro','bifurcacao','especializacao','ou um ou outro','escolha unica'],r:`1. Na aba **Árvores**, toque numa habilidade > **⋮** > **Editar**.
+2. Em **⑂ Caminho exclusivo**, marque as habilidades que ela fecha.
+Quando o jogador escolher uma delas, as outras e tudo o que vem depois ficam **fechados** para sempre naquela ficha. Vale nos dois sentidos. Para desfazer, o mestre tira a habilidade da ficha.`},
  {q:'Como desbloqueio uma habilidade?',k:['desbloque','upar','comprar habilidade','gastar pontos','gastar meus pontos','pontos livres','evoluir'],r:`Na aba **Árvores**, toque numa habilidade disponível e em **Desbloquear**. Ela gasta seus pontos livres. Se estiver com cadeado, falta nível, pontos ou uma habilidade anterior.`},
  {q:'Como dou um poder para um jogador?',k:['dar poder','dar um poder','dar habilidade','dar uma habilidade','entregar','dar arvore','dar uma arvore','habilidade avulsa','poder pra','poder para'],r:`Na ficha do jogador, toque no **⋮**:
 - **Árvores do personagem:** dá uma árvore inteira (ex.: um poder ou raça).
