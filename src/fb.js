@@ -4,7 +4,8 @@ import { initializeApp } from 'firebase/app';
 import {
   initializeAuth, indexedDBLocalPersistence, browserLocalPersistence,
   onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword,
-  sendPasswordResetEmail, signOut, updateProfile
+  sendPasswordResetEmail, signOut, updateProfile,
+  EmailAuthProvider, reauthenticateWithCredential, deleteUser
 } from 'firebase/auth';
 import {
   initializeFirestore, persistentLocalCache, doc as fdoc, collection as fcol,
@@ -80,6 +81,9 @@ window.FB = {
       },
       recuperar: e => sendPasswordResetEmail(auth, e).catch(x => { throw err(x); }),
       sair: () => signOut(auth),
+      // Apagar conta: confirma a senha (o Firebase exige login recente) e apaga o usuário
+      confirmaSenha: s => reauthenticateWithCredential(auth.currentUser, EmailAuthProvider.credential(auth.currentUser.email, s)).catch(x => { throw err(x); }),
+      apagarConta: () => deleteUser(auth.currentUser).catch(x => { throw err(x); }),
       // Grimório Agent: conversa com o Gemini pelo Firebase AI Logic (sem chave no app)
       ia: (systemInstruction, model) => {
         if (!ai) ai = getAI(app, { backend: new GoogleAIBackend() });
