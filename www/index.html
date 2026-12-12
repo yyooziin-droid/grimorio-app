@@ -519,6 +519,23 @@ body.hdOff .agbtn{opacity:.85}
 .agdig{display:inline-flex;gap:4px}.agdig i{width:7px;height:7px;border-radius:50%;background:var(--ac);animation:agp 1s infinite}.agdig i:nth-child(2){animation-delay:.15s}.agdig i:nth-child(3){animation-delay:.3s}
 @keyframes agp{50%{opacity:.25;transform:translateY(-3px)}}
 </style>
+<style id="tema-editor">
+body.tmed #sh .bk{background:rgb(0 0 0/.12);backdrop-filter:none}
+.tmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+.tmc{display:flex;flex-direction:column;gap:2px;text-align:start;padding:6px 6px 8px;border-radius:10px;border:1px solid var(--ln);background:color-mix(in srgb,var(--pn) 70%,transparent);color:var(--ink)}
+.tmc[aria-pressed=true]{border-color:var(--ac);box-shadow:inset 0 0 0 2px var(--ac)}
+.tmc b{font-family:var(--hd);font-size:13.5px;margin-top:4px;padding:0 2px}.tmc>span:last-child{font-size:11.5px;color:var(--mu);padding:0 2px}
+.tmv{display:flex;align-items:flex-end;gap:5px;height:46px;border-radius:7px;padding:7px;box-shadow:inset 0 0 0 1px rgb(255 255 255/.08)}
+.tmv i{width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 2px rgb(0 0 0/.25)}.tmv i:first-child{width:30px;border-radius:8px}
+.tmgr{border:1px solid var(--ln);border-radius:10px;padding:10px;margin-bottom:8px}
+.tmgt{font-family:var(--hd);font-size:14px}
+.tmpv{flex:0 0 90px;height:14px;border-radius:7px;box-shadow:inset 0 0 0 1px rgb(0 0 0/.2)}
+.tmsw{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px 10px;margin-top:8px}
+.sw{display:flex!important;align-items:center;gap:8px;margin:0!important;cursor:pointer;font-family:inherit!important;text-transform:none!important;letter-spacing:0!important;font-size:13px!important;color:var(--ink)!important;position:relative}
+.sw input{position:absolute;opacity:0;width:34px;height:34px;left:0;top:0;cursor:pointer}
+.swb{flex:none;width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 2px var(--pn),0 0 0 3px var(--ln),0 2px 6px rgb(0 0 0/.3);pointer-events:none}
+.swl{line-height:1.2}
+</style>
 <script src="config.js"></script>
 <script src="fb.js"></script>
 <script>
@@ -536,7 +553,7 @@ const S={view:'home',mesas:[],loading:true,mesa:null,src:null,arvores:[],fichas:
 const okImg=s=>typeof s==='string'&&/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(s);
 function encolher(file,lado,quadrado,qual){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{let sx=0,sy=0,sw=im.width,sh=im.height;if(quadrado){const m=Math.min(sw,sh);sx=(sw-m)/2;sy=(sh-m)/2;sw=sh=m}const k=Math.min(1,lado/Math.max(sw,sh));const c=document.createElement('canvas');c.width=Math.round(sw*k);c.height=Math.round(sh*k);c.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,c.width,c.height);URL.revokeObjectURL(im.src);res(c.toDataURL('image/jpeg',qual||.74))};im.onerror=()=>rej();im.src=URL.createObjectURL(file)})}
 
-const IC={geral:'<path d="M4 21V9.5l2-1V5h2.4v2h2.2V5h2.8v2h2.2V5H18v3.5l2 1V21z"/><path d="M10 21v-3.5a2 2 0 0 1 4 0V21"/>',mesa:'<path d="M12 2.6l8.2 4.7v9.4L12 21.4l-8.2-4.7V7.3z"/><path d="M12 7.2l4.8 8.3H7.2z"/><path d="M3.8 7.3 12 7.2l8.2.1M7.2 15.5l-3.4 1.2M16.8 15.5l3.4 1.2M12 21.4v0"/>',locais:'<path d="M3 6.2 9 4l6 2.2L21 4v13.8L15 20l-6-2.2L3 20z"/><path d="M9 4v13.8M15 6.2V20"/>',arvores:'<circle cx="12" cy="5" r="2.3"/><circle cx="6" cy="18.5" r="2.3"/><circle cx="18" cy="18.5" r="2.3"/><circle cx="12" cy="12" r="1.6"/><path d="M12 7.3v3.1M10.9 13.2l-3.6 3.4M13.1 13.2l3.6 3.4"/>',fichas:'<rect x="4.5" y="3" width="15" height="18" rx="2"/><circle cx="12" cy="10" r="2.8"/><path d="M7.8 17.6c.9-2.3 2.4-3.3 4.2-3.3s3.3 1 4.2 3.3"/>',jogadores:'<circle cx="9" cy="8.5" r="3"/><path d="M3.5 20c.7-3.4 2.8-5.2 5.5-5.2s4.8 1.8 5.5 5.2"/><circle cx="17" cy="9.3" r="2.4"/><path d="M16.2 14.7c2.4.2 4 1.9 4.6 4.8"/>',sistemas:'<path d="M4 4.6h5.6A2.4 2.4 0 0 1 12 7v13a1.8 1.8 0 0 0-1.8-1.8H4z"/><path d="M20 4.6h-5.6A2.4 2.4 0 0 0 12 7v13a1.8 1.8 0 0 1 1.8-1.8H20z"/>',mais:'<circle cx="5.5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18.5" cy="12" r="1.5"/>',seta:'<path d="M9 5l7 7-7 7"/>',volta:'<path d="M15 5l-7 7 7 7"/>',xp:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',sessao:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/><circle cx="4" cy="8" r="1.6"/><circle cx="16" cy="11" r="1.6"/>',diario:'<path d="M6 3h11a2 2 0 0 1 2 2v16H8a2 2 0 0 1-2-2z"/><path d="M6 17a2 2 0 0 1 2-2h11M10 7h6M10 10h4"/>',busca:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/>',engrenagem:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',cadeado:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',aberto:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/>',enviar:'<path d="M4 12l16-8-6 16-2.5-6.5z"/><path d="M11.5 13.5 20 4"/>',sino:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',pts:'<circle cx="12" cy="5.5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="18.5" r="1.6"/>',agente:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/><path d="M5 16l.6 1.4 1.4.6-1.4.6L5 20l-.6-1.4L3 18l1.4-.6z"/>',bau:'<path d="M3 10h18v10H3z"/><path d="M3 10a9 5 0 0 1 18 0"/><path d="M10 13h4v3h-4z"/>'};
+const IC={geral:'<path d="M4 21V9.5l2-1V5h2.4v2h2.2V5h2.8v2h2.2V5H18v3.5l2 1V21z"/><path d="M10 21v-3.5a2 2 0 0 1 4 0V21"/>',mesa:'<path d="M12 2.6l8.2 4.7v9.4L12 21.4l-8.2-4.7V7.3z"/><path d="M12 7.2l4.8 8.3H7.2z"/><path d="M3.8 7.3 12 7.2l8.2.1M7.2 15.5l-3.4 1.2M16.8 15.5l3.4 1.2M12 21.4v0"/>',locais:'<path d="M3 6.2 9 4l6 2.2L21 4v13.8L15 20l-6-2.2L3 20z"/><path d="M9 4v13.8M15 6.2V20"/>',arvores:'<circle cx="12" cy="5" r="2.3"/><circle cx="6" cy="18.5" r="2.3"/><circle cx="18" cy="18.5" r="2.3"/><circle cx="12" cy="12" r="1.6"/><path d="M12 7.3v3.1M10.9 13.2l-3.6 3.4M13.1 13.2l3.6 3.4"/>',fichas:'<rect x="4.5" y="3" width="15" height="18" rx="2"/><circle cx="12" cy="10" r="2.8"/><path d="M7.8 17.6c.9-2.3 2.4-3.3 4.2-3.3s3.3 1 4.2 3.3"/>',jogadores:'<circle cx="9" cy="8.5" r="3"/><path d="M3.5 20c.7-3.4 2.8-5.2 5.5-5.2s4.8 1.8 5.5 5.2"/><circle cx="17" cy="9.3" r="2.4"/><path d="M16.2 14.7c2.4.2 4 1.9 4.6 4.8"/>',sistemas:'<path d="M4 4.6h5.6A2.4 2.4 0 0 1 12 7v13a1.8 1.8 0 0 0-1.8-1.8H4z"/><path d="M20 4.6h-5.6A2.4 2.4 0 0 0 12 7v13a1.8 1.8 0 0 1 1.8-1.8H20z"/>',mais:'<circle cx="5.5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18.5" cy="12" r="1.5"/>',seta:'<path d="M9 5l7 7-7 7"/>',volta:'<path d="M15 5l-7 7 7 7"/>',xp:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',sessao:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/><circle cx="4" cy="8" r="1.6"/><circle cx="16" cy="11" r="1.6"/>',diario:'<path d="M6 3h11a2 2 0 0 1 2 2v16H8a2 2 0 0 1-2-2z"/><path d="M6 17a2 2 0 0 1 2-2h11M10 7h6M10 10h4"/>',busca:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/>',engrenagem:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',cadeado:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',aberto:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/>',enviar:'<path d="M4 12l16-8-6 16-2.5-6.5z"/><path d="M11.5 13.5 20 4"/>',sino:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',pts:'<circle cx="12" cy="5.5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="18.5" r="1.6"/>',agente:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/><path d="M5 16l.6 1.4 1.4.6-1.4.6L5 20l-.6-1.4L3 18l1.4-.6z"/>',pincel:'<path d="M14.5 4.5l5 5L10 19H5v-5z"/><path d="M12.5 6.5l5 5"/><circle cx="6.5" cy="6.5" r="1.3"/><circle cx="17.5" cy="17.5" r="1.3"/>',bau:'<path d="M3 10h18v10H3z"/><path d="M3 10a9 5 0 0 1 18 0"/><path d="M10 13h4v3h-4z"/>'};
 const ic=(k,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]||''}</svg>`;
 const TABS=[['geral','Início','Visão geral da mesa'],['mesa','Mesa','Call e chat geral'],['locais','Locais','Cenas e ambientes'],['arvores','Árvores','Habilidades para upar'],['fichas','Fichas','Personagens'],['sessao','Sessão','Painel do mestre',1],['diario','Diário','Histórico da campanha'],['jogadores','Jogadores','Quem está na mesa'],['sistemas','Sistemas','Regras e compêndio']];
 const tabsVis=()=>TABS.filter(t=>!t[3]||isHost());
@@ -545,7 +562,7 @@ const ttl=t=>`<h2 class="tt">${t}</h2>`;
 /* ---------- toast + sheet ---------- */
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3200)}
 function sheet(html){$('#sh .pnl').classList.remove('agpnl');$('#shb').innerHTML=html;$('#sh').classList.add('o');$('#sh .pnl').scrollTop=0;const f=$('#shb input,#shb textarea');if(f&&window.innerWidth>600)f.focus()}
-function closeSheet(){$('#sh').classList.remove('o');$('#shb').innerHTML=''}
+function closeSheet(){$('#sh').classList.remove('o');$('#shb').innerHTML='';if(document.body.classList.contains('tmed')){document.body.classList.remove('tmed');aplicaTema()}}
 function ask(msg,ok='Confirmar'){return new Promise(r=>{sheet(`<h2>Tem certeza?</h2><p>${esc(msg)}</p><div class="acts"><button class="btn g" id="aN">Cancelar</button><button class="btn d" id="aY">${esc(ok)}</button></div>`);$('#aN').onclick=()=>{closeSheet();r(false)};$('#aY').onclick=()=>{closeSheet();r(true)}})}
 document.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeSheet()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
@@ -649,6 +666,7 @@ const app=$('#app');
 function render(force){
   {const cs=$('#cloudSt');if(me){cs.innerHTML=`<span class="avt">${esc(sigla(nick()||'Eu'))}</span><span class="nm">${esc(nick()||'Minha conta')}</span>`;cs.classList.add('on')}else{cs.textContent=cloud==='wait'?'Conectando…':cloud==='on'?'Entrar':'Sem conexão';cs.classList.remove('on')}}
   {const ab=$('#agBtn');if(ab){ab.hidden=!me||S.view==='boot'||S.view==='login'||(S.view==='mesa'&&(S.tab==='mesa'||!!S.localAberto));ab.onclick=abrirAgente}}
+  if(!document.body.classList.contains('tmed'))aplicaTema();
   if(S.view==='boot'){app.innerHTML='<div class="boot"><span class="rune"></span><span>Abrindo o grimório…</span></div>';return}
   if(S.view==='login')return renderLogin();
   if(S.view==='home')return renderHome();
@@ -703,6 +721,7 @@ function novaMesa(){
     if(!nuvem)return toast('Sem conexão com a nuvem agora.');
     const t=esc_==='vazio'?{}:M[esc_].fn();
     const m={id:rid(),nome,desc:$('#nDesc').value.trim(),codigo:rid(6).toUpperCase(),hostId:uid,criado:Date.now(),pontosPorNivel:2,moeda:'Pontos',atributos:[],sistemas:[],modelo:esc_,...t};
+    if(MODELO_TEMA[esc_])m.tema={p:MODELO_TEMA[esc_]};
     const arvs=m.arvores||[];delete m.arvores;const ic_=ico();if(ic_)m.icone=ic_;
     $('#nOk').disabled=true;
     S.hosted.add(m.id);try{await db.doc('mesas/'+m.id).set(JSON.parse(JSON.stringify(m)));for(const a of arvs)await db.doc('mesas/'+m.id+'/arvores/'+a.id).set(a)}catch(e){$('#nOk').disabled=false;return toast(errMsg(e))}
@@ -763,14 +782,15 @@ function tabGeral(){
   ${ttl('Atributos')}
   ${(m.atributos||[]).length?`<div class="row">${m.atributos.map(a=>`<span class="tag"><i class="cdot" style="background:${esc(corOk(a.cor))}"></i>${esc(codAttr(a))} · ${esc(a.nome)}${a.tipo==='calc'?' · calculado':a.max!==''&&a.max!=null?' · máx '+(ehNum(a.max)?esc(a.max):'calculado'):''}</span>`).join('')}</div>`:'<p class="mu">Nenhum atributo definido.</p>'}
   <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h3 style="font-size:19px">Níveis e XP</h3>${h?'<button class="btn g sm2" id="edN">Editar níveis</button>':''}</div>${resumoNiveis(m)}</div>
-  ${h?`<div class="acts" style="max-width:640px"><button class="btn" id="edM">Editar mesa e atributos</button>${menuBtn('mnM')}</div>`:''}`;
+  ${h?`<div class="acts" style="max-width:640px"><button class="btn" id="edM">Editar mesa e atributos</button><button class="btn" id="edT">${ic('pincel')} Tema</button>${menuBtn('mnM')}</div>`:''}`;
   $('#tb').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>irTab(b.dataset.go));
   const cp=$('#cp');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(m.codigo);toast('Código copiado.')}catch{toast('Copie à mão: '+m.codigo)}};
   const lk=$('#cpLk');if(lk)lk.onclick=()=>compartilhaLink(m);
   const mn=$('#minha');if(mn)mn.onclick=()=>editFicha(null,true);
   const am=$('#abrMinha');if(am)am.onclick=()=>verFicha(mf.id);
   hidrata($('#tb'));const en=$('#edN');if(en)en.onclick=editNiveis;
-  if(h){$('#edM').onclick=editMesa;$('#mnM').onclick=()=>abrirMenu('Mesa',[
+  if(h){$('#edM').onclick=editMesa;$('#edT').onclick=editTema;$('#mnM').onclick=()=>abrirMenu('Mesa',[
+    {t:'Tema da campanha (cores)',fn:editTema},
     {t:'Exportar backup (.json)',fn:exportarMesa},
     {t:'Duplicar como modelo (sem fichas)',fn:duplicarMesa},
     ...(isDono()?[{t:'Apagar mesa',fn:apagarMesa,perigo:true}]:[])])}
@@ -2132,6 +2152,95 @@ function abrirAgente(){
   const T=$('#agT');T.focus();T.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&matchMedia('(pointer:fine)').matches){e.preventDefault();agentePergunta(T.value)}};
   $('#agS').onclick=()=>agentePergunta(T.value);
   const n=$('#agN');if(n)n.onclick=()=>{AG.hist=[];AG.conv=null;abrirAgente()};
+}
+
+/* ================= tema da campanha ================= */
+const TEMA_CAMPOS=[
+  ['Fundo da página',[['bg','Início do degradê'],['bg2','Fim do degradê']],true],
+  ['Cores básicas',[['pn','Cartões e painéis'],['pn2','Botões e campos'],['ink','Texto'],['mu','Texto secundário'],['ln','Bordas'],['ac','Destaque (ícones e títulos)'],['hot','Alertas e perigo']]],
+  ['Cabeçalho e barra de navegação',[['hd1','Topo do degradê'],['hd2','Base do degradê'],['hdt','Texto'],['hdm','Texto apagado']],true],
+  ['Títulos grandes',[['tt1','Início do degradê'],['tt2','Fim do degradê']],true],
+  ['Botão principal',[['bt1','Início do degradê'],['bt2','Fim do degradê'],['btt','Texto do botão']],true],
+  ['Selo da campanha',[['sl1','Centro'],['sl2','Borda']],true],
+  ['Janelas (pop-ups)',[['pp1','Início do degradê'],['pp2','Fim do degradê'],['ppi','Texto'],['ppa','Destaque']],true]
+];
+const TEMAS={
+  grimorio:{nome:'Grimório',sub:'Taverna dourada (padrão)',c:{bg:'#14100c',bg2:'#1c150f',pn:'#1f1912',pn2:'#2b2219',ink:'#efe3c8',mu:'#a6957a',ln:'#3e3226',ac:'#d6a84e',hot:'#d9654a',hd1:'#1f160e',hd2:'#120d09',hdt:'#efe3c8',hdm:'#a6957a',tt1:'#fbe8b4',tt2:'#d6a84e',bt1:'#f0cf7c',bt2:'#a97a2c',btt:'#21160a',sl1:'#b5452f',sl2:'#4e150d',pp1:'#f2e5c8',pp2:'#e9d9b6',ppi:'#2a1f14',ppa:'#8f5f17'}},
+  dnd:{nome:'D&D',sub:'Escarlate e pergaminho',c:{bg:'#170b0a',bg2:'#22100e',pn:'#241312',pn2:'#331a18',ink:'#f3e6d0',mu:'#b39886',ln:'#4a2522',ac:'#e0393e',hot:'#ff6b4a',hd1:'#3a0d0f',hd2:'#1a0607',hdt:'#f7e9d4',hdm:'#c9a593',tt1:'#ffe3b0',tt2:'#e0393e',bt1:'#e8434a',bt2:'#8e1418',btt:'#fff3e6',sl1:'#d4af37',sl2:'#6b4e10',pp1:'#f4e8cf',pp2:'#e8d4aa',ppi:'#2b1610',ppa:'#a3161b'}},
+  op:{nome:'Ordem Paranormal',sub:'Preto, roxo e sangue',c:{bg:'#09080c',bg2:'#120f18',pn:'#141119',pn2:'#1e1a26',ink:'#ece8f4',mu:'#9b93ad',ln:'#2e2838',ac:'#a35cff',hot:'#e0243a',hd1:'#16101f',hd2:'#07060a',hdt:'#f2eefa',hdm:'#8f86a3',tt1:'#ffffff',tt2:'#a35cff',bt1:'#b77bff',bt2:'#5b1fa6',btt:'#ffffff',sl1:'#c0182d',sl2:'#3a0610',pp1:'#1b1722',pp2:'#120f17',ppi:'#ece8f4',ppa:'#b77bff'}},
+  t20:{nome:'Tormenta20',sub:'Rubro da tempestade',c:{bg:'#120708',bg2:'#1c0a0c',pn:'#1f0f10',pn2:'#2c1517',ln:'#4a2124',ink:'#f5e6e0',mu:'#b8948e',ac:'#ff5a3c',hot:'#ffb02e',hd1:'#4a0b10',hd2:'#160405',hdt:'#fff0ea',hdm:'#d0a39b',tt1:'#ffd2b8',tt2:'#ff3d2e',bt1:'#ff7a45',bt2:'#b3141f',btt:'#fff6f0',sl1:'#ff5a3c',sl2:'#5c0a0e',pp1:'#f6e9dc',pp2:'#ead2bf',ppi:'#2a1210',ppa:'#c0261b'}},
+  coc:{nome:'Chamado de Cthulhu',sub:'Verde abissal',c:{bg:'#061210',bg2:'#0a1c19',pn:'#0d1f1c',pn2:'#142b27',ink:'#dfeee6',mu:'#86a89c',ln:'#1f3d37',ac:'#5fd1a5',hot:'#d9a441',hd1:'#0f2a25',hd2:'#040c0b',hdt:'#e6f5ee',hdm:'#7fa597',tt1:'#e9fff4',tt2:'#4fc196',bt1:'#7fe0bb',bt2:'#1d6b55',btt:'#04140f',sl1:'#2f8c6e',sl2:'#08231c',pp1:'#e6ece0',pp2:'#d3dccb',ppi:'#122520',ppa:'#1d6b55'}},
+  v5:{nome:'Vampiro: A Máscara',sub:'Preto e carmesim',c:{bg:'#0b0506',bg2:'#140809',pn:'#170a0c',pn2:'#221013',ink:'#f2e4e6',mu:'#a8868b',ln:'#3a1a1f',ac:'#d11a3a',hot:'#ff4d6d',hd1:'#2a070d',hd2:'#080304',hdt:'#f8e9ec',hdm:'#b58f95',tt1:'#e8e8ee',tt2:'#c4122f',bt1:'#e0294a',bt2:'#6e0716',btt:'#fff0f2',sl1:'#8b0016',sl2:'#25000a',pp1:'#f1e6e4',pp2:'#ddc9c6',ppi:'#2a0f13',ppa:'#9e0f26'}},
+  neon:{nome:'Neon Cyberpunk',sub:'Tema do Grimório',c:{bg:'#07070f',bg2:'#0e0b1f',pn:'#11102a',pn2:'#1a1838',ink:'#e8f7ff',mu:'#8a8fb8',ln:'#2a2a55',ac:'#00e5ff',hot:'#ff2a6d',hd1:'#1a0b3a',hd2:'#05040d',hdt:'#e8f7ff',hdm:'#8a8fb8',tt1:'#00e5ff',tt2:'#ff2a6d',bt1:'#ff2a6d',bt2:'#7b2cff',btt:'#ffffff',sl1:'#00e5ff',sl2:'#3a0b7a',pp1:'#141331',pp2:'#0c0b22',ppi:'#e8f7ff',ppa:'#00e5ff'}},
+  floresta:{nome:'Floresta Élfica',sub:'Tema do Grimório',c:{bg:'#0b140c',bg2:'#132116',pn:'#152418',pn2:'#1e3322',ink:'#eaf3e1',mu:'#9db39a',ln:'#2c4630',ac:'#c9e06b',hot:'#e8925a',hd1:'#1d3a22',hd2:'#08120a',hdt:'#f1f7e8',hdm:'#9fb59b',tt1:'#f4ffd0',tt2:'#9ccc4a',bt1:'#d6ec7a',bt2:'#4f7d2a',btt:'#102108',sl1:'#6aa84f',sl2:'#1c3a13',pp1:'#eef3e1',pp2:'#dbe6c6',ppi:'#18281a',ppa:'#4f7d2a'}},
+  gelo:{nome:'Reino Gelado',sub:'Tema do Grimório',c:{bg:'#0a111a',bg2:'#101b29',pn:'#121e2d',pn2:'#1a2a3e',ink:'#e8f3ff',mu:'#93a8c0',ln:'#28405a',ac:'#7fd3ff',hot:'#ff8a8a',hd1:'#16304a',hd2:'#070d15',hdt:'#eef7ff',hdm:'#96abc3',tt1:'#ffffff',tt2:'#7fd3ff',bt1:'#a8e6ff',bt2:'#2f78b0',btt:'#06192a',sl1:'#5fb4e6',sl2:'#123049',pp1:'#eef5fb',pp2:'#d8e6f2',ppi:'#11243a',ppa:'#2f78b0'}},
+  pergaminho:{nome:'Pergaminho',sub:'Claro, tema do Grimório',c:{bg:'#e8dcc2',bg2:'#dccdab',pn:'#f5eddb',pn2:'#e8dbbd',ink:'#2a1f14',mu:'#6e5c45',ln:'#c8b38b',ac:'#8f5f17',hot:'#a8392a',hd1:'#3b2a19',hd2:'#24180d',hdt:'#f6ead2',hdm:'#cbb79a',tt1:'#fbe8b4',tt2:'#d6a84e',bt1:'#f0cf7c',bt2:'#a97a2c',btt:'#21160a',sl1:'#b5452f',sl2:'#4e150d',pp1:'#fbf5e6',pp2:'#efe3c6',ppi:'#2a1f14',ppa:'#8f5f17'}},
+  oceano:{nome:'Mares Profundos',sub:'Tema do Grimório',c:{bg:'#04121a',bg2:'#071d29',pn:'#0a2230',pn2:'#103041',ink:'#e2f4f7',mu:'#86a9b3',ln:'#1b4253',ac:'#3fd6c6',hot:'#ffb347',hd1:'#0b3346',hd2:'#030c12',hdt:'#e9f8fb',hdm:'#89aab4',tt1:'#d7fff8',tt2:'#2fbfb0',bt1:'#5fe3d2',bt2:'#11707d',btt:'#03161c',sl1:'#1fa4b0',sl2:'#052a33',pp1:'#e8f3f2',pp2:'#d2e6e4',ppi:'#0b2a33',ppa:'#11707d'}}
+};
+const MODELO_TEMA={dnd:'dnd',op:'op',t20:'t20',coc:'coc',v5:'v5'};
+const corT=c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c);
+function temaCores(t){const base=TEMAS.grimorio.c,p=t&&TEMAS[t.p]?TEMAS[t.p].c:base,o={...base,...p};if(t&&t.c)for(const[k,v]of Object.entries(t.c))if(corT(v)&&k in base)o[k]=v;return o}
+function cssTema(c){
+  const B=`linear-gradient(180deg,${c.bt1},${c.bt2})`,H=`linear-gradient(180deg,${c.hd1},${c.hd2})`,T=`linear-gradient(180deg,${c.tt1},${c.tt2})`;
+  return `body.tm{--bg:${c.bg};--pn:${c.pn};--pn2:${c.pn2};--ink:${c.ink};--mu:${c.mu};--ln:${c.ln};--ac:${c.ac};--hot:${c.hot};--gold2:${c.tt1};color:${c.ink};background:radial-gradient(1100px 520px at 50% -8%,color-mix(in srgb,${c.ac} 10%,transparent),transparent 70%),var(--tex),linear-gradient(180deg,${c.bg},${c.bg2}) fixed,${c.bg}}
+body.tm #top,body.tm .bnav{background:${H}!important;border-color:color-mix(in srgb,${c.ac} 35%,${c.hd2})!important}
+body.tm #top .lg span,body.tm .mtit h1,body.tm .lov h2,body.tm .hero h1{background:${T};-webkit-background-clip:text;background-clip:text;color:transparent}
+body.tm #top .st{color:${c.hdt}!important;border-color:color-mix(in srgb,${c.ac} 30%,${c.hd2})!important}
+body.tm .mhead{background:radial-gradient(600px 220px at 85% 0,color-mix(in srgb,${c.ac} 16%,transparent),transparent 70%),var(--tex),${H}!important;color:${c.hdt};border-color:color-mix(in srgb,${c.ac} 30%,${c.hd2})}
+body.tm .bkh,body.tm .msub,body.tm .tabs button,body.tm .bnav button{color:${c.hdm}}
+body.tm .msub .ic,body.tm .mhead .ib2{color:${c.ac}}
+body.tm .tabs button[aria-current=true],body.tm .bnav button[aria-current=true]{color:${c.tt1};border-color:${c.ac}}
+body.tm .bnav button[aria-current=true]::before{background:${c.ac};box-shadow:0 0 10px ${c.ac}}
+body.tm .bnav button[aria-current=true] .ic{filter:drop-shadow(0 0 6px ${c.ac})}
+body.tm .mhead .tag{color:${c.hdm};border-color:color-mix(in srgb,${c.hdm} 35%,transparent);background:color-mix(in srgb,${c.hdt} 5%,transparent)}
+body.tm .mhead .tag.a{color:${c.tt1};border-color:color-mix(in srgb,${c.ac} 60%,transparent)}
+body.tm .btn.p,body.tm .snd,body.tm .agbtn,body.tm #top .st .avt,body.tm .chip[aria-pressed=true],body.tm .seg button[aria-pressed=true],body.tm .msg.eu .av,body.tm .nd.on .o{background:${B}!important;color:${c.btt}!important;border-color:color-mix(in srgb,${c.bt2} 70%,#000)!important;text-shadow:none}
+body.tm .snd .ic,body.tm .agbtn .ic{stroke:${c.btt}}
+body.tm .nd.on .o{box-shadow:0 0 0 3px var(--pn),0 0 0 4px ${c.bt2},0 0 22px color-mix(in srgb,${c.bt1} 55%,transparent)!important}
+body.tm .bar i{background:${B};box-shadow:0 0 8px color-mix(in srgb,${c.bt1} 40%,transparent)}
+body.tm .seal:not(.img){background:radial-gradient(circle at 35% 30%,${c.sl1},${c.sl2})!important;color:${c.tt1}}
+body.tm .seal.img{border-color:${c.ac}}
+body.tm .fhead,body.tm #toast,body.tm .lvb{background:${H}!important;color:${c.hdt}!important;border-color:color-mix(in srgb,${c.ac} 50%,${c.hd2})!important}
+body.tm .fhead h2,body.tm .fpts b,body.tm .lvb b{color:${c.tt1}!important}
+body.tm .fhead .mu,body.tm .lvb span,body.tm .fpts{color:${c.hdm}!important}
+body.tm .fhead .fot{border-color:${c.ac}}
+body.tm .hero{background:radial-gradient(700px 380px at 78% 40%,color-mix(in srgb,${c.ac} 16%,transparent),transparent 70%),var(--tex),${H}}
+body.tm .loc .ph,body.tm .sis .ph{background:radial-gradient(circle at 70% 30%,color-mix(in srgb,${c.ac} 25%,transparent),transparent 60%),${H}!important}
+body.tm #sh .pnl{--bg:color-mix(in srgb,${c.pp1} 88%,${c.ppi} 4%);--pn:${c.pp1};--pn2:color-mix(in srgb,${c.pp2} 80%,${c.ppi} 8%);--ink:${c.ppi};--mu:color-mix(in srgb,${c.ppi} 62%,${c.pp1});--ln:color-mix(in srgb,${c.ppi} 25%,${c.pp1});--ac:${c.ppa};--hot:${c.hot};color:${c.ppi};background:var(--tex),linear-gradient(180deg,${c.pp1},${c.pp2});border-color:color-mix(in srgb,${c.ppa} 55%,${c.pp2});box-shadow:inset 0 0 0 5px ${c.pp1},inset 0 0 0 6px color-mix(in srgb,${c.ppa} 40%,transparent),0 24px 60px rgb(0 0 0/.6)}
+body.tm #sh h2,body.tm #sh .x{color:${c.ppi}}
+body.tm #sh input,body.tm #sh textarea,body.tm #sh select{background:color-mix(in srgb,${c.pp1} 85%,${c.ppi} 5%);color:${c.ppi};border-color:var(--ln)}
+body.tm #sh .card,body.tm #sh .item,body.tm .mi,body.tm .ivi,body.tm .tplb,body.tm .atc,body.tm .agb,body.tm #sh .tag{background:color-mix(in srgb,${c.pp1} 80%,${c.ppi} 5%);color:${c.ppi}}
+body.tm .agm.eu .agb{background:${B};color:${c.btt}}
+body.tm .bdg{box-shadow:0 0 0 2px ${c.hd2}}
+body.tm #sh .bar{background:color-mix(in srgb,${c.pp1} 75%,${c.ppi} 18%);border-color:var(--ln);box-shadow:inset 0 1px 2px rgb(0 0 0/.3)}
+body.tm .bar{background:color-mix(in srgb,${c.pn2} 70%,#000 25%)}`;
+}
+function aplicaTema(prev){
+  let st=$('#temaMesa');if(!st){st=document.createElement('style');st.id='temaMesa';document.body.appendChild(st)}
+  const t=prev||(S.view==='mesa'&&S.mesa&&S.mesa.tema);
+  if(!t){st.textContent='';document.body.classList.remove('tm');return}
+  const c=temaCores(t),k=JSON.stringify(c);if(st.dataset.k!==k){st.textContent=cssTema(c);st.dataset.k=k}document.body.classList.add('tm');
+  const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=c.hd2;
+}
+function editTema(){
+  if(!isHost())return;
+  let t=S.mesa.tema?JSON.parse(JSON.stringify(S.mesa.tema)):{p:'grimorio'};
+  const draw=()=>{const c=temaCores(t);
+    sheet(`<h2>Tema da campanha</h2><p class="mu sm" style="margin-top:0">Muda as cores da mesa para todo mundo: jogadores, coanfitriões e você. As alterações aparecem ao vivo atrás desta janela.</p>
+    <label>Temas prontos</label><div class="tmg">${Object.entries(TEMAS).map(([k,x])=>`<button class="tmc" data-tp="${k}" aria-pressed="${t.p===k&&!t.c}"><span class="tmv" style="background:linear-gradient(135deg,${x.c.hd1},${x.c.bg2})"><i style="background:linear-gradient(180deg,${x.c.bt1},${x.c.bt2})"></i><i style="background:${x.c.ac}"></i><i style="background:${x.c.pp1}"></i></span><b>${esc(x.nome)}</b><span>${esc(x.sub)}</span></button>`).join('')}</div>
+    <label style="margin-top:16px">Personalizar cores ${t.c?'<span class="tag a">personalizado</span>':''}</label>
+    <p class="mu sm" style="margin:0 0 6px">Toque numa bolinha para escolher a cor. Os degradês mostram uma prévia ao lado.</p>
+    ${TEMA_CAMPOS.map(([g,cs,grad])=>`<div class="tmgr"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b class="tmgt">${esc(g)}</b>${grad?`<span class="tmpv" style="background:linear-gradient(90deg,${cs.slice(0,2).map(([k])=>c[k]).join(',')})"></span>`:''}</div>
+      <div class="tmsw">${cs.map(([k,l])=>`<label class="sw"><input type="color" data-tc="${k}" value="${esc(c[k])}"><span class="swb" style="background:${esc(c[k])}"></span><span class="swl">${esc(l)}</span></label>`).join('')}</div></div>`).join('')}
+    <div class="acts"><button class="btn g" id="tmX">Cancelar</button><button class="btn" id="tmR">Voltar ao padrão</button><button class="btn p" id="tmOk">Salvar tema</button></div>`);
+    aplicaTema(t);
+    document.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{t={p:b.dataset.tp};draw()});
+    document.querySelectorAll('[data-tc]').forEach(i=>{i.oninput=()=>{const cc=temaCores(t);cc[i.dataset.tc]=i.value;t={p:t.p,c:cc};i.nextElementSibling.style.background=i.value;aplicaTema(t)};i.onchange=()=>draw()});
+    $('#tmX').onclick=()=>closeSheet();
+    $('#tmR').onclick=()=>{t={p:'grimorio'};draw()};
+    $('#tmOk').onclick=async()=>{const g={...S.mesa};if(t.p==='grimorio'&&!t.c)delete g.tema;else g.tema=t;if(await put('mesa',g)){closeSheet();toast('Tema salvo para toda a mesa.')}};
+  };
+  document.body.classList.add('tmed');draw();
 }
 
 /* ---------- start ---------- */
