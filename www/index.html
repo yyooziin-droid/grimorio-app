@@ -673,6 +673,13 @@ body.tmed #sh .bk{background:rgb(0 0 0/.12);backdrop-filter:none}
 .rgt{display:flex;flex-direction:column;min-width:0;margin-right:6px}.rgt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rgt small{color:var(--mu)}
 #ring .cb.sm{min-width:44px;height:44px;border-radius:50%}.rgok{background:#23a55a!important;color:#fff!important}
 </style>
+<style id="gan-ui">
+.gnf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px}
+.gnc{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--ln);border-radius:999px;font-size:14px;color:var(--mu)}
+.gnc.on{color:var(--ink);border-color:color-mix(in srgb,var(--ac) 55%,var(--ln));background:color-mix(in srgb,var(--ac) 12%,transparent)}
+.gnc b{color:var(--ac)}
+.gnu{border:0;background:var(--pn2);color:var(--ink);border-radius:999px;padding:2px 8px;font:inherit;font-size:12px;cursor:pointer}
+</style>
 <style id="men-ui">
 .comp{position:relative}
 .menpop{position:absolute;left:0;right:0;bottom:calc(100% + 6px);background:var(--pn);border:1px solid var(--ln);border-radius:12px;box-shadow:0 10px 30px rgb(0 0 0/.35);padding:6px;z-index:30;max-height:280px;overflow:auto}
@@ -973,7 +980,7 @@ function tabGeral(){
   <div class="mob">${ttl('Mais da mesa')}<div class="hub">${tabsVis().filter(t=>!NAVM.includes(t[0])).map(([k,t,d])=>`<button class="hubt" data-go="${k}">${ic(k)}<b>${t}</b><span>${d}</span></button>`).join('')}</div></div>
   ${ttl('Atributos')}
   ${(m.atributos||[]).length?`<div class="row">${m.atributos.map(a=>`<span class="tag"><i class="cdot" style="background:${esc(corOk(a.cor))}"></i>${esc(codAttr(a))} · ${esc(a.nome)}${a.tipo==='calc'?' · calculado':a.max!==''&&a.max!=null?' · máx '+(ehNum(a.max)?esc(a.max):'calculado'):''}</span>`).join('')}</div>`:'<p class="mu">Nenhum atributo definido.</p>'}
-  <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h3 style="font-size:19px">Níveis e XP</h3>${h?'<button class="btn g sm2" id="edN">Editar níveis</button>':''}</div>${resumoNiveis(m)}</div>
+  <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h3 style="font-size:19px">Níveis e XP</h3>${h?'<span class="row" style="gap:6px"><button class="btn g sm2" id="edG">O que ganha por nível</button><button class="btn g sm2" id="edN">Editar níveis</button></span>':''}</div>${resumoNiveis(m)}</div>
   ${h?`<div class="acts" style="max-width:640px"><button class="btn" id="edM">Editar mesa e atributos</button><button class="btn" id="edT">${ic('pincel')} Tema</button>${S.src==='cloud'?`<button class="btn" id="edO">${ic('mundo')} ${m.publica?'Mesa online':'Abrir online'}</button>`:''}${menuBtn('mnM')}</div>`:S.src==='cloud'?`<div class="acts" style="max-width:640px"><button class="btn g" id="sairM">Sair da mesa</button></div>`:''}`;
   ligaPedidos();{const c=$('#cfgOn');if(c)c.onclick=cfgOnline;const e=$('#edO');if(e)e.onclick=cfgOnline;const sm=$('#sairM');if(sm)sm.onclick=sairDaMesa}
   $('#tb').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>irTab(b.dataset.go));
@@ -981,7 +988,7 @@ function tabGeral(){
   const lk=$('#cpLk');if(lk)lk.onclick=()=>compartilhaLink(m);
   const mn=$('#minha');if(mn)mn.onclick=()=>editFicha(null,true);
   const am=$('#abrMinha');if(am)am.onclick=()=>verFicha(mf.id);
-  hidrata($('#tb'));const en=$('#edN');if(en)en.onclick=editNiveis;
+  hidrata($('#tb'));const en=$('#edN');if(en)en.onclick=editNiveis;const eg=$('#edG');if(eg)eg.onclick=editGanhos;
   if(h){$('#edM').onclick=editMesa;$('#edT').onclick=editTema;$('#mnM').onclick=()=>abrirMenu('Mesa',[
     {t:'Tema da campanha (cores)',fn:editTema},
     ...(S.src==='cloud'?[{t:'Mesa online (aberta a todos)',fn:cfgOnline}]:[]),
@@ -1230,6 +1237,7 @@ function verFicha(id){
   sheet(`<div class="fhead">${okImg(f.foto)?`<img class="fot" src="${esc(f.foto)}" alt="">`:`<span class="fot fs">${esc(sigla(f.nome))}</span>`}<div class="fid"><h2>${esc(f.nome)}</h2><span class="mu sm">${esc(f.jogador||'Sem jogador')}</span><span class="fpts"><b>${esc(num(f.pontos))}</b> ${esc(S.mesa.moeda||'Pontos')} livres</span></div><div class="lvb">${lvbHTML(S.mesa,num(f.nivel,1))}</div></div>
   ${(()=>{const ch=escolhidas(f).map(id=>S.arvores.find(a=>a.id===id)).filter(Boolean),pw=S.arvores.filter(a=>(f.arvs||[]).includes(a.id)&&!ch.includes(a));return ch.length||pw.length?`<div class="row" style="gap:6px;margin:-4px 0 10px">${ch.map(a=>`<span class="tag a">${esc(tipoNome(tipoArv(a)))}: ${esc(a.nome)}</span>`).join('')}${pw.map(a=>`<span class="tag">${esc(a.nome)}</span>`).join('')}</div>`:''})()}
   <div class="xpw">${barraXP(f,S.mesa)}</div>
+  ${ganhosFichaHTML(f,h||canPlay(f))}
   ${at.length?`<h3 class="sh3">Atributos</h3><div class="atls">${at.map(x=>attrLinha(x,C,f,canPlay(f)&&S.src==='cloud')).join('')}</div>${canPlay(f)&&S.src==='cloud'?`<p class="mu sm" style="margin:6px 0 0">Dado: ${esc(ROLAGENS[S.mesa.rolagem||'soma'])}.</p>`:''}`:''}
   ${camposVer(f)}
   <h3 class="sh3">Habilidades</h3>${skills.length?skills.map(s=>`<p class="sm" style="margin:4px 0"><b>${esc(s.a.nome)}:</b> ${s.l.map(n=>esc(n.nome)).join(', ')}</p>`).join(''):'<p class="mu sm">Nenhuma ainda.</p>'}
@@ -1237,10 +1245,10 @@ function verFicha(id){
   <h3 class="sh3">Inventário</h3>${invHTML(f)}
   ${!h&&canPlay(f)&&!liberada()?'<p class="mu sm">Edição trancada pelo anfitrião.</p>':''}
   <div class="acts"><button class="btn" id="vA">Ver na árvore</button>${h?`<button class="btn p" id="dx">Dar XP</button>${menuBtn('fMn')}`:''}${!h&&canPlay(f)&&liberada()?'<button class="btn" id="eF">Editar minha ficha</button>':''}</div>`);
-  ligaInv(f);
+  ligaInv(f);ligaGanhosFicha(f);
   $('#shb').querySelectorAll('[data-rl]').forEach(b=>b.onclick=()=>{const x=at.find(y=>y.id===b.dataset.rl);if(!x)return;const d=rolaAttr(x,C,S.mesa.rolagem||'soma');const alvo=chatAlvo();closeSheet();enviaMsg(alvo,{tipo:'dado',dado:d,fid:f.id}).then(ok=>{if(ok)toast(f.nome+' rolou '+x.nome+': '+(d.res||d.total))})});
   const fm=$('#fMn');if(fm)fm.onclick=()=>abrirMenu(f.nome,[
-    ...(nivelMax(S.mesa)&&num(f.nivel,1)>=nivelMax(S.mesa)?[]:[{t:'Subir de nível (+'+ptsDoNivel(S.mesa,num(f.nivel,1)+1)+' pts)',fn:async()=>{const g=sobeNivel(f,S.mesa);if(!g)return;const t=tabNiv(S.mesa);if(t&&num(g.xp)<num(t[g.nivel-1].xp))g.xp=num(t[g.nivel-1].xp);await put('fichas',g);toast(f.nome+' subiu para o nível '+(num(f.nivel,1)+1)+'!')}}]),
+    ...(nivelMax(S.mesa)&&num(f.nivel,1)>=nivelMax(S.mesa)?[]:[{t:'Subir de nível (+'+ptsDoNivel(S.mesa,num(f.nivel,1)+1)+' pts'+(ganhosTxt(S.mesa,num(f.nivel,1)+1)?', '+ganhosTxt(S.mesa,num(f.nivel,1)+1):'')+')',fn:async()=>{const g=sobeNivel(f,S.mesa);if(!g)return;const t=tabNiv(S.mesa);if(t&&num(g.xp)<num(t[g.nivel-1].xp))g.xp=num(t[g.nivel-1].xp);await put('fichas',g);toast(f.nome+' subiu para o nível '+(num(f.nivel,1)+1)+'!')}}]),
     {t:'Árvores do personagem',fn:()=>classePoderes(f)},
     {t:'Dar habilidade avulsa',fn:()=>darHabilidade(f)},
     {t:'Editar ficha',fn:()=>editFicha(f)},
@@ -1257,7 +1265,7 @@ function editFicha(f,minha){
   ${h&&S.src==='cloud'?`<label for="fDn">Dono da ficha (jogador que controla)</label><select id="fDn"><option value="">Ninguém (só o anfitrião)</option>${S.jogadores.filter(j=>!j.host).map(j=>`<option value="${esc(j.uid)}" ${f&&f.ownerId===j.uid?'selected':''}>${esc(j.nick||'Jogador')}</option>`).join('')}</select>`:''}
   ${pickHTML('Imagem do personagem',f&&f.foto,false)}
   ${h?`<div class="two"><div><label for="fL">Nível</label><input id="fL" type="number" min="1" value="${esc(f?num(f.nivel,1):1)}"></div><div><label for="fX">XP</label><input id="fX" type="number" min="0" value="${esc(f?num(f.xp):0)}"></div></div>
-  <label for="fP">${esc(S.mesa.moeda||'Pontos')} livres</label><input id="fP" type="number" min="0" value="${esc(f?num(f.pontos):num(S.mesa.pontosPorNivel,2))}">`:''}
+  <label for="fP">${esc(S.mesa.moeda||'Pontos')} livres</label><input id="fP" type="number" min="0" value="${esc(f?num(f.pontos):num(S.mesa.pontosPorNivel,2))}">${ganhosM(S.mesa).length?`<div class="two">${ganhosM(S.mesa).map(g=>`<div><label>${esc(g.nome)} livres</label><input type="number" min="0" data-fg="${esc(g.id)}" value="${esc(f?num((f.ganhos||{})[g.id]):num(g.ini))}"></div>`).join('')}</div>`:''}`:''}
   ${tiposFicha().length?tiposFicha().map(t=>`<label for="fE_${esc(t.id)}">${esc(t.nome)}</label>${(h||(minha&&!f))?`<select id="fE_${esc(t.id)}" data-esc="${esc(t.id)}"><option value="">— escolha —</option>${arvsTipo(t.id).map(a=>`<option value="${esc(a.id)}" ${escolha(f,t.id)===a.id?'selected':''}>${esc(a.nome)}</option>`).join('')}</select>`:`<input disabled value="${esc((S.arvores.find(a=>a.id===escolha(f,t.id))||{}).nome||'—')}">`}`).join('')+'<p class="mu sm" style="margin:4px 0 0">As árvores de habilidades escolhidas aparecem na sua ficha.</p>':''}
   ${livre&&at.filter(x=>x.tipo!=='calc').length?(()=>{const C0=attrCalc(f||{attrs:{}},S.mesa);return`<h3 style="margin:20px 0 0;font-size:18px">Atributos</h3><div class="two">${at.filter(x=>x.tipo!=='calc').map(x=>{const mx=C0.max(x);const v=f&&(f.attrs||{})[x.id]!=null?num(f.attrs[x.id]):x.ini!=null?num(x.ini):x.tipo==='barra'&&mx!=null?mx:0;return`<div><label for="at_${esc(x.id)}">${esc(x.nome)}${mx!=null?' (máx '+esc(fmtN(mx))+')':''}</label><input id="at_${esc(x.id)}" data-at="${esc(x.id)}" type="number" ${mx!=null?`max="${esc(mx)}"`:''} value="${esc(v)}"></div>`}).join('')}</div>`})():''}
   ${camposHTML(f)}
@@ -1265,11 +1273,11 @@ function editFicha(f,minha){
   <div class="acts"><button class="btn g" data-close>Cancelar</button><button class="btn p" id="fOk">Salvar</button></div>`);
   ligaRico('fO');const foto=pickBind(f&&f.foto,360,true);
   $('#fOk').onclick=async()=>{const nome=$('#fN').value.trim();if(!nome)return toast('Dê um nome ao personagem.');
-    const base=f?{...f}:{id:rid(),nivel:1,xp:0,pontos:num(S.mesa.pontosPorNivel,2),attrs:{},skills:[],criado:Date.now()};
+    const base=f?{...f}:{id:rid(),nivel:1,xp:0,pontos:num(S.mesa.pontosPorNivel,2),attrs:{},skills:[],criado:Date.now()};if(!f&&Object.keys(ganhosIniciais(S.mesa)).length)base.ganhos=ganhosIniciais(S.mesa);
     const fo=foto();if(fo)base.foto=fo;else if(f&&f.foto)base.foto=null;
     base.nome=nome;base.jogador=$('#fJ').value.trim();base.notas=$('#fO').value.trim();base.campos=lerCampos();
     if(minha&&!f)base.ownerId=uid;
-    if(h){base.nivel=Math.max(1,num($('#fL').value,1));base.xp=num($('#fX').value);base.pontos=Math.max(0,num($('#fP').value))}
+    if(h){base.nivel=Math.max(1,num($('#fL').value,1));base.xp=num($('#fX').value);base.pontos=Math.max(0,num($('#fP').value));const gi=[...$('#shb').querySelectorAll('[data-fg]')];if(gi.length){const o={...(base.ganhos||{})};gi.forEach(i=>o[i.dataset.fg]=Math.max(0,num(i.value)));base.ganhos=o}}
     $('#shb').querySelectorAll('[data-esc]').forEach(c=>poeEscolha(base,c.dataset.esc,c.value));
     if(livre){const A={...(base.attrs||{})},C1=attrCalc({...base,attrs:{}},S.mesa);$('#shb').querySelectorAll('[data-at]').forEach(i=>{const x=at.find(y=>y.id===i.dataset.at);const mx=x?C1.max(x):null;let v=num(i.value);if(mx!=null&&x.tipo==='barra')v=Math.max(0,v);A[i.dataset.at]=v});base.attrs=A}
     if(h&&S.src==='cloud'){const dn=$('#fDn').value;if(dn)base.ownerId=dn;else delete base.ownerId}
@@ -1980,7 +1988,7 @@ const tabNiv=m=>Array.isArray(m&&m.niveis)&&m.niveis.length?m.niveis:null;
 const nivelMax=m=>{const t=tabNiv(m);return t?t.length:null};
 const ptsDoNivel=(m,n)=>{const t=tabNiv(m);return t?num((t[n-1]||{}).pontos):num(m.pontosPorNivel,2)};
 const xpDoNivel=(m,n)=>{const t=tabNiv(m);return t&&t[n-1]?num(t[n-1].xp):null};
-function sobeNivel(f,m){const max=nivelMax(m);const n=num(f.nivel,1);if(max&&n>=max)return null;return{...f,nivel:n+1,pontos:num(f.pontos)+ptsDoNivel(m,n+1)}}
+function sobeNivel(f,m){const max=nivelMax(m);const n=num(f.nivel,1);if(max&&n>=max)return null;return somaGanhos({...f,nivel:n+1,pontos:num(f.pontos)+ptsDoNivel(m,n+1)},m,n+1)}
 function daXP(f,m,q){
   let g={...f,xp:Math.max(0,num(f.xp)+q)};const t=tabNiv(m);let sub=0;
   if(t)while(num(g.nivel,1)<t.length&&g.xp>=num(t[num(g.nivel,1)].xp)){g=sobeNivel(g,m);sub++}
@@ -1992,7 +2000,8 @@ function barraXP(f,m){
   const a=xpDoNivel(m,n),b=xpDoNivel(m,n+1),p=Math.max(0,Math.min(100,(num(f.xp)-a)/Math.max(1,b-a)*100));
   return`<div class="sm"><div class="row" style="justify-content:space-between"><span class="mu">XP ${esc(num(f.xp))} / ${esc(b)}</span><span class="mu">faltam ${esc(Math.max(0,b-num(f.xp)))}</span></div><div class="bar" style="margin-top:4px"><i style="width:${p}%"></i></div></div>`;
 }
-function resumoNiveis(m){
+function resumoNiveis(m){return resumoNiveis0(m)+(ganhosM(m).length?`<p class="sm" style="margin:10px 0 0"><span class="mu">Também ganha:</span> ${ganhosM(m).map(g=>`<span class="tag">+${esc(num(g.qtd))} ${esc(g.nome)}${num(g.cada,1)>1?' a cada '+esc(g.cada)+' níveis':' por nível'}</span>`).join(' ')}</p>`:'')}
+function resumoNiveis0(m){
   const t=tabNiv(m),pts=esc(m.moeda||'Pontos');
   if(!t)return`<p class="mu sm">Sem tabela de níveis: cada nível dá <b>${esc(m.pontosPorNivel??2)}</b> ${pts}, e o nível sobe só no botão.</p>`;
   const ex=t.slice(0,6).map((x,i)=>`<div><b>Nv ${i+1}</b><span class="mu sm">${esc(x.xp)} XP · +${esc(x.pontos)}</span></div>`).join('');
@@ -2043,6 +2052,64 @@ function darXP(pre){
     closeSheet();toast((q>0?'+':'')+q+' XP para '+ids.length+' ficha(s).'+(subiram.length?' Subiram: '+subiram.join(', '):''));
     if(subiram.length&&S.src==='cloud'&&typeof enviaMsg==='function')enviaMsg(MESA_LID,{txt:'⬆ Subiu de nível: '+subiram.join(', ')}).catch(()=>{});
   };
+}
+
+/* ---------- ganhos por nível (personalizáveis) ---------- */
+// mesa.ganhos=[{id,nome,tipo:'attr'|'cont',ini,qtd,cada,attrs:[ids],passo}]; ficha.ganhos={id:saldo}; ficha.bmax={attrId:bônus no máximo}
+const ganhosM=m=>Array.isArray(m&&m.ganhos)?m.ganhos:[];
+const attrsElegiveis=(m,g)=>((m&&m.atributos)||[]).filter(x=>x.tipo!=='calc'&&(!g||!(g.attrs||[]).length||(g.attrs||[]).includes(x.id)));
+const ganhaNoNivel=(g,n)=>{const c=Math.max(1,num(g.cada,1));return n>=2&&(n-1)%c===0?Math.max(0,num(g.qtd)):0};
+function ganhosIniciais(m){const o={};ganhosM(m).forEach(g=>{if(num(g.ini)>0)o[g.id]=num(g.ini)});return o}
+function somaGanhos(f,m,n){const gs=ganhosM(m);if(!gs.length)return f;const o={...(f.ganhos||{})};gs.forEach(g=>{const q=ganhaNoNivel(g,n);if(q)o[g.id]=num(o[g.id])+q});return{...f,ganhos:o}}
+function ganhosTxt(m,n){return ganhosM(m).map(g=>{const q=ganhaNoNivel(g,n);return q?'+'+q+' '+g.nome:''}).filter(Boolean).join(', ')}
+function ganhosFichaHTML(f,podeUsar){
+  const gs=ganhosM(S.mesa).filter(g=>num((f.ganhos||{})[g.id])>0||podeUsar);if(!gs.length)return'';
+  const temAttr=gs.some(g=>g.tipo==='attr'&&num((f.ganhos||{})[g.id])>0);
+  return`<div class="gnf">${gs.map(g=>{const s=num((f.ganhos||{})[g.id]);return`<span class="gnc${s>0?' on':''}"><b>${esc(s)}</b> ${esc(g.nome)}${g.tipo==='cont'&&s>0&&podeUsar?`<button class="gnu" data-gu="${esc(g.id)}" title="Usar 1">usar</button>`:''}</span>`}).join('')}${temAttr&&podeUsar?`<button class="btn sm2 p" id="gnD">Distribuir pontos</button>`:''}</div>`;
+}
+function ligaGanhosFicha(f){
+  const d=$('#gnD');if(d)d.onclick=()=>distribuirPontos(f.id);
+  $('#shb').querySelectorAll('[data-gu]').forEach(b=>b.onclick=async()=>{const g=ganhosM(S.mesa).find(x=>x.id===b.dataset.gu);if(!g)return;
+    if(!await ask('Usar 1 de '+g.nome+'?','Usar'))return;const o={...(f.ganhos||{})};o[g.id]=Math.max(0,num(o[g.id])-1);if(await put('fichas',{...f,ganhos:o})){toast('Usou 1 '+g.nome+'.');verFicha(f.id)}});
+}
+function distribuirPontos(fid){
+  const f=S.fichas.find(x=>x.id===fid);if(!f)return;const C=attrCalc(f,S.mesa);
+  const gs=ganhosM(S.mesa).filter(g=>g.tipo==='attr'&&num((f.ganhos||{})[g.id])>0);
+  if(!gs.length){toast('Sem pontos para distribuir.');return verFicha(fid)}
+  sheet(`<h2>Distribuir pontos · ${esc(f.nome)}</h2>${gs.map(g=>{const s=num((f.ganhos||{})[g.id]),p=Math.max(1,num(g.passo,1));return`<h3 class="sh3">${esc(g.nome)} <span class="tag a">${esc(s)} livre${s===1?'':'s'}</span></h3><p class="mu sm" style="margin:0 0 6px">Cada ponto dá +${esc(p)}${attrsElegiveis(S.mesa,g).some(x=>x.tipo==='barra')?' (nas barras, aumenta o máximo)':''}.</p>
+    <div class="list" style="gap:6px">${attrsElegiveis(S.mesa,g).map(x=>{const v=C.val(x),mx=C.max(x);return`<div class="row" style="flex-wrap:nowrap;gap:8px;align-items:center"><span style="flex:1">${esc(x.nome)} <span class="mu sm">${x.tipo==='barra'&&mx!=null?'máx '+esc(fmtN(mx)):esc(fmtN(v))}</span></span><button class="btn sm2" data-dp="${esc(g.id)}|${esc(x.id)}">+${esc(p)}</button></div>`}).join('')||'<p class="mu sm">Nenhum atributo liberado para esses pontos.</p>'}</div>`}).join('')}
+  <div class="acts"><button class="btn g" id="dpV">Voltar para a ficha</button></div>`);
+  $('#dpV').onclick=()=>verFicha(fid);
+  $('#shb').querySelectorAll('[data-dp]').forEach(b=>b.onclick=async()=>{b.disabled=true;const[gid,aid]=b.dataset.dp.split('|');const ff=S.fichas.find(x=>x.id===fid)||f;const g=ganhosM(S.mesa).find(x=>x.id===gid),x=(S.mesa.atributos||[]).find(y=>y.id===aid);if(!g||!x)return;
+    const o={...(ff.ganhos||{})};if(num(o[gid])<1)return toast('Acabaram os pontos.');o[gid]=num(o[gid])-1;const p=Math.max(1,num(g.passo,1));
+    const nf={...ff,ganhos:o};const C2=attrCalc(ff,S.mesa);
+    if(x.tipo==='barra'){nf.bmax={...(ff.bmax||{}),[aid]:num((ff.bmax||{})[aid])+p};nf.attrs={...(ff.attrs||{}),[aid]:C2.val(x)+p}}
+    else nf.attrs={...(ff.attrs||{}),[aid]:C2.val(x)+p};
+    if(await put('fichas',nf)){toast('+'+p+' em '+x.nome);const i=S.fichas.findIndex(y=>y.id===fid);if(i>=0)S.fichas[i]=nf;distribuirPontos(fid)}else b.disabled=false});
+}
+function editGanhos(){
+  const m=S.mesa;let L=JSON.parse(JSON.stringify(ganhosM(m)));const at=(m.atributos||[]).filter(x=>x.tipo!=='calc');
+  const draw=()=>{sheet(`<h2>O que ganha por nível</h2><p class="mu sm">Escolha tudo o que o personagem recebe ao subir de nível. Adicione, mude ou tire à vontade.</p>
+  <div class="card" style="background:var(--bg);padding:12px"><b>${esc(m.moeda||'Pontos')}</b> <span class="mu sm">(usados para desbloquear habilidades nas árvores)</span><p class="mu sm" style="margin:4px 0 0">${tabNiv(m)?'Definidos por nível na tabela de <b>Níveis e XP</b>. Coloque 0 na tabela se não quiser usar.':'Ganha '+esc(m.pontosPorNivel??2)+' por nível (muda em Editar mesa). Coloque 0 se não quiser usar.'}</p></div>
+  <div id="gnL">${L.map((g,i)=>`<div class="card gne" style="padding:12px;margin-top:10px">
+    <div class="row" style="flex-wrap:nowrap;gap:8px"><input data-gn="${i}" maxlength="30" value="${esc(g.nome)}" placeholder="Ex.: Pontos de atributo, Talentos, Perícias…" aria-label="Nome" style="flex:1"><button class="btn g sm2" data-gx="${i}" aria-label="Tirar">×</button></div>
+    <label>Tipo</label><select data-gt="${i}"><option value="attr" ${g.tipo==='attr'?'selected':''}>Pontos de atributo (o jogador distribui nos atributos)</option><option value="cont" ${g.tipo!=='attr'?'selected':''}>Contador livre (talentos, perícias, magias… usados na mesa)</option></select>
+    <div class="two"><div><label>Ganha</label><input type="number" min="0" data-gq="${i}" value="${esc(num(g.qtd,1))}"></div><div><label>A cada quantos níveis</label><input type="number" min="1" data-gc="${i}" value="${esc(Math.max(1,num(g.cada,1)))}"></div></div>
+    <div class="two"><div><label>Começa com</label><input type="number" min="0" data-gi="${i}" value="${esc(num(g.ini))}"></div>${g.tipo==='attr'?`<div><label>Cada ponto aumenta</label><input type="number" min="1" data-gp="${i}" value="${esc(Math.max(1,num(g.passo,1)))}"></div>`:'<div></div>'}</div>
+    ${g.tipo==='attr'?`<label>Em quais atributos pode usar</label>${at.length?`<div class="chips" style="flex-wrap:wrap">${at.map(x=>`<label class="ck" style="margin:0 10px 0 0"><input type="checkbox" data-ga="${i}" value="${esc(x.id)}" ${!(g.attrs||[]).length||(g.attrs||[]).includes(x.id)?'checked':''}> ${esc(x.nome)}</label>`).join('')}</div>`:'<p class="mu sm">Crie atributos em Editar mesa e atributos.</p>'}`:''}
+  </div>`).join('')||'<p class="mu sm" style="margin-top:10px">Nenhum ganho extra ainda.</p>'}</div>
+  <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button class="btn g" id="gnA">+ Pontos de atributo</button><button class="btn g" id="gnB">+ Outro ganho</button></div>
+  <div class="acts"><button class="btn g" data-close>Cancelar</button><button class="btn p" id="gnOk">Salvar</button></div>`);
+    const le=()=>{const q=(k,i)=>$('#shb').querySelector(`[data-${k}="${i}"]`);L.forEach((g,i)=>{g.nome=q('gn',i).value;g.tipo=q('gt',i).value;g.qtd=Math.max(0,num(q('gq',i).value));g.cada=Math.max(1,num(q('gc',i).value,1));g.ini=Math.max(0,num(q('gi',i).value));const p=q('gp',i);if(p)g.passo=Math.max(1,num(p.value,1));
+      const cs=[...$('#shb').querySelectorAll(`[data-ga="${i}"]`)];if(cs.length){const sel=cs.filter(c=>c.checked).map(c=>c.value);g.attrs=sel.length===cs.length?[]:sel}})};
+    $('#shb').querySelectorAll('[data-gx]').forEach(b=>b.onclick=()=>{le();L.splice(+b.dataset.gx,1);draw()});
+    $('#shb').querySelectorAll('[data-gt]').forEach(s=>s.onchange=()=>{le();draw()});
+    $('#gnA').onclick=()=>{le();if(L.length>=10)return toast('Máximo de 10 ganhos.');L.push({id:rid(),nome:'Pontos de atributo',tipo:'attr',ini:0,qtd:1,cada:1,passo:1,attrs:[]});draw()};
+    $('#gnB').onclick=()=>{le();if(L.length>=10)return toast('Máximo de 10 ganhos.');L.push({id:rid(),nome:'',tipo:'cont',ini:0,qtd:1,cada:1});draw();const u=$('#shb').querySelectorAll('[data-gn]');u[u.length-1].focus()};
+    $('#gnOk').onclick=async()=>{le();for(const g of L){g.nome=g.nome.trim().slice(0,30);if(!g.nome)return toast('Dê nome a todos os ganhos.')}
+      const ok=L.map(g=>{const o={id:g.id,nome:g.nome,tipo:g.tipo==='attr'?'attr':'cont',ini:g.ini,qtd:g.qtd,cada:g.cada};if(o.tipo==='attr'){o.passo=Math.max(1,num(g.passo,1));o.attrs=g.attrs||[]}return o});
+      const c={...m};if(ok.length)c.ganhos=ok;else delete c.ganhos;if(await put('mesa',c)){closeSheet();toast('Ganhos por nível salvos.')}};
+  };draw();
 }
 
 /* ================= Texto rico: imagens e separadores ================= */
@@ -2488,7 +2555,7 @@ function attrCalc(f,m){
   const V=nm=>{if(nm==='NIVEL'||nm==='NEX')return num(f&&f.nivel,1);if(nm==='XP')return num(f&&f.xp);const x=by[nm];return x?val(x):undefined};
   const run=(src,V2)=>{const c=compila(src);if(!c.ok)return NaN;try{const r=Number(c.fn(V2||V));return Number.isFinite(r)?r:NaN}catch{return NaN}};
   const val=x=>{if(memo[x.id]!=null)return memo[x.id];if(x.tipo==='calc'){if(busy.has(x.id))return 0;busy.add(x.id);const r=run(x.formula);busy.delete(x.id);return memo[x.id]=Number.isFinite(r)?r:0}return memo[x.id]=num(((f&&f.attrs)||{})[x.id],num(x.ini,0))};
-  const max=x=>{const mx=x.max;if(mx===''||mx==null)return x.tipo==='barra'?100:null;if(ehNum(mx))return num(mx);const r=run(mx);return Number.isFinite(r)?r:null};
+  const bm=x=>num(((f&&f.bmax)||{})[x.id]);const max=x=>{const mx=x.max;if(mx===''||mx==null)return x.tipo==='barra'?100+bm(x):null;if(ehNum(mx))return num(mx)+bm(x);const r=run(mx);return Number.isFinite(r)?r+bm(x):null};
   const extra=x=>{if(!x.extra)return null;const v=val(x);const r=run(x.extra,nm=>nm==='X'?v:V(nm));return Number.isFinite(r)?r:null};
   return{val,max,extra,by};
 }
@@ -2689,6 +2756,7 @@ ATRIBUTOS E FÓRMULAS (Editar mesa > Atributos)
 - "Mostrar ao lado": valor extra usando X como o próprio valor, ex.: piso((X-10)/2) mostra o modificador do D&D.
 - Há atalhos de fórmula e o app avisa se a fórmula tem erro. **Rolagem dos atributos**: d20 + valor, vários d20 e fica o maior, d100 com sucesso difícil/extremo, ou parada de d10.
 - **Níveis e XP** (aba Início > Editar níveis): tabela de níveis, XP e pontos por nível, com gerador para padronizar. Progressão pode ser "Nível" ou "NEX".
+- **O que ganha por nível** (aba Início > Níveis e XP): o mestre adiciona ou tira ganhos além dos pontos de habilidade: **Pontos de atributo** (o jogador distribui nos atributos liberados pelo botão **Distribuir pontos** na ficha; nas barras aumenta o máximo) e contadores livres (Talentos, Perícias…; o jogador toca em "usar"). Cada ganho tem quantidade, a cada quantos níveis e valor inicial.
 
 SESSÃO (só mestre e coanfitriões)
 - Ajustar atributos de todos com − e + (passo 1, 5 ou 10), Dar XP, criar **NPCs** (nome e imagem) e **Notas secretas do mestre** (botão Salvar notas).
@@ -2770,6 +2838,11 @@ Funções: piso(), teto(), arred(), min(), max(), abs(), se(). Em "Mostrar ao la
 - Ou digite **/r 2d6+3**.
 - Na ficha, o dado ao lado de cada atributo rola conforme o sistema da mesa.`},
  {q:'Como funcionam os níveis e o XP?',k:['nivel','niveis','xp','experiencia','subir de nivel','nex','tabela de nivel','level'],r:`Na aba **Início** > **Níveis e XP** > **Editar níveis**, monte a tabela (XP de cada nível e pontos ganhos), ou use o gerador. Quando o mestre dá XP, a ficha sobe de nível sozinha ao bater a meta. Também dá para usar **NEX** no lugar de nível.`},
+ {q:'Como mudo o que o personagem ganha por nível?',k:['ganha por nivel','ganhar por nivel','recompensa','pontos de atributo','ponto de atributo','distribuir pontos','talento','talentos','pericia','pericias','ganhos'],r:`Na aba **Início** > cartão **Níveis e XP** > **O que ganha por nível** (mestre):
+- **+ Pontos de atributo:** o jogador distribui nos atributos que você liberar (nas barras, aumenta o máximo).
+- **+ Outro ganho:** um contador livre, como Talentos, Perícias ou Magias, que o jogador marca como "usar".
+Para cada um, escolha quanto ganha, a cada quantos níveis e com quanto começa. Dá para tirar quando quiser.
+Na ficha, o jogador vê os pontos e toca em **Distribuir pontos**.`},
  {q:'Como funciona a aba Sessão?',k:['sessao','dar xp','npc','npcs','notas secretas','painel do mestre','ajustar vida'],r:`A aba **Sessão** (em **Mais**) é só do mestre:
 - ajusta atributos de todos com − e +;
 - dá XP;
