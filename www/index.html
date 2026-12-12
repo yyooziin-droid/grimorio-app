@@ -673,6 +673,17 @@ body.tmed #sh .bk{background:rgb(0 0 0/.12);backdrop-filter:none}
 .rgt{display:flex;flex-direction:column;min-width:0;margin-right:6px}.rgt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rgt small{color:var(--mu)}
 #ring .cb.sm{min-width:44px;height:44px;border-radius:50%}.rgok{background:#23a55a!important;color:#fff!important}
 </style>
+<style id="men-ui">
+.comp{position:relative}
+.menpop{position:absolute;left:0;right:0;bottom:calc(100% + 6px);background:var(--pn);border:1px solid var(--ln);border-radius:12px;box-shadow:0 10px 30px rgb(0 0 0/.35);padding:6px;z-index:30;max-height:280px;overflow:auto}
+.menit{display:flex;align-items:center;gap:10px;width:100%;padding:7px 10px;border:0;background:none;border-radius:8px;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.menit.on,.menit:hover{background:color-mix(in srgb,var(--ac) 18%,transparent)}
+.menit .mu{margin-left:auto}
+.menav{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;font-weight:700;overflow:hidden;background:hsl(var(--h) 35% 38%);color:#fff}.menav img{width:100%;height:100%;object-fit:cover}
+.men{color:var(--ac);background:color-mix(in srgb,var(--ac) 16%,transparent);border-radius:5px;padding:0 3px;font-weight:600}
+.men.eu{color:var(--hot);background:color-mix(in srgb,var(--hot) 16%,transparent)}
+.msg.mme{background:color-mix(in srgb,var(--ac) 10%,transparent);box-shadow:inset 3px 0 0 var(--ac);border-radius:10px}
+</style>
 <style id="extra-ui">
 .dlg{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
 .dlc{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:14px;border:1px solid var(--ln);background:var(--pn)}
@@ -1368,9 +1379,9 @@ function msgHTML(x){
   if(x.tipo==='dado'){const d=x.dado||{};corpo=`<div class="dado"><span class="mu sm">rolou ${d.rot?`<b>${esc(d.rot)}</b> (${esc(d.expr)})`:`<b>${esc(d.expr)}</b>`}</span><div class="row" style="gap:6px;margin-top:4px">${(d.rolls||[]).map(r=>`<span class="dd">${esc(r)}</span>`).join('')}${num(d.mod)?`<span class="mu">${num(d.mod)>0?'+':''}${esc(d.mod)}</span>`:''}<span class="mu">=</span><b class="dt">${esc(d.total)}</b></div>${d.res?`<div class="dres">${esc(d.res)}</div>`:''}</div>`}
   else if(x.tipo==='img'){const src=okImg(x.data)?x.data:httpsUrl(x.url)?x.url.trim():'';corpo=src?`<img class="mimg" src="${esc(src)}" alt="" loading="lazy">`:''}
   else if(x.tipo==='video'){const y=ytId(x.url);if(y)corpo=`<a class="yt" href="https://www.youtube.com/watch?v=${esc(y)}" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/${esc(y)}/hqdefault.jpg" alt=""><span>▶ Assistir no YouTube</span></a>`;else if(httpsUrl(x.url))corpo=`<video class="mimg" src="${esc(x.url.trim())}" controls playsinline preload="metadata"></video>`}
-  const txt=x.txt?`<div class="mtx">${fmt(x.txt)}</div>`:'';
+  const txt=x.txt?`<div class="mtx">${menPinta(fmt(x.txt))}</div>`:'';
   const P=persona(x);
-  return`<div class="msg ${meu?'eu':''} ${P.tipo}" data-mid="${esc(x.id)}"><div class="av">${P.av}</div><div class="mb"><div class="mh"><b>${esc(P.nome)}</b>${P.sub?`<span class="mu">${esc(P.sub)}</span>`:''}<span class="mu">${esc(hora(x.ts))}</span>${h||meu?`<button class="mx" data-del="${esc(x.id)}" aria-label="Apagar mensagem">×</button>`:''}</div>${txt}${corpo}</div></div>`;
+  return`<div class="msg ${meu?'eu':''} ${P.tipo}${menMeu(x)?' mme':''}" data-mid="${esc(x.id)}"><div class="av">${P.av}</div><div class="mb"><div class="mh"><b>${esc(P.nome)}</b>${P.sub?`<span class="mu">${esc(P.sub)}</span>`:''}<span class="mu">${esc(hora(x.ts))}</span>${h||meu?`<button class="mx" data-del="${esc(x.id)}" aria-label="Apagar mensagem">×</button>`:''}</div>${txt}${corpo}</div></div>`;
 }
 function renderMsgs(){
   const box=$('#msgs');if(!box||!chat)return;
@@ -1399,6 +1410,7 @@ function composerHTML(lid){
 async function enviaMsg(lid,extra){
   if(!podeEscrever(lid))return toast('Você não pode escrever aqui.');
   const msg=JSON.parse(JSON.stringify({uid,nick:nick()||'Jogador',ts:Date.now(),tipo:'texto',...extra}));
+  if(msg.txt){const mn=menExtrai(msg.txt).filter(u=>u!==uid);if(mn.length)msg.men=mn}
   if(JSON.stringify(msg).length>950000)return toast('Arquivo grande demais.');
   try{await db.collection('mesas/'+S.mesa.id+'/locais/'+lid+'/msgs').doc(rid(16)).set(msg);return true}catch(e){toast(e&&e.code==='negado'?'Você não pode mandar mensagem aqui (sem permissão).':'Erro ao enviar: '+String((e&&e.message)||e).slice(0,120));return false}
 }
@@ -1428,6 +1440,7 @@ function ligaComposer(lid){
     T.value='';T.style.height='';if(chat){chat.anexo=null;mostraAnexo()}paraDigitar(chat);
     if(a&&a.data)toast('Enviando…');
     if(!await enviaMsg(lid,extra)){T.value=t;if(chat){chat.anexo=a;mostraAnexo()}}};
+  menLiga(T);
   $('#cpS').onclick=go;
   $('#cpD').onclick=()=>dadosSheet(lid);
   $('#cpC').onclick=()=>escolheComo(lid);
@@ -1446,6 +1459,37 @@ function ligaComposer(lid){
   $('#cpL').onclick=()=>{sheet(`<h2>Anexar por link</h2><p class="mu sm">Vídeo do YouTube, link direto de .mp4, GIF ou imagem (começando com https://). Vídeos são só por link, para não encher o espaço da mesa.</p><label for="lkU">Link</label><input id="lkU" inputmode="url" placeholder="https://…"><div class="acts"><button class="btn g" data-close>Cancelar</button><button class="btn p" id="lkOk">Anexar</button></div>`);
     $('#lkOk').onclick=()=>{const u=$('#lkU').value.trim();if(!httpsUrl(u))return toast('O link precisa começar com https://');
       chat.anexo={tipo:ytId(u)||/\.(mp4|webm|mov)(\?|$)/i.test(u)?'video':'img',url:u};closeSheet();mostraAnexo();T.focus()}};
+}
+
+/* ---------- menções @jogador ---------- */
+const menNorm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const menPessoas=()=>{const vis=new Set(),L=[];(S.jogadores||[]).forEach(j=>{const u=j.uid||j.id;if(!u||vis.has(u)||!j.nick)return;vis.add(u);L.push({uid:u,nick:String(j.nick).slice(0,40)})});return L.sort((a,b)=>b.nick.length-a.nick.length)};
+const podeTodos=()=>isHost();
+function menExtrai(t){const n=menNorm(t),U=[];if(!n.includes('@'))return U;
+  if(podeTodos()&&/(^|[^a-z0-9_])@(todos|everyone)(?![a-z0-9_])/.test(n))U.push('todos');
+  for(const p of menPessoas()){const k='@'+menNorm(p.nick);let i=n.indexOf(k);while(i>=0){const a=n[i-1],z=n[i+k.length];if((!a||!/[a-z0-9_]/.test(a))&&(!z||!/[a-z0-9_]/.test(z))){if(!U.includes(p.uid))U.push(p.uid);break}i=n.indexOf(k,i+1)}}
+  return U.slice(0,25)}
+function menPinta(html){if(!html.includes('@'))return html;
+  const nomes=[...menPessoas().map(p=>p.nick),'todos','everyone'];
+  return html.replace(/(^|[^\w&])(@[^\s<@]*(?:\s[^\s<@]+){0,3})/g,(m,a,cand)=>{const c=menNorm(cand);
+    for(const nm of nomes){const k='@'+menNorm(esc(nm));if(c.startsWith(k)&&!/[a-z0-9_]/.test(c[k.length]||'')){return a+`<span class="men${nm===nick()?' eu':''}">${cand.slice(0,k.length)}</span>${cand.slice(k.length)}`}}return m})}
+const menMeu=x=>!!(x&&x.uid!==uid&&Array.isArray(x.men)&&(x.men.includes(uid)||x.men.includes('todos')));
+function menLiga(T){
+  let box=null,itens=[],sel=0,ini=-1;
+  const fecha=()=>{if(box){box.remove();box=null}itens=[];ini=-1};
+  const poe=p=>{const v=T.value,c=T.selectionStart;T.value=v.slice(0,ini)+'@'+p.nick+' '+v.slice(c);const nc=ini+p.nick.length+2;T.focus();T.setSelectionRange(nc,nc);fecha();T.dispatchEvent(new Event('input'))};
+  const desenha=()=>{if(!itens.length)return fecha();if(!box){box=document.createElement('div');box.className='menpop';box.setAttribute('role','listbox');T.closest('.comp').appendChild(box)}
+    box.innerHTML=itens.map((p,i)=>{const fo=p.uid==='todos'?null:fotoDe(p.uid);return`<button type="button" class="menit${i===sel?' on':''}" data-mi="${i}" role="option" aria-selected="${i===sel}"><span class="menav" style="--h:${hashH(p.uid)}">${fo?`<img src="${esc(fo)}" alt="">`:p.uid==='todos'?'@':esc(sigla(p.nick))}</span><b>${esc(p.nick)}</b>${p.uid==='todos'?'<span class="mu sm">avisa todo mundo</span>':p.uid===uid?'<span class="mu sm">você</span>':''}</button>`}).join('');
+    box.querySelectorAll('[data-mi]').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>poe(itens[+b.dataset.mi])})};
+  const olha=()=>{const c=T.selectionStart,antes=T.value.slice(0,c),m=antes.match(/(^|\s)@([^\s@]{0,24})$/);
+    if(!m)return fecha();ini=c-m[2].length-1;const q=menNorm(m[2]);
+    const L=menPessoas().slice().sort((a,b)=>a.nick.localeCompare(b.nick));if(podeTodos())L.unshift({uid:'todos',nick:'todos'});
+    itens=L.filter(p=>!q||menNorm(p.nick).split(' ').some(w=>w.startsWith(q))||menNorm(p.nick).startsWith(q)).slice(0,6);sel=0;desenha()};
+  T.addEventListener('input',olha);T.addEventListener('click',olha);T.addEventListener('blur',()=>setTimeout(fecha,150));
+  T.addEventListener('keydown',e=>{if(!box)return;
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();e.stopImmediatePropagation();sel=(sel+(e.key==='ArrowDown'?1:itens.length-1))%itens.length;desenha()}
+    else if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();e.stopImmediatePropagation();poe(itens[sel])}
+    else if(e.key==='Escape'){e.stopImmediatePropagation();fecha()}},true);
 }
 
 /* ---------- música de fundo ---------- */
@@ -2244,6 +2288,7 @@ function vigiaLocais(){
     v.unsub=db.collection('mesas/'+mid+'/locais/'+lid+'/msgs').orderBy('ts','desc').limit(5).onSnapshot(q=>{
       if(!S.mesa||S.mesa.id!==mid)return;v.msgs=q.docs.map(d=>d.data());
       q.docChanges().forEach(c=>{const x=c.doc.data();if(c.type!=='added'||x.uid===uid||num(x.ts)<v.t0)return;const vendo=chat&&chat.lid===lid&&!document.hidden;
+        if(menMeu(x)){const P=persona(x),onde=lid===MESA_LID?'Mesa':(localDoc(lid).nome||'Local');if(!vendo)toast('@ '+P.nome+' mencionou você em '+onde);notificar(P.nome+' mencionou você · '+onde,x.txt||'');return}
         if(!vendo){const P=persona(x),onde=lid===MESA_LID?'Mesa':(localDoc(lid).nome||'Local');notificar(P.nome+' · '+onde,x.tipo==='dado'?'rolou '+((x.dado||{}).rot||(x.dado||{}).expr)+': '+(x.dado||{}).total:x.txt||'📷 Imagem')}});
       atualizaBadges()},()=>{});
   }
@@ -2623,6 +2668,7 @@ CHAT
 - Botão de dado na caixa: abre os dados (d4 a d100, quantidade e bônus). Também dá para digitar **/r 2d6+3**.
 - Avatar ao lado da caixa: **Falando como** — você mesmo, seu personagem (foto e nome da ficha) ou, para o mestre, um NPC.
 - Mostra quem está digitando. **Carregar mensagens anteriores** no topo.
+- **Menções:** digite **@** e escolha o jogador (ex.: @yYoo). Ele recebe um aviso e a mensagem fica destacada para ele. O mestre pode usar **@todos**.
 
 FICHAS
 - O anfitrião cria com **+ Nova ficha** e pode escolher o **Dono da ficha**. O jogador só cria a própria (**+ Criar minha ficha**) quando o anfitrião libera: engrenagem da aba Fichas > **Liberar fichas** / **Trancar fichas**. Na mesma engrenagem: **Editar modelo da ficha** (áreas e campos extras: texto, número, lista, barra etc.).
@@ -2743,6 +2789,10 @@ Para som de fundo de uma cena, use a música ambiente dos **Locais**.`},
  {q:'Como formato texto ou mando imagem no chat?',k:['formatar','formatacao','negrito','italico','imagem','gif','foto no chat','anexo','anexar','spoiler','mandar imagem','mandar video'],r:`- **Aa** na caixa de texto abre negrito, itálico, sublinhado, riscado, destaque, tamanhos e spoiler.
 - O botão de imagem anexa imagem ou GIF (até 400 KB).
 - Para vídeo, cole um link do YouTube ou de .mp4.`},
+ {q:'Como menciono alguém no chat?',k:['mencionar','menciono','mencao','marcar alguem','marcar jogador','marcar o jogador','marcar pessoa','arroba','chamar atencao','avisar todos','avisar todo mundo'],r:`Digite **@** no chat da mesa ou de um local e escolha a pessoa na lista que aparece (ou continue digitando o nome, ex.: **@yYoo**).
+- O nome fica destacado e a pessoa recebe um aviso, mesmo se estiver em outra aba.
+- A mensagem que menciona você aparece marcada.
+- O mestre pode usar **@todos** para avisar todo mundo.`},
  {q:'Como falo como meu personagem ou um NPC?',k:['falando como','falar como','personagem no chat','npc no chat','como personagem','mandar como npc'],r:`Toque no avatar ao lado da caixa de texto (**Falando como**) e escolha você, seu personagem ou, se for o mestre, um NPC. A mensagem sai com o nome e a foto escolhidos.`},
  {q:'Como crio um local de cena?',k:['local','locais','cena','criar local','criar um local','fundo do chat','ambiente'],r:`Na aba **Locais**, o mestre cria um chat de cena com nome, descrição, imagem de capa (vira o fundo do chat) e música ambiente. Também dá para fixar, bloquear (só avisos), banir e mutar dentro do local.`},
  {q:'Não consigo escrever no local',k:['nao consigo escrever','nao consigo mandar mensagem','nao consigo falar no chat','mutad','local bloqueado','fui banido'],r:`O local pode estar **bloqueado** (só avisos do mestre) ou você foi mutado ou banido nele. Fale com o mestre pelo chat geral da aba **Mesa**.`},
