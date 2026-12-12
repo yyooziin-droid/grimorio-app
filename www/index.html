@@ -129,6 +129,7 @@ hr.sep{border:0;height:2px;background:linear-gradient(90deg,transparent,var(--ac
 </style>
 <header id="top"><div class="wrap">
 <button class="lg" id="goHome" aria-label="Início"><svg viewBox="0 0 32 32" fill="none" stroke="url(#lgg)" stroke-width="1.6" stroke-linejoin="round"><defs><linearGradient id="lgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d892"/><stop offset="1" stop-color="#b8872f"/></linearGradient></defs><path d="M5 6.5c3.5-1.6 7.4-1.4 11 .9 3.6-2.3 7.5-2.5 11-.9v18.8c-3.5-1.6-7.4-1.4-11 .9-3.6-2.3-7.5-2.5-11-.9z"/><path d="M16 7.4v18.8"/><path d="M10.5 12.2l1 2.1 2.2.3-1.6 1.6.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.6 2.2-.3z" fill="#e0b45c" stroke="none"/><path d="M19.5 12.5h4.5M19.5 15.5h4.5M19.5 18.5h3"/></svg><span>Grimório</span></button>
+<button class="dmb" id="dmBtn" hidden aria-label="Conversas e amigos" title="Conversas e amigos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L5 19.5V16H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><i hidden></i></button>
 <button class="st" id="cloudSt">Conectando…</button>
 </div></header>
 
@@ -635,6 +636,38 @@ body.tmed #sh .bk{background:rgb(0 0 0/.12);backdrop-filter:none}
 .pedi{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--ln)}.pedi p{margin:4px 0 0;color:var(--mu)}
 @media(max-width:700px){.pedi{flex-direction:column;align-items:stretch}.htabs button{flex:1;justify-content:center;font-size:14.5px;padding:12px 6px}}
 </style>
+<style id="social-ui">
+.dmb{position:relative;display:grid;place-items:center;width:40px;height:40px;margin-left:auto;margin-right:8px;border-radius:50%;border:1px solid #4d3a24;background:rgb(255 230 180/.04);color:#dccdb0}
+.dmb .ic{width:21px;height:21px}.dmb i{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#d9453b;color:#fff;font:700 11px/18px system-ui;font-style:normal;text-align:center;box-shadow:0 0 0 2px #120d09}
+#dmBtn:not([hidden])+#cloudSt{margin-left:0!important}
+#top .st .avt{overflow:hidden}#top .st .avt img{width:100%;height:100%;object-fit:cover}
+.pav{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;display:inline-grid;place-items:center;background:linear-gradient(160deg,hsl(var(--h) 40% 38%),hsl(var(--h) 45% 22%));color:#fff;font-family:var(--hd);font-weight:700;font-size:15px;box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 25%,transparent)}
+.pav img{width:100%;height:100%;object-fit:cover}.pav.lg{width:46px;height:46px}.pav.xl{width:64px;height:64px;font-size:22px}.pav.xxl{width:112px;height:112px;font-size:38px;box-shadow:0 0 0 3px var(--ac),0 8px 30px rgb(0 0 0/.4)}
+.msg .av .pfa{width:100%;height:100%;display:grid;place-items:center;border-radius:50%;overflow:hidden;cursor:pointer}.msg .av .pfa img{width:100%;height:100%;object-fit:cover}
+.msg .av .pav{width:100%;height:100%;font-size:14px;cursor:pointer;box-shadow:none}
+.jpf{display:flex;align-items:center;gap:10px;border:0;background:none;color:inherit;padding:0;text-align:start;cursor:pointer;min-width:0}.jpf h3{margin:0}.jpf .pav{width:34px;height:34px;font-size:13px}
+.htabs .hb{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#d9453b;color:#fff;font:700 11px/18px system-ui;font-style:normal}
+.dml{display:flex;flex-direction:column;gap:6px}
+.dmi{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--ln);background:var(--pn);color:var(--ink);text-align:start}
+.dmi:hover{border-color:color-mix(in srgb,var(--ac) 50%,var(--ln))}.dmi.nl{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,var(--pn))}.dmi.nl .dmt b{color:var(--ac)}
+.dmt{flex:1;min-width:0;display:flex;flex-direction:column}.dmt span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dmh2{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.dmdot{width:10px;height:10px;border-radius:50%;background:var(--ac);box-shadow:0 0 8px var(--ac)}.ics.ok{color:var(--ok)}
+.amc{margin-bottom:12px}.amc h3{display:flex;align-items:center;gap:8px;font-size:18px;margin:0 0 6px}
+.ami{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--ln)}.amn{flex:1;min-width:0;border:0;background:none;color:var(--ink);text-align:start;padding:0;font-size:15px}.amn b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.myid{font-size:12px;word-break:break-all;background:var(--pn2);padding:2px 6px;border-radius:6px}
+.vpf{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding-top:8px}.vpf h2{padding:0!important;margin:6px 0 0}.vpf h2::after{display:none!important}.vpb{margin:0;max-width:40ch;color:var(--mu)}
+.vpa{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}.vpa .ics,.amc .ics{width:17px;height:17px;vertical-align:-3px}
+.dmhd .mtop{margin-bottom:8px}.dmwho{display:flex;align-items:center;gap:12px;border:0;background:none;color:inherit;padding:0;text-align:start;cursor:pointer}.dmwho h1{font-size:26px;margin:0}
+.dmc .msgs{min-height:52vh;max-height:62vh}
+@media(max-width:700px){.dmc .msgs{min-height:calc(100vh - 330px);max-height:none}}
+.msg.junta{margin-top:-6px}.msg.junta .av{height:0;background:none!important;border:0!important}
+.msg .mb{position:relative}.dmc .msg .mx{position:absolute;top:2px;right:2px;opacity:0}.dmc .msg:hover .mx{opacity:1}@media(hover:none){.dmc .msg .mx{opacity:.6}}
+.dmsys{align-self:center;display:flex;align-items:center;gap:6px;margin:6px auto;padding:4px 12px;border-radius:99px;background:var(--pn2);color:var(--mu);font-size:12.5px;width:fit-content}
+#ring{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:95;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:18px;background:color-mix(in srgb,var(--pn) 95%,#000);border:1px solid var(--ok);box-shadow:0 14px 40px rgb(0 0 0/.6),0 0 0 4px color-mix(in srgb,var(--ok) 20%,transparent);animation:rgp 1.6s ease-in-out infinite;max-width:calc(100vw - 24px)}
+@keyframes rgp{50%{box-shadow:0 14px 40px rgb(0 0 0/.6),0 0 0 9px color-mix(in srgb,var(--ok) 8%,transparent)}}
+.rgt{display:flex;flex-direction:column;min-width:0;margin-right:6px}.rgt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rgt small{color:var(--mu)}
+#ring .cb.sm{min-width:44px;height:44px;border-radius:50%}.rgok{background:#23a55a!important;color:#fff!important}
+</style>
 <script src="config.js"></script>
 <script src="fb.js"></script>
 <script>
@@ -652,7 +685,7 @@ const S={view:'home',mesas:[],loading:true,mesa:null,src:null,arvores:[],fichas:
 const okImg=s=>typeof s==='string'&&/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(s);
 function encolher(file,lado,quadrado,qual){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{let sx=0,sy=0,sw=im.width,sh=im.height;if(quadrado){const m=Math.min(sw,sh);sx=(sw-m)/2;sy=(sh-m)/2;sw=sh=m}const k=Math.min(1,lado/Math.max(sw,sh));const c=document.createElement('canvas');c.width=Math.round(sw*k);c.height=Math.round(sh*k);c.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,c.width,c.height);URL.revokeObjectURL(im.src);res(c.toDataURL('image/jpeg',qual||.74))};im.onerror=()=>rej();im.src=URL.createObjectURL(file)})}
 
-const IC={geral:'<path d="M4 21V9.5l2-1V5h2.4v2h2.2V5h2.8v2h2.2V5H18v3.5l2 1V21z"/><path d="M10 21v-3.5a2 2 0 0 1 4 0V21"/>',mesa:'<path d="M12 2.6l8.2 4.7v9.4L12 21.4l-8.2-4.7V7.3z"/><path d="M12 7.2l4.8 8.3H7.2z"/><path d="M3.8 7.3 12 7.2l8.2.1M7.2 15.5l-3.4 1.2M16.8 15.5l3.4 1.2M12 21.4v0"/>',locais:'<path d="M3 6.2 9 4l6 2.2L21 4v13.8L15 20l-6-2.2L3 20z"/><path d="M9 4v13.8M15 6.2V20"/>',arvores:'<circle cx="12" cy="5" r="2.3"/><circle cx="6" cy="18.5" r="2.3"/><circle cx="18" cy="18.5" r="2.3"/><circle cx="12" cy="12" r="1.6"/><path d="M12 7.3v3.1M10.9 13.2l-3.6 3.4M13.1 13.2l3.6 3.4"/>',fichas:'<rect x="4.5" y="3" width="15" height="18" rx="2"/><circle cx="12" cy="10" r="2.8"/><path d="M7.8 17.6c.9-2.3 2.4-3.3 4.2-3.3s3.3 1 4.2 3.3"/>',jogadores:'<circle cx="9" cy="8.5" r="3"/><path d="M3.5 20c.7-3.4 2.8-5.2 5.5-5.2s4.8 1.8 5.5 5.2"/><circle cx="17" cy="9.3" r="2.4"/><path d="M16.2 14.7c2.4.2 4 1.9 4.6 4.8"/>',sistemas:'<path d="M4 4.6h5.6A2.4 2.4 0 0 1 12 7v13a1.8 1.8 0 0 0-1.8-1.8H4z"/><path d="M20 4.6h-5.6A2.4 2.4 0 0 0 12 7v13a1.8 1.8 0 0 1 1.8-1.8H20z"/>',mais:'<circle cx="5.5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18.5" cy="12" r="1.5"/>',seta:'<path d="M9 5l7 7-7 7"/>',volta:'<path d="M15 5l-7 7 7 7"/>',xp:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',sessao:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/><circle cx="4" cy="8" r="1.6"/><circle cx="16" cy="11" r="1.6"/>',diario:'<path d="M6 3h11a2 2 0 0 1 2 2v16H8a2 2 0 0 1-2-2z"/><path d="M6 17a2 2 0 0 1 2-2h11M10 7h6M10 10h4"/>',busca:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/>',engrenagem:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',cadeado:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',aberto:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/>',enviar:'<path d="M4 12l16-8-6 16-2.5-6.5z"/><path d="M11.5 13.5 20 4"/>',sino:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',pts:'<circle cx="12" cy="5.5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="18.5" r="1.6"/>',agente:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/><path d="M5 16l.6 1.4 1.4.6-1.4.6L5 20l-.6-1.4L3 18l1.4-.6z"/>',mic:'<rect x="9" y="2.8" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',micoff:'<rect x="9" y="2.8" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7M3.5 3.5l17 17"/>',fone:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.6" height="7" rx="1.6"/><rect x="16.4" y="14" width="4.6" height="7" rx="1.6"/>',foneoff:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.6" height="7" rx="1.6"/><rect x="16.4" y="14" width="4.6" height="7" rx="1.6"/><path d="M3.5 3.5l17 17"/>',cam:'<rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5z"/>',camoff:'<rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5zM3.5 3.5l17 17"/>',tela:'<rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4M12 13.5V8M9.2 10.6 12 7.8l2.8 2.8"/>',desligar:'<path d="M2.8 14.2c5.1-4.8 13.3-4.8 18.4 0l-2 2.8-3.9-1.5v-2.6a10 10 0 0 0-6.6 0v2.6L4.8 17z"/>',chev:'<path d="M7 10l5 5 5-5"/>',cheia:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',vol:'<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',volx:'<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',fila:'<path d="M4 6h12M4 11h12M4 16h7"/><circle cx="17.5" cy="17" r="2.2"/><path d="M19.7 17V9.5l2-1"/>',pular:'<path d="M5 5.5l9 6.5-9 6.5z"/><path d="M18 5.5v13"/>',parar:'<rect x="6" y="6" width="12" height="12" rx="2"/>',atualiza:'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4.5V11h-6.5"/>',mundo:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/>',pincel:'<path d="M14.5 4.5l5 5L10 19H5v-5z"/><path d="M12.5 6.5l5 5"/><circle cx="6.5" cy="6.5" r="1.3"/><circle cx="17.5" cy="17.5" r="1.3"/>',bau:'<path d="M3 10h18v10H3z"/><path d="M3 10a9 5 0 0 1 18 0"/><path d="M10 13h4v3h-4z"/>'};
+const IC={geral:'<path d="M4 21V9.5l2-1V5h2.4v2h2.2V5h2.8v2h2.2V5H18v3.5l2 1V21z"/><path d="M10 21v-3.5a2 2 0 0 1 4 0V21"/>',mesa:'<path d="M12 2.6l8.2 4.7v9.4L12 21.4l-8.2-4.7V7.3z"/><path d="M12 7.2l4.8 8.3H7.2z"/><path d="M3.8 7.3 12 7.2l8.2.1M7.2 15.5l-3.4 1.2M16.8 15.5l3.4 1.2M12 21.4v0"/>',locais:'<path d="M3 6.2 9 4l6 2.2L21 4v13.8L15 20l-6-2.2L3 20z"/><path d="M9 4v13.8M15 6.2V20"/>',arvores:'<circle cx="12" cy="5" r="2.3"/><circle cx="6" cy="18.5" r="2.3"/><circle cx="18" cy="18.5" r="2.3"/><circle cx="12" cy="12" r="1.6"/><path d="M12 7.3v3.1M10.9 13.2l-3.6 3.4M13.1 13.2l3.6 3.4"/>',fichas:'<rect x="4.5" y="3" width="15" height="18" rx="2"/><circle cx="12" cy="10" r="2.8"/><path d="M7.8 17.6c.9-2.3 2.4-3.3 4.2-3.3s3.3 1 4.2 3.3"/>',jogadores:'<circle cx="9" cy="8.5" r="3"/><path d="M3.5 20c.7-3.4 2.8-5.2 5.5-5.2s4.8 1.8 5.5 5.2"/><circle cx="17" cy="9.3" r="2.4"/><path d="M16.2 14.7c2.4.2 4 1.9 4.6 4.8"/>',sistemas:'<path d="M4 4.6h5.6A2.4 2.4 0 0 1 12 7v13a1.8 1.8 0 0 0-1.8-1.8H4z"/><path d="M20 4.6h-5.6A2.4 2.4 0 0 0 12 7v13a1.8 1.8 0 0 1 1.8-1.8H20z"/>',mais:'<circle cx="5.5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18.5" cy="12" r="1.5"/>',seta:'<path d="M9 5l7 7-7 7"/>',volta:'<path d="M15 5l-7 7 7 7"/>',xp:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',sessao:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/><circle cx="4" cy="8" r="1.6"/><circle cx="16" cy="11" r="1.6"/>',diario:'<path d="M6 3h11a2 2 0 0 1 2 2v16H8a2 2 0 0 1-2-2z"/><path d="M6 17a2 2 0 0 1 2-2h11M10 7h6M10 10h4"/>',busca:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/>',engrenagem:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',cadeado:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',aberto:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/>',enviar:'<path d="M4 12l16-8-6 16-2.5-6.5z"/><path d="M11.5 13.5 20 4"/>',sino:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',pts:'<circle cx="12" cy="5.5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="18.5" r="1.6"/>',agente:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/><path d="M5 16l.6 1.4 1.4.6-1.4.6L5 20l-.6-1.4L3 18l1.4-.6z"/>',mic:'<rect x="9" y="2.8" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',micoff:'<rect x="9" y="2.8" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7M3.5 3.5l17 17"/>',fone:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.6" height="7" rx="1.6"/><rect x="16.4" y="14" width="4.6" height="7" rx="1.6"/>',foneoff:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.6" height="7" rx="1.6"/><rect x="16.4" y="14" width="4.6" height="7" rx="1.6"/><path d="M3.5 3.5l17 17"/>',cam:'<rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5z"/>',camoff:'<rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5zM3.5 3.5l17 17"/>',tela:'<rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4M12 13.5V8M9.2 10.6 12 7.8l2.8 2.8"/>',desligar:'<path d="M2.8 14.2c5.1-4.8 13.3-4.8 18.4 0l-2 2.8-3.9-1.5v-2.6a10 10 0 0 0-6.6 0v2.6L4.8 17z"/>',chev:'<path d="M7 10l5 5 5-5"/>',cheia:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',vol:'<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',volx:'<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',fila:'<path d="M4 6h12M4 11h12M4 16h7"/><circle cx="17.5" cy="17" r="2.2"/><path d="M19.7 17V9.5l2-1"/>',pular:'<path d="M5 5.5l9 6.5-9 6.5z"/><path d="M18 5.5v13"/>',parar:'<rect x="6" y="6" width="12" height="12" rx="2"/>',atualiza:'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4.5V11h-6.5"/>',mundo:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/>',tel:'<path d="M5 4h3.5l1.6 4-2.1 1.3a11 11 0 0 0 6.7 6.7l1.3-2.1 4 1.6V19a1.6 1.6 0 0 1-1.7 1.6A16 16 0 0 1 3.4 5.7 1.6 1.6 0 0 1 5 4z"/>',chat:'<path d="M4 5.5h16v10.5H9.5L5 19.5V16H4z"/><path d="M8 9.5h8M8 12.5h5"/>',pincel:'<path d="M14.5 4.5l5 5L10 19H5v-5z"/><path d="M12.5 6.5l5 5"/><circle cx="6.5" cy="6.5" r="1.3"/><circle cx="17.5" cy="17.5" r="1.3"/>',bau:'<path d="M3 10h18v10H3z"/><path d="M3 10a9 5 0 0 1 18 0"/><path d="M10 13h4v3h-4z"/>'};
 const ic=(k,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]||''}</svg>`;
 const TABS=[['geral','Início','Visão geral da mesa'],['mesa','Mesa','Call e chat geral'],['locais','Locais','Cenas e ambientes'],['arvores','Árvores','Habilidades para upar'],['fichas','Fichas','Personagens'],['sessao','Sessão','Painel do mestre',1],['diario','Diário','Histórico da campanha'],['jogadores','Jogadores','Quem está na mesa'],['sistemas','Sistemas','Regras e compêndio']];
 const tabsVis=()=>TABS.filter(t=>!t[3]||isHost());
@@ -686,14 +719,14 @@ function loadLocal(id){const M=loc.all().mesas[id];if(!M)return goHome();S.mesa=
 function openMesa(m){
   if(m._src==='local')return migrarLocal(m);
   if((m.expulsos||[]).includes(uid)&&m.hostId!==uid){LS.set('rpgf.joined',LS.get('rpgf.joined',[]).filter(x=>x!==m.id));salvaJoined();refreshHome();return toast('Você foi removido desta mesa pelo mestre.')}
-  stopSubs();S.notasRasc=null;sairCall();fecharChat();S.locais=[];S.localAberto=null;S.view='mesa';S.tab='geral';S.src=m._src;S.mesa={...m};S.arvores=[];S.fichas=[];S.arv=null;S.ficha=null;
+  stopSubs();S.notasRasc=null;if(call.tipo!=='dm')sairCall();fecharChat();S.locais=[];S.localAberto=null;S.view='mesa';S.tab='geral';S.src=m._src;S.mesa={...m};S.arvores=[];S.fichas=[];S.arv=null;S.ficha=null;
   if(m._src==='local'){loadLocal(m.id);return}
   render();
   const base='mesas/'+m.id;
   S.unsubs.push(db.doc(base).onSnapshot(s=>{if(s.exists){S.mesa={...s.data(),id:m.id};if((S.mesa.expulsos||[]).includes(uid)&&S.mesa.hostId!==uid){LS.set('rpgf.joined',LS.get('rpgf.joined',[]).filter(x=>x!==m.id));salvaJoined();goHome();return toast('Você foi removido desta mesa pelo mestre.')}render()}else if(!s.metadata.fromCache){toast('Essa mesa foi apagada.');goHome()}},()=>{}));
   S.unsubs.push(db.collection(base+'/arvores').onSnapshot(q=>{S.arvores=q.docs.map(d=>({...d.data(),id:d.id}));fixSel();render()},()=>{}));
   S.unsubs.push(db.collection(base+'/fichas').onSnapshot(q=>{S.fichas=q.docs.map(d=>({...d.data(),id:d.id}));fixSel();vigiaFicha();render()},()=>{}));
-  call.todos=[];S.unsubs.push(db.collection(base+'/call').onSnapshot(onPresenca,()=>{}));
+  call.lob[base]=[];S.unsubs.push(db.collection(base+'/call').onSnapshot(onPresencaDe(base),()=>{}));
   S.unsubs.push(db.collection(base+'/locais').onSnapshot(q=>{S.locais=q.docs.map(d=>({...d.data(),id:d.id}));aplicaSil();vigiaLocais();if(S.tab==='locais'||S.tab==='mesa')render()},()=>{}));
   S.diario=[];S.unsubs.push(db.collection(base+'/diario').onSnapshot(q=>{S.diario=q.docs.map(d=>({...d.data(),id:d.id}));if(S.tab==='diario')render(true)},()=>{}));
   vigiaLocais();S.hb=setInterval(()=>{if(!document.hidden)anunciar()},60000);
@@ -740,7 +773,7 @@ function fixSel(){
   if(S.ficha&&!S.fichas.find(f=>f.id===S.ficha))S.ficha=null;
   if(!S.ficha&&!isHost()){const me=myFichaId();if(me&&S.fichas.find(f=>f.id===me))S.ficha=me}
 }
-function goHome(){stopSubs();sairCall();fecharChat();S.localAberto=null;S.view='home';S.mesa=null;S.jogadores=[];render();refreshHome()}
+function goHome(){stopSubs();if(call.tipo!=='dm')sairCall();fecharChat();fechaDM();S.voltaMesa=null;S.src=null;S.localAberto=null;S.view='home';S.mesa=null;S.jogadores=[];render();refreshHome()}
 $('#goHome').onclick=goHome;
 
 /* ---------- template ---------- */
@@ -766,13 +799,16 @@ function modelo(){
 /* ---------- views ---------- */
 const app=$('#app');
 function render(force){
-  {const cs=$('#cloudSt');if(me){cs.innerHTML=`<span class="avt">${esc(sigla(nick()||'Eu'))}</span><span class="nm">${esc(nick()||'Minha conta')}</span>`;cs.classList.add('on')}else{cs.textContent=cloud==='wait'?'Conectando…':cloud==='on'?'Entrar':'Sem conexão';cs.classList.remove('on')}}
-  {const ab=$('#agBtn');if(ab){ab.hidden=!me||S.view==='boot'||S.view==='login'||(S.view==='mesa'&&(S.tab==='mesa'||!!S.localAberto));ab.onclick=abrirAgente}}
+  {const db_=$('#dmBtn');if(db_){db_.onclick=()=>abrirSocial();socAtualiza()}}
+  {const cs=$('#cloudSt');if(me){const pf=SOC.eu&&okImg(SOC.eu.foto)?SOC.eu.foto:null;cs.innerHTML=`<span class="avt">${pf?`<img src="${esc(pf)}" alt="">`:esc(sigla(nick()||'Eu'))}</span><span class="nm">${esc(nick()||'Minha conta')}</span>`;cs.classList.add('on')}else{cs.textContent=cloud==='wait'?'Conectando…':cloud==='on'?'Entrar':'Sem conexão';cs.classList.remove('on')}}
+  {const ab=$('#agBtn');if(ab){ab.hidden=!me||S.view==='boot'||S.view==='login'||S.view==='dm'||(S.view==='mesa'&&(S.tab==='mesa'||!!S.localAberto));ab.onclick=abrirAgente}}
   if(!document.body.classList.contains('tmed'))aplicaTema();
   renderMini();syncRadio();
   if(S.view==='boot'){app.innerHTML='<div class="boot"><span class="rune"></span><span>Abrindo o grimório…</span></div>';return}
   if(S.view==='login')return renderLogin();
   if(S.view==='home')return renderHome();
+  if(S.view==='social')return renderSocial();
+  if(S.view==='dm')return renderDM();
   renderMesa(force);
 }
 
@@ -1104,9 +1140,9 @@ function tabJogadores(){
   const fichasDe=j=>S.fichas.filter(f=>f.ownerId===j.uid);
   const dt=t=>{try{return new Date(t).toLocaleDateString('pt-BR')}catch{return''}};
   const onde=j=>{const o=j.onde||'';if(!online(j))return 'visto '+quando(j.visto);if(o===MESA_LID||o==='mesa')return 'na Mesa';const l=S.locais.find(x=>x.id===o);if(l)return 'em '+l.nome;const t=TABS.find(x=>x[0]===o);return t?'em '+t[1]:'online'};
-  $('#tb').innerHTML=`${pedidosHTML()}<p class="mu" style="margin-top:0;max-width:62ch">Todo mundo que entrou nesta mesa${S.mesa.publica?` · ${lista.length}${num(S.mesa.limite,0)?' de '+num(S.mesa.limite,0)+' vagas':' jogadores (sem limite)'}`:' com o código'}.</p>
-  <div class="card" style="margin-bottom:10px"><div class="row" style="justify-content:space-between"><h3><span class="dot ${hostJ&&online(hostJ)?'on':''}"></span>${esc(hostJ?hostJ.nick:'Anfitrião')}${S.mesa.hostId===uid?' (você)':''}</h3><span class="tag a">Anfitrião</span></div></div>
-  ${lista.length?`<div class="list">${lista.map(j=>{const fs=fichasDe(j),ch=co.includes(j.uid);return`<div class="item"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h3><span class="dot ${online(j)?'on':''}"></span>${esc(j.nick||'Jogador')}${j.uid===uid?' (você)':''}</h3><span class="row" style="gap:6px;flex-wrap:nowrap">${ch?'<span class="tag a">Coanfitrião</span>':''}${(dono||(h&&!ch))&&j.uid!==uid?menuBtn('',`data-jm="${esc(j.id)}"`):''}</span></div>
+  $('#tb').innerHTML=`${pedidosHTML()}<p class="mu" style="margin-top:0;max-width:62ch">Toque em alguém para ver o perfil, mandar mensagem ou adicionar como amigo. Todo mundo que entrou nesta mesa${S.mesa.publica?` · ${lista.length}${num(S.mesa.limite,0)?' de '+num(S.mesa.limite,0)+' vagas':' jogadores (sem limite)'}`:' com o código'}.</p>
+  <div class="card" style="margin-bottom:10px"><div class="row" style="justify-content:space-between"><button class="jpf" data-jp="${esc(S.mesa.hostId)}" data-jn="${esc(hostJ?hostJ.nick:'Anfitrião')}">${avU(S.mesa.hostId,hostJ?hostJ.nick:'A')}<h3><span class="dot ${hostJ&&online(hostJ)?'on':''}"></span>${esc(hostJ?hostJ.nick:'Anfitrião')}${S.mesa.hostId===uid?' (você)':''}</h3></button><span class="tag a">Anfitrião</span></div></div>
+  ${lista.length?`<div class="list">${lista.map(j=>{const fs=fichasDe(j),ch=co.includes(j.uid);return`<div class="item"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><button class="jpf" data-jp="${esc(j.uid)}" data-jn="${esc(j.nick||'Jogador')}">${avU(j.uid,j.nick)}<h3><span class="dot ${online(j)?'on':''}"></span>${esc(j.nick||'Jogador')}${j.uid===uid?' (você)':''}</h3></button><span class="row" style="gap:6px;flex-wrap:nowrap">${ch?'<span class="tag a">Coanfitrião</span>':''}${(dono||(h&&!ch))&&j.uid!==uid?menuBtn('',`data-jm="${esc(j.id)}"`):''}</span></div>
     <span class="mu sm">${esc(onde(j))} · entrou em ${esc(dt(j.entrou))} · ${fs.length?'Ficha: '+fs.map(f=>esc(f.nome)+' (nv '+esc(num(f.nivel,1))+')').join(', '):'sem ficha'}</span></div>`}).join('')}</div>`:`<div class="empty">Ninguém entrou ainda. Mande o código <b>${esc(S.mesa.codigo)}</b> ou o link de convite.</div>`}
   ${dono?'<p class="mu sm" style="margin-top:12px">Coanfitriões editam a mesa, árvores, fichas e locais e moderam o chat. Só você apaga a mesa e muda cargos.</p>':''}`;
   document.querySelectorAll('[data-jm]').forEach(b=>b.onclick=()=>{const j=S.jogadores.find(x=>x.id===b.dataset.jm);if(!j)return;const ch=co.includes(j.uid);
@@ -1114,7 +1150,7 @@ function tabJogadores(){
       ...(dono?[{t:ch?'Tirar cargo de coanfitrião':'Tornar coanfitrião',fn:async()=>{const n=ch?co.filter(x=>x!==j.uid):[...co,j.uid];if(await put('mesa',{...S.mesa,coHosts:n}))toast(ch?'Cargo removido.':(j.nick||'Jogador')+' agora é coanfitrião.')}}]:[]),
       {t:'Tirar da lista de jogadores',perigo:true,fn:async()=>{if(await ask('Tirar '+(j.nick||'este jogador')+' da lista? A ficha dele continua.','Remover'))del('jogadores',j.id)}},
       {t:'Expulsar da mesa (não entra mais)',perigo:true,fn:()=>expulsar(j)}])});
-  ligaPedidos();
+  ligaPedidos();document.querySelectorAll('[data-jp]').forEach(b=>b.onclick=()=>verPerfil(b.dataset.jp,b.dataset.jn));perfAtualiza();
 }
 
 /* ----- Fichas tab ----- */
@@ -1318,6 +1354,7 @@ function renderMsgs(){
   box.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(await ask('Apagar esta mensagem?','Apagar'))db.doc('mesas/'+chat.mid+'/locais/'+chat.lid+'/msgs/'+b.dataset.del).delete().catch(e=>toast(errMsg(e)))});
   box.querySelectorAll('img.mimg').forEach(i=>i.onclick=()=>sheet(`<img src="${esc(i.src)}" alt="" style="width:100%;border-radius:12px">`));
   box.querySelectorAll('.spo').forEach(s=>s.onclick=()=>s.classList.add('on'));
+  box.querySelectorAll('.av .pfa[data-pf]').forEach(a=>a.onclick=()=>{const m=chat.msgs.find(x=>x.uid===a.dataset.pf);verPerfil(a.dataset.pf,m&&m.nick)});perfAtualiza();
   if(perto||!chat.rolou){box.scrollTop=box.scrollHeight;chat.rolou=true}
 }
 function podeEscrever(lid){const l=localDoc(lid);return isHost()||(!banidoEm(lid)&&!mutadoEm(lid)&&!l.bloqueado)}
@@ -1396,8 +1433,10 @@ const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.googl
 const CCFG={mic:'',out:'',cam:'',eco:true,ruido:true,ganho:true,ptt:false,sons:true,qual:'720',espelho:true,mudoAoEntrar:false,vol:{},musVol:60,musMudo:false};
 const ccfg=()=>({...CCFG,...(LS.get('rpgf.call',{})||{})});
 const setCfg=o=>LS.set('rpgf.call',{...ccfg(),...o});
-const call={on:false,mid:null,stream:null,camT:null,telaT:null,pcs:{},els:{},vids:{},parts:[],todos:[],seen:{},unsubs:[],hb:null,lf:null,micOff:false,surdo:false,ptt:false,entrou:0,foco:null,_telas:new Set(),fala:{},an:{},ac:null,face:'user',eu:null};
-const micAtivo=()=>call.on&&!call.micOff&&!call.surdo&&!silenciado()&&(!ccfg().ptt||call.ptt);
+const call={on:false,mid:null,stream:null,camT:null,telaT:null,pcs:{},els:{},vids:{},parts:[],todos:[],seen:{},unsubs:[],hb:null,lf:null,micOff:false,surdo:false,ptt:false,entrou:0,foco:null,_telas:new Set(),tipo:null,base:null,cid:null,lob:{},fala:{},an:{},ac:null,face:'user',eu:null};
+const silC=(u=uid)=>call.on&&call.tipo==='dm'?false:silenciado(u);
+const viewBase=()=>S.view==='dm'&&S.dm?'conversas/'+S.dm:S.view==='mesa'&&S.mesa&&S.src==='cloud'?'mesas/'+S.mesa.id:null;
+const micAtivo=()=>call.on&&!call.micOff&&!call.surdo&&!silC()&&(!ccfg().ptt||call.ptt);
 const micC=()=>{const c=ccfg();return{echoCancellation:c.eco,noiseSuppression:c.ruido,autoGainControl:c.ganho,...(c.mic?{deviceId:{ideal:c.mic}}:{})}};
 const camC=()=>{const c=ccfg(),hd=c.qual!=='360';return{width:{ideal:hd?1280:640},height:{ideal:hd?720:360},frameRate:{ideal:24},...(c.cam?{deviceId:{ideal:c.cam}}:{facingMode:call.face})}};
 const hashH=s=>{let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))>>>0;return h%360};
@@ -1406,16 +1445,16 @@ function som(t){if(!ccfg().sons)return;try{const ac=actx(),n=ac.currentTime,o=ac
 function analisa(k,stream){try{const v=call.an[k];if(v)try{v.src.disconnect()}catch{}const ac=actx();const src=ac.createMediaStreamSource(stream),an=ac.createAnalyser();an.fftSize=512;src.connect(an);call.an[k]={src,an,buf:new Uint8Array(512)}}catch{}}
 function nivel(k){const a=call.an[k];if(!a)return 0;a.an.getByteTimeDomainData(a.buf);let s=0;for(const v of a.buf){const x=(v-128)/128;s+=x*x}return Math.sqrt(s/a.buf.length)}
 function loopFala(){clearInterval(call.lf);call.lf=setInterval(()=>{if(!call.on)return;const agora=Date.now();
-  for(const k of Object.keys(call.an)){const l=nivel(k);const pode=k===uid?micAtivo():!call.surdo&&!silenciado(k);if(pode&&l>.03)call.fala[k]=agora;
+  for(const k of Object.keys(call.an)){const l=nivel(k);const pode=k===uid?micAtivo():!call.surdo&&!silC(k);if(pode&&l>.03)call.fala[k]=agora;
     if(k===uid){const m=$('#cfMtr');if(m)m.style.width=Math.min(100,l*420)+'%'}
     const on=agora-num(call.fala[k])<300;document.querySelectorAll(`[data-fala="${CSS.escape(k)}"]`).forEach(e=>e.classList.toggle('fala',on))}},90)}
 function vid(k){let v=call.vids[k];if(!v){v=document.createElement('video');v.autoplay=true;v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');call.vids[k]=v}return v}
-function pub(){if(call.on&&call.eu)db.doc('mesas/'+call.mid+'/call/'+sid(uid)).set(call.eu()).catch(()=>{})}
+function pub(){if(call.on&&call.eu)db.doc(call.base+'/call/'+sid(uid)).set(call.eu()).catch(()=>{})}
 
-function onPresenca(q){
-  const antes=new Set(call.parts.map(p=>p.uid));
-  call.todos=q.docs.map(d=>d.data()).filter(p=>p&&Date.now()-num(p.visto)<75000).sort((a,b)=>num(a.entrou)-num(b.entrou));
-  if(call.on){call.parts=call.todos;
+const onPresencaDe=base=>q=>{
+  const lst=q.docs.map(d=>d.data()).filter(p=>p&&Date.now()-num(p.visto)<75000).sort((a,b)=>num(a.entrou)-num(b.entrou));
+  call.lob[base]=lst;
+  if(call.on&&call.base===base){const antes=new Set(call.parts.map(p=>p.uid));call.parts=lst;
     for(const p of call.parts){if(p.uid===uid)continue;
       if(call.seen[p.uid]!==undefined&&call.seen[p.uid]!==p.entrou)fechaPeer(p.uid);
       call.seen[p.uid]=p.entrou;if(!call.pcs[p.uid]&&uid<p.uid)ligar(p.uid)}
@@ -1424,25 +1463,33 @@ function onPresenca(q){
     if(Date.now()-call.entrou>3000){const ag=new Set(call.parts.map(p=>p.uid));if([...ag].some(u=>!antes.has(u)))som('in');else if([...antes].some(u=>!ag.has(u)))som('out')}
     if(call.foco&&!tilesCall().some(t=>t.k===call.foco))call.foco=null;
     if(!call.foco){const nt=call.parts.find(p=>p.uid!==uid&&p.tela&&!call._telas.has(p.uid));if(nt)call.foco=nt.uid+':t'}
-    call._telas=new Set(call.parts.filter(p=>p.tela).map(p=>p.uid))}
-  renderCall();renderMini()}
+    call._telas=new Set(call.parts.filter(p=>p.tela).map(p=>p.uid));
+    if(call.tipo==='dm'&&call.parts.some(p=>p.uid!==uid)){const c=SOC.convs.find(x=>x.id===call.cid);if(c&&c.chamada)db.doc(call.base).set({chamada:null},{merge:true}).catch(()=>{})}}
+  renderCall();renderMini()};
 
-async function entrarCall(){
-  if(!nuvem())return toast('A call só funciona em mesas na nuvem.');
-  if(banidoEm(MESA_LID))return toast('Você foi banido desta mesa.');
+async function entrarCall(dm){
+  dm=typeof dm==='string'?dm:null;
+  const alvo=dm?'conversas/'+dm:(S.mesa?'mesas/'+S.mesa.id:null);if(!alvo)return;
+  if(call.on){if(call.base===alvo)return;await sairCall()}
+  if(!dm){if(!nuvem())return toast('A call só funciona em mesas na nuvem.');if(banidoEm(MESA_LID))return toast('Você foi banido desta mesa.')}
   try{call.stream=await navigator.mediaDevices.getUserMedia({audio:micC(),video:false})}
   catch{return toast('Sem acesso ao microfone. Libere a permissão do app nas configurações do celular.')}
   actx();
-  call.on=true;call.mid=S.mesa.id;call.entrou=Date.now();call.micOff=!!ccfg().mudoAoEntrar;call.surdo=false;call.ptt=false;call.foco=null;call.parts=call.todos;
-  const base='mesas/'+call.mid;
+  call.tipo=dm?'dm':'mesa';call.base=alvo;call.cid=dm;
+  call.on=true;call.mid=dm?'dm:'+dm:S.mesa.id;call.entrou=Date.now();call.micOff=!!ccfg().mudoAoEntrar;call.surdo=false;call.ptt=false;call.foco=null;call.parts=call.lob[alvo]||[];
+  const base=alvo;
+  if(dm){call.unsubs.push(db.collection(base+'/call').onSnapshot(onPresencaDe(base),()=>{}));
+    const sozinho=!(call.lob[base]||[]).some(p=>p.uid!==uid);
+    db.doc(base).set({chamada:sozinho?{uid,nick:nick()||'Jogador',ts:Date.now()}:null},{merge:true}).catch(()=>{});
+    if(sozinho)db.collection(base+'/msgs').doc(rid(16)).set({uid,nick:nick()||'Jogador',ts:Date.now(),tipo:'chamada',txt:(nick()||'Alguém')+' começou uma chamada'}).catch(()=>{})}
   try{const old=await db.collection(base+'/sinais').where('to','==',uid).get();for(const d of old.docs)db.doc(base+'/sinais/'+d.id).delete().catch(()=>{})}catch{}
-  call.eu=()=>({uid,nick:nick()||'Jogador',entrou:call.entrou,visto:Date.now(),mic:!call.micOff&&!silenciado(),surdo:call.surdo,cam:!!call.camT,tela:!!call.telaT});
+  call.eu=()=>({uid,nick:nick()||'Jogador',entrou:call.entrou,visto:Date.now(),mic:!call.micOff&&!silC(),surdo:call.surdo,cam:!!call.camT,tela:!!call.telaT});
   await db.doc(base+'/call/'+sid(uid)).set(call.eu()).catch(()=>{});
   call.hb=setInterval(pub,20000);
   call.unsubs.push(db.collection(base+'/sinais').where('to','==',uid).onSnapshot(q=>{(q.docChanges?q.docChanges():[]).forEach(ch=>{if(ch.type==='added')sinalRTC(ch.doc)})},()=>{}));
-  analisa(uid,call.stream);loopFala();ligaTeclasCall();aplicaSil();som('in');renderCall();renderMini();syncRadio();toast('Você entrou na call.');
+  analisa(uid,call.stream);loopFala();ligaTeclasCall();aplicaSil();som('in');renderCall();renderMini();syncRadio();toast(dm?'Chamando…':'Você entrou na call.');
 }
-function envia(to,type,data){if(!call.on)return;db.doc('mesas/'+call.mid+'/sinais/'+rid(16)).set({from:uid,to,type,data:JSON.parse(JSON.stringify(data)),ts:Date.now()}).catch(()=>{})}
+function envia(to,type,data){if(!call.on)return;db.doc(call.base+'/sinais/'+rid(16)).set({from:uid,to,type,data:JSON.parse(JSON.stringify(data)),ts:Date.now()}).catch(()=>{})}
 function envTracks(pc){const tr=[call.stream&&call.stream.getAudioTracks()[0],call.camT,call.telaT];pc.getTransceivers().slice(0,3).forEach((x,i)=>{try{x.direction='sendrecv';x.sender.replaceTrack(tr[i]||null).catch(()=>{})}catch{}})}
 function pushT(i,t){for(const pc of Object.values(call.pcs)){const x=pc.getTransceivers()[i];if(x)x.sender.replaceTrack(t||null).catch(()=>{})}}
 function peer(id,ofertante){
@@ -1467,7 +1514,7 @@ async function sinalRTC(d){
     else if(s.type==='answer'){const pc=call.pcs[s.from];if(pc&&pc.signalingState==='have-local-offer'){await pc.setRemoteDescription(s.data);await fluiFila(pc)}}
     else if(s.type==='ice'){const pc=call.pcs[s.from];if(pc){if(pc.remoteDescription)await pc.addIceCandidate(s.data).catch(()=>{});else pc._q.push(s.data)}}
   }catch{}
-  db.doc('mesas/'+call.mid+'/sinais/'+d.id).delete().catch(()=>{});
+  db.doc(call.base+'/sinais/'+d.id).delete().catch(()=>{});
 }
 function fechaPeer(id){const pc=call.pcs[id];if(pc){try{pc.close()}catch{}delete call.pcs[id]}const a=call.els[id];if(a){a.srcObject=null;a.remove();delete call.els[id]}
   for(const k of ['c','t']){const v=call.vids[id+':'+k];if(v){v.srcObject=null;v.remove();delete call.vids[id+':'+k]}}
@@ -1480,14 +1527,17 @@ async function sairCall(expulso){
   call.stream=null;call.camT=null;call.telaT=null;call.surdo=false;call.foco=null;
   for(const v of Object.values(call.vids)){v.srcObject=null;v.remove()}call.vids={};
   for(const a of Object.values(call.an))try{a.src.disconnect()}catch{}call.an={};
-  db.doc('mesas/'+call.mid+'/call/'+sid(uid)).delete().catch(()=>{});
-  call.parts=[];renderCall();renderMini();if(expulso)toast('Você foi tirado da call.');
+  db.doc(call.base+'/call/'+sid(uid)).delete().catch(()=>{});
+  if(call.tipo==='dm'){if(!call.parts.some(p=>p.uid!==uid))db.doc(call.base).set({chamada:null},{merge:true}).catch(()=>{});
+    if(S.view==='dm'&&call.cid===S.dm&&DM.cid===S.dm&&!DM.unsubC)DM.unsubC=db.collection(call.base+'/call').onSnapshot(onPresencaDe(call.base),()=>{})}
+  call.parts=[];call.tipo=null;call.cid=null;const b0=call.base;call.base=null;if(b0&&call.lob[b0])call.lob[b0]=call.lob[b0].filter(p=>p.uid!==uid);
+  renderCall();renderMini();if(expulso)toast('Você foi tirado da call.');
 }
 function aplicaSil(){
   if(!call.on)return;
   const on=micAtivo(),c=ccfg();if(call.stream)call.stream.getAudioTracks().forEach(t=>t.enabled=on);
-  for(const [id,a] of Object.entries(call.els)){a.muted=call.surdo||silenciado(id);a.volume=Math.max(0,Math.min(1,num((c.vol||{})[id],100)/100))}
-  if(banidoEm(MESA_LID))sairCall(true);
+  for(const [id,a] of Object.entries(call.els)){a.muted=call.surdo||silC(id);a.volume=Math.max(0,Math.min(1,num((c.vol||{})[id],100)/100))}
+  if(call.tipo==='mesa'&&banidoEm(MESA_LID))sairCall(true);
 }
 function micToggle(){if(!call.on)return;call.micOff=!call.micOff;if(!call.micOff&&call.surdo)call.surdo=false;som(call.micOff?'off':'on');aplicaSil();pub();renderCall();renderMini()}
 function surdoToggle(){if(!call.on)return;call.surdo=!call.surdo;som(call.surdo?'surdo':'on');aplicaSil();aplicaVolRadio(1);pub();renderCall();renderMini()}
@@ -1533,11 +1583,11 @@ function ligaTeclasCall(){if(teclasCall)return;teclasCall=true;
 /* ---- interface da call ---- */
 function tilesCall(){const t=[];for(const p of(call.on?call.parts:[])){t.push({k:p.uid+':c',p,tipo:'c'});if(p.uid===uid?call.telaT:p.tela)t.push({k:p.uid+':t',p,tipo:'t'})}return t}
 function estadoPeer(id){const pc=call.pcs[id];return id===uid?'ok':pc?({connected:'ok',connecting:'lig',new:'lig',disconnected:'mal',failed:'mal'}[pc.connectionState]||'lig'):'lig'}
-function fotoDe(u){const f=S.fichas.find(f=>f.ownerId===u&&okImg(f.foto));return f?f.foto:null}
+function fotoDe(u){const f=call.tipo!=='dm'&&S.fichas.find(f=>f.ownerId===u&&okImg(f.foto));if(f)return f.foto;const p=perfil(u);return p&&okImg(p.foto)?p.foto:null}
 function tileCall(x){
   const p=x.p,eu=p.uid===uid,c=ccfg();
   const temV=!!call.vids[x.k]&&(x.tipo==='t'?(eu?!!call.telaT:!!p.tela):(eu?!!call.camT:!!p.cam));
-  const sil=silenciado(p.uid),est=estadoPeer(p.uid),fo=fotoDe(p.uid);
+  const sil=silC(p.uid),est=estadoPeer(p.uid),fo=fotoDe(p.uid);
   const st=p.surdo?ic('foneoff','ti r'):(!p.mic||sil)?ic('micoff','ti r'):'';
   return`<div class="vt${temV?' tv':''}${x.tipo==='t'?' tl':''}${call.foco===x.k?' fo':''}" data-k="${esc(x.k)}" ${x.tipo==='c'?`data-fala="${esc(p.uid)}"`:''} style="--h:${hashH(p.uid)}" tabindex="0" role="button" aria-label="${esc(p.nick)}${x.tipo==='t'?' compartilhando a tela':''}">
     <i class="vco a"></i><i class="vco b"></i>
@@ -1556,10 +1606,13 @@ function barraCall(){const c=ccfg();return`${c.ptt?`<button class="cptt" id="cPt
   </div>`}
 function renderCall(){
   const box=$('#callBox');if(!box)return;
+  const vb=viewBase(),dmv=!!(vb&&vb.startsWith('conversas/')),ativo=call.on&&call.base===vb;
   let html;
-  if(!call.on){const ps=call.todos;
+  if(!ativo){const ps=(call.lob[vb]||[]).filter(p=>p.uid!==uid||!call.on);
+    if(dmv&&!ps.length){box.hidden=true;box._sig=null;return}
     html=`<div class="cstage lob"><i class="vco a"></i><i class="vco b"></i>
-      <div class="lobi">${ic('mesa')}</div><h3>Call da mesa</h3>
+      <div class="lobi">${ic(dmv?'tel':'mesa')}</div><h3>${dmv?'Chamada em andamento':'Call da mesa'}</h3>
+      ${call.on?`<p class="sm lrd">${ic('fone')} Você está em outra chamada. Entrar aqui sai da outra.</p>`:''}
       <p class="mu sm">${ps.length?`${ps.length} ${ps.length>1?'pessoas conversando':'pessoa conversando'} agora`:'Ninguém na call ainda. Seja o primeiro.'}</p>
       ${ps.length?`<div class="lavs">${ps.slice(0,8).map(p=>{const fo=fotoDe(p.uid);return`<span class="lav" style="--h:${hashH(p.uid)}" title="${esc(p.nick)}">${fo?`<img src="${esc(fo)}" alt="">`:esc(sigla(p.nick||'?'))}${p.mic?'':ic('micoff','ti r')}</span>`}).join('')}${ps.length>8?`<span class="lav mais">+${ps.length-8}</span>`:''}</div>`:''}
       <div class="row" style="justify-content:center;gap:8px;margin-top:6px"><button class="btn p" id="cIn">${ic('fone')} Entrar na call</button><button class="btn g" id="cCfg" aria-label="Configurações de voz e vídeo">${ic('engrenagem')}</button></div>
@@ -1567,14 +1620,14 @@ function renderCall(){
       <label class="ck lck"><input type="checkbox" id="cMudo" ${ccfg().mudoAoEntrar?'checked':''}> Entrar com o microfone desligado</label></div>`}
   else{const ts=tilesCall(),fo=ts.find(t=>t.k===call.foco);
     html=`<div class="chd"><span class="cdot"></span><b>Voz conectada</b><span class="mu sm">${ts.filter(t=>t.tipo==='c').length} na call</span><button class="cb sm cfgb" id="cCfg" title="Configurações de voz e vídeo" aria-label="Configurações de voz e vídeo">${ic('engrenagem')}</button></div>
-    ${radioHTML()}
+    ${call.tipo==='mesa'?radioHTML():''}
     ${fo?`<div class="cstage foco"><div class="cbig">${tileCall(fo)}</div><div class="cstrip">${ts.filter(t=>t!==fo).map(tileCall).join('')}</div></div>`
       :`<div class="cstage" data-n="${Math.min(ts.length,5)}">${ts.map(tileCall).join('')}</div>`}
     ${barraCall()}`}
-  if(box._sig===html)return;box._sig=html;box.innerHTML=html;box.classList.add('callc');
+  box.hidden=false;if(box._sig===html)return;box._sig=html;box.innerHTML=html;box.classList.add('callc');
   box.querySelectorAll('[data-v]').forEach(s=>{const v=call.vids[s.dataset.v];if(v){s.appendChild(v);v.play().catch(()=>{})}});
   const on=(i,f)=>{const e=box.querySelector('#'+i);if(e)e.onclick=f};
-  on('cIn',entrarCall);on('cOut',()=>sairCall());on('cMic',micToggle);on('cSurdo',surdoToggle);on('cCam',camToggle);on('cTela',telaToggle);on('cCfg',cfgCall);
+  on('cIn',()=>entrarCall(dmv?S.dm:null));on('cOut',()=>sairCall());on('cMic',micToggle);on('cSurdo',surdoToggle);on('cCam',camToggle);on('cTela',telaToggle);on('cCfg',cfgCall);
   on('cMicD',e=>menuDisp(e.currentTarget,'mic'));on('cOutD',e=>menuDisp(e.currentTarget,'out'));on('cCamD',e=>menuDisp(e.currentTarget,'cam'));
   const md=box.querySelector('#cMudo');if(md)md.onchange=()=>setCfg({mudoAoEntrar:md.checked});
   const pt=box.querySelector('#cPtt');if(pt){const dn=e=>{e.preventDefault();call.ptt=true;pt.classList.add('on');aplicaSil()},up=()=>{call.ptt=false;pt.classList.remove('on');aplicaSil()};pt.onpointerdown=dn;pt.onpointerup=up;pt.onpointerleave=up;pt.onpointercancel=up;pt.oncontextmenu=e=>e.preventDefault()}
@@ -1584,12 +1637,13 @@ function renderCall(){
   ligaRadio(box);
 }
 function renderMini(){
-  let m=$('#callMini');const ver=call.on&&S.view==='mesa'&&S.mesa&&S.mesa.id===call.mid&&!(S.tab==='mesa'&&!S.localAberto);
+  let m=$('#callMini');const vendo=call.tipo==='dm'?(S.view==='dm'&&S.dm===call.cid):(S.view==='mesa'&&S.tab==='mesa'&&!S.localAberto);
+  const ver=call.on&&!vendo&&(call.tipo==='dm'||(S.view==='mesa'&&S.mesa&&S.mesa.id===call.mid));
   if(!ver){if(m)m.remove();return}
   if(!m){m=document.createElement('div');m.id='callMini';m.setAttribute('role','region');m.setAttribute('aria-label','Call em andamento');document.body.appendChild(m)}
   const n=call.parts.length;
-  m.innerHTML=`<button class="cmi" id="cmGo"><span class="cdot"></span><span><b>Voz conectada</b><small>${n} na call · toque para abrir</small></span></button><button class="cb sm${call.micOff?' off':''}" id="cmMic" aria-label="Microfone">${ic(call.micOff?'micoff':'mic')}</button><button class="cb sm${call.surdo?' off':''}" id="cmSur" aria-label="Fone">${ic(call.surdo?'foneoff':'fone')}</button><button class="cb sm end" id="cmOut" aria-label="Sair da call">${ic('desligar')}</button>`;
-  m.querySelector('#cmGo').onclick=()=>{S.localAberto=null;irTab('mesa')};m.querySelector('#cmMic').onclick=micToggle;m.querySelector('#cmSur').onclick=surdoToggle;m.querySelector('#cmOut').onclick=()=>sairCall();
+  m.innerHTML=`<button class="cmi" id="cmGo"><span class="cdot"></span><span><b>${call.tipo==='dm'?'Em chamada':'Voz conectada'}</b><small>${call.tipo==='dm'?esc(nomeDe(String(call.cid).split('__').find(x=>x!==uid))):n+' na call'} · toque para abrir</small></span></button><button class="cb sm${call.micOff?' off':''}" id="cmMic" aria-label="Microfone">${ic(call.micOff?'micoff':'mic')}</button><button class="cb sm${call.surdo?' off':''}" id="cmSur" aria-label="Fone">${ic(call.surdo?'foneoff':'fone')}</button><button class="cb sm end" id="cmOut" aria-label="Sair da call">${ic('desligar')}</button>`;
+  m.querySelector('#cmGo').onclick=()=>{if(call.tipo==='dm'){const o=String(call.cid).split('__').find(x=>x!==uid);abrirDM(o)}else{S.localAberto=null;irTab('mesa')}};m.querySelector('#cmMic').onclick=micToggle;m.querySelector('#cmSur').onclick=surdoToggle;m.querySelector('#cmOut').onclick=()=>sairCall();
 }
 function fechaPop(){const p=$('#cpop');if(p){p.remove();document.removeEventListener('pointerdown',fechaPopFora,true)}}
 function fechaPopFora(e){const p=$('#cpop');if(p&&!p.contains(e.target)&&!e.target.closest('.ch,[data-pm]'))fechaPop()}
@@ -1628,10 +1682,12 @@ function menuPessoa(anc,u){
   const p=popCall(anc,`<b class="ptit">${esc(p0.nick)}</b>
     <label class="pvol">${ic('vol')}<input type="range" min="0" max="100" step="5" value="${v}" id="pVol" aria-label="Volume de ${esc(p0.nick)}"><output>${v}%</output></label>
     <p class="mu sm" style="margin:0">Volume só para você.</p>
-    ${h?`<hr class="psep"><button class="pit" id="pSil">${silenciado(u)?'Liberar voz':'Silenciar para todos'}</button><button class="pit dz" id="pKick">Tirar da call</button>`:''}`);p.dataset.k='p'+u;
+    <hr class="psep"><button class="pit" id="pPf">${ic('jogadores')} Ver perfil</button>${call.tipo!=='dm'?`<button class="pit" id="pDm">${ic('chat')} Mandar mensagem</button>`:''}
+    ${h?`<hr class="psep"><button class="pit" id="pSil">${silC(u)?'Liberar voz':'Silenciar para todos'}</button><button class="pit dz" id="pKick">Tirar da call</button>`:''}`);p.dataset.k='p'+u;
   const r=p.querySelector('#pVol');r.oninput=()=>{const vol={...(ccfg().vol||{}),[u]:num(r.value)};setCfg({vol});r.nextElementSibling.textContent=r.value+'%';aplicaSil()};
+  const pf=p.querySelector('#pPf');if(pf)pf.onclick=()=>{fechaPop();verPerfil(u,p0.nick)};const pd=p.querySelector('#pDm');if(pd)pd.onclick=()=>{fechaPop();abrirDM(u,p0.nick)};
   const s=p.querySelector('#pSil');if(s)s.onclick=()=>{const l=localDoc(MESA_LID),st=new Set(l.silenciados||[]);st.has(u)?st.delete(u):st.add(u);salvaLocal(MESA_LID,{silenciados:[...st]});fechaPop()};
-  const k=p.querySelector('#pKick');if(k)k.onclick=()=>{db.doc('mesas/'+call.mid+'/call/'+sid(u)).delete().catch(e=>toast(errMsg(e)));fechaPop()};
+  const k=p.querySelector('#pKick');if(k)k.onclick=()=>{db.doc(call.base+'/call/'+sid(u)).delete().catch(e=>toast(errMsg(e)));fechaPop()};
 }
 async function cfgCall(){
   const c=ccfg(),[mi,ou,ca]=await Promise.all(['audioinput','audiooutput','videoinput'].map(dispositivos));
@@ -1716,7 +1772,7 @@ addEventListener('message',e=>{
 async function salvaRadio(r){if(!S.mesa)return false;const g={...S.mesa};if(r)g.radio=r;else delete g.radio;return put('mesa',g)}
 function fimRadio(){
   const r=S.mesa&&S.mesa.radio;if(!r||R.fim===r.url+'|'+r.ini)return;
-  const souDj=r.dj===uid||(isHost()&&!call.todos.some(p=>p.uid===r.dj));if(!souDj)return;
+  const souDj=r.dj===uid||(isHost()&&!call.parts.some(p=>p.uid===r.dj));if(!souDj)return;
   R.fim=r.url+'|'+r.ini;proximaRadio(r);
 }
 function proximaRadio(r){const f=(r&&r.fila)||[];if(f.length){const[n,...rest]=f;return salvaRadio({url:n.url,por:n.por,ini:Date.now(),dj:uid,fila:rest})}return salvaRadio(null)}
@@ -2030,16 +2086,20 @@ function renderLogin(){
 $('#cloudSt').onclick=()=>{
   if(!me){if(api){S.view='login';render()}return}
   sheet(`<h2>Sua conta</h2><p class="mu sm">${esc(me.email||'')}</p>
+  ${pickHTML('Foto do perfil',SOC.eu&&SOC.eu.foto,false)}
   <label for="ckN">Nome de jogador</label><input id="ckN" maxlength="30" value="${esc(nick())}">
+  <label for="ckB">Sobre você <span class="mu sm">(aparece no seu perfil)</span></label><textarea id="ckB" maxlength="200" placeholder="Ex.: Mestre de terror, jogo nas sextas à noite">${esc((SOC.eu&&SOC.eu.bio)||'')}</textarea>
+  <button class="btn g" id="ckSo" style="margin-top:10px">${ic('chat')} Conversas e amigos</button>
   <label>Aparência</label><div class="chips" id="ckT">${[['dark','Taverna (escuro)'],['light','Pergaminho (claro)'],['auto','Do sistema']].map(([v,t])=>`<button class="chip" data-tm="${v}" aria-pressed="${(document.documentElement.dataset.theme||'auto')===v}">${t}</button>`).join('')}</div>
   <label>Notificações</label><label class="ck"><input type="checkbox" id="ckNt" ${LS.get('rpgf.notif',false)?'checked':''}> Avisar novas mensagens e XP enquanto o app estiver aberto ou em segundo plano</label>
   <button class="btn g" id="ckAg" style="margin-top:14px">${ic('agente')} Dúvidas? Fale com o Grimório Agent</button>
   <div class="acts"><button class="btn d" id="ckS">Sair</button><button class="btn p" id="ckOk">Salvar</button></div>`);
-  $('#ckAg').onclick=abrirAgente;
+  $('#ckAg').onclick=abrirAgente;$('#ckSo').onclick=()=>abrirSocial();const ckF=pickBind(SOC.eu&&SOC.eu.foto,320,true);
   $('#ckNt').onchange=async e=>{if(e.target.checked){const ok=await pedeNotif();if(!ok){e.target.checked=false;return toast('O celular não deixou mostrar notificações. Libere nas configurações do app.')}LS.set('rpgf.notif',true);toast('Notificações ligadas.')}else LS.set('rpgf.notif',false)};
   $('#ckT').querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{const v=b.dataset.tm;if(v!=='auto')document.documentElement.dataset.theme=v;else delete document.documentElement.dataset.theme;LS.set('rpgf.tema',v);$('#ckT').querySelectorAll('[data-tm]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-  $('#ckOk').onclick=()=>{const n=$('#ckN').value.trim();if(!n)return toast('Coloque um nome.');LS.set('rpgf.nick',n);salvaJoined();if(S.view==='mesa')anunciar();closeSheet();render()};
-  $('#ckS').onclick=async()=>{closeSheet();stopSubs();LS.set('rpgf.joined',[]);await api.sair()};
+  $('#ckOk').onclick=async()=>{const n=$('#ckN').value.trim();if(!n)return toast('Coloque um nome.');LS.set('rpgf.nick',n);salvaJoined();if(S.view==='mesa')anunciar();
+    $('#ckOk').disabled=true;const f=ckF();const ok=await salvaPerfil({foto:f||null,bio:$('#ckB').value.trim().slice(0,200)});const b=$('#ckOk');if(b)b.disabled=false;if(!ok)return;closeSheet();render();toast('Perfil salvo.')};
+  $('#ckS').onclick=async()=>{closeSheet();stopSubs();paraSocial();if(call.on)sairCall();LS.set('rpgf.joined',[]);await api.sair()};
 };
 
 /* ================= utilidades novas ================= */
@@ -2074,7 +2134,7 @@ function comoAv(){const c=comoAtual();return c?avHTML(c.nome,c.foto,c.imgId):`<s
 function persona(x){
   if(x.npc){const n=(S.mesa.npcs||[]).find(y=>y.id===x.npc);return{tipo:'npc',nome:n?n.nome:'NPC',sub:'NPC',av:n?avHTML(n.nome,null,n.imgId):'?'}}
   if(x.fid){const f=S.fichas.find(y=>y.id===x.fid);if(f)return{tipo:'pers',nome:f.nome,sub:x.nick||'',av:avHTML(f.nome,f.foto)}}
-  return{tipo:'',nome:x.nick||'Jogador',sub:'',av:esc(sigla(x.nick))};
+  const pf=perfil(x.uid);return{tipo:'',nome:x.nick||'Jogador',sub:'',av:`<span class="pfa" data-pf="${esc(x.uid||'')}">${pf&&okImg(pf.foto)?`<img src="${esc(pf.foto)}" alt="">`:esc(sigla(x.nick))}</span>`};
 }
 function escolheComo(lid){
   const c=LS.get(comoKey(),null),fs=isHost()?S.fichas.filter(f=>f.ownerId===uid||!f.ownerId):minhasFichas(),ns=isHost()?(S.mesa.npcs||[]):[];
@@ -2479,6 +2539,8 @@ Nunca peça nem aceite senhas. Você não consegue mexer no app nem ver os dados
 
 COMO O APP É ORGANIZADO
 - Conta: entra com e-mail e senha. Botão com o nome no canto superior direito abre **Sua conta**: nome de jogador, **Aparência** (Taverna escuro / Pergaminho claro / Do sistema), **Notificações** (avisos de mensagens e XP com o app aberto ou em segundo plano) e **Sair**.
+- **Perfil**: em **Sua conta** (botão com seu nome no topo) dá para pôr **Foto do perfil**, nome e **Sobre você**. A foto aparece no topo, no chat, na call e para os outros.
+- **Conversas e amigos** (ícone de balão no topo, com número de não lidas; também em Sua conta): mensagens privadas com qualquer jogador, mesmo fora da mesma campanha. Para começar: na aba **Jogadores** de uma mesa (ou tocando na foto de alguém no chat, ou nos ⋯ da pessoa na call) abre o perfil com **Mandar mensagem**, **Ligar** e **Adicionar amigo**. Na conversa dá para mandar texto com formatação, **foto** (botão de imagem), **vídeo/GIF por link** e fazer **chamada de voz** (telefone) ou **de vídeo** (câmera), com os mesmos botões da call. Quem recebe vê um aviso "está te chamando" para **Atender** ou **Recusar**. Aba **Amigos**: aceitar/recusar pedidos, lista de amigos e adicionar pelo **ID de amigo** (dá para copiar o seu).
 - Tela inicial: **Criar RPG**, **Entrar com código**, **Mesas online** e as abas "Minhas mesas" / "Mesas online".
 - **Mesas online**: lista de mesas abertas para conhecer gente nova. Cada cartão mostra mestre, tipo de campanha, quantas pessoas estão online, vagas (ex.: 3 / 5) ou "Sem limite" e se é **Entrada livre** (botão **Entrar**) ou **Pedir para entrar** (manda um pedido com mensagem opcional; o mestre aceita ou recusa e você é avisado; dá para cancelar o pedido). Tem busca e filtros (Todas, Entrada livre, Com vagas). Para abrir sua mesa online: ao **Criar RPG** escolha **Tipo de mesa: Online**, ou dentro da mesa vá em **Início** > **Abrir online** / **Mesa online**. Lá escolhe a entrada (livre ou pedido) e se vai ter limite de jogadores (não = ilimitado; sim = escolhe quantos, sem contar o mestre). Os pedidos aparecem em **Início** e em **Jogadores** com **Aceitar** / **Recusar**. Na aba **Jogadores** o mestre também pode **Expulsar da mesa** (a pessoa não entra mais). Jogadores podem **Sair da mesa** no fim da aba **Início**.
 - Funciona no APK Android e no site https://yyooziin-droid.github.io/grimorio-app/ com a mesma conta e os mesmos dados.
@@ -2817,17 +2879,226 @@ async function sairDaMesa(){
   LS.set('rpgf.joined',LS.get('rpgf.joined',[]).filter(x=>x!==id));salvaJoined();goHome();toast('Você saiu da mesa.');
 }
 
+/* ---------- perfil, amigos e conversas privadas ---------- */
+const PERFIS={},perfPend=new Set();
+function perfil(u){
+  if(!u)return null;if(u===uid&&SOC.eu)return SOC.eu;if(PERFIS[u]!==undefined)return PERFIS[u];
+  if(db&&!perfPend.has(u)){perfPend.add(u);db.doc('perfis/'+sid(u)).get().then(s=>{PERFIS[u]=s.exists?s.data():null;perfPend.delete(u);perfAtualiza()}).catch(()=>{PERFIS[u]=null;perfPend.delete(u)})}
+  return null;
+}
+let perfT;function perfAtualiza(){clearTimeout(perfT);perfT=setTimeout(()=>document.querySelectorAll('[data-pf]').forEach(e=>{const p=perfil(e.dataset.pf);if(p&&okImg(p.foto)&&!e.querySelector('img'))e.innerHTML=`<img src="${esc(p.foto)}" alt="">`}),60)}
+function avU(u,nome,cls=''){const p=perfil(u);return`<span class="pav ${cls}" data-pf="${esc(u||'')}" style="--h:${hashH(u||nome||'?')}">${p&&okImg(p.foto)?`<img src="${esc(p.foto)}" alt="">`:esc(sigla(nome||'?'))}</span>`}
+const nomeDe=(u,alt)=>{const p=perfil(u);return(p&&p.nick)||alt||'Jogador'};
+const SOC={eu:null,convs:[],amz:[],unsubs:[],vistos:{},toque:null,recus:{},iniciado:false};
+const cidDe=(a,b)=>[a,b].sort().join('__');
+const outroDe=c=>(c.membros||String(c.id||'').split('__')).find(x=>x!==uid)||uid;
+const naoLida=c=>c.ultima&&c.ultima.uid!==uid&&num(c.ultima.ts)>num((c.lido||{})[uid]);
+const amizadeCom=u=>SOC.amz.find(a=>(a.membros||[]).includes(u));
+const pedidosAmz=()=>SOC.amz.filter(a=>a.status==='pendente'&&a.para===uid);
+const totalSoc=()=>SOC.convs.filter(naoLida).length+pedidosAmz().length;
+async function salvaPerfil(extra){
+  if(!db||!me)return;const p={...(SOC.eu||{}),uid,nick:nick()||'Jogador',ts:Date.now(),...(extra||{})};
+  if(!okImg(p.foto))delete p.foto;
+  try{await db.doc('perfis/'+sid(uid)).set(p);SOC.eu=p;PERFIS[uid]=p;return true}catch(e){toast(errMsg(e));return false}
+}
+async function iniciaSocial(){
+  paraSocial();if(!db||!me)return;SOC.iniciado=true;
+  try{const s=await db.doc('perfis/'+sid(uid)).get();SOC.eu=s.exists?s.data():null}catch{}
+  if(!SOC.eu||SOC.eu.nick!==(nick()||'Jogador'))salvaPerfil();
+  let pri=true;
+  SOC.unsubs.push(db.collection('conversas').where('membros','array-contains',uid).onSnapshot(q=>{
+    SOC.convs=q.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>num(b.ts)-num(a.ts));
+    for(const c of SOC.convs){const u=c.ultima;const vendo=S.view==='dm'&&S.dm===c.id&&!document.hidden;
+      if(!pri&&u&&u.uid!==uid&&num(u.ts)>num(SOC.vistos[c.id])&&!vendo){const n=nomeDe(outroDe(c),(c.nomes||{})[u.uid]);toast(`💬 ${n}: ${u.txt}`);notificar(n,u.txt)}
+      if(u)SOC.vistos[c.id]=Math.max(num(SOC.vistos[c.id]),num(u.ts));
+      checaToque(c)}
+    pri=false;socAtualiza()},()=>{}));
+  SOC.unsubs.push(db.collection('amizades').where('membros','array-contains',uid).onSnapshot(q=>{
+    const antes=new Set(pedidosAmz().map(a=>a.id));SOC.amz=q.docs.map(d=>({...d.data(),id:d.id}));
+    const nv=pedidosAmz().filter(a=>!antes.has(a.id));if(SOC.amzOk&&nv.length){toast(`${(nv[0].nomes||{})[nv[0].de]||'Alguém'} quer ser seu amigo.`);notificar('Pedido de amizade',(nv[0].nomes||{})[nv[0].de]||'')}
+    SOC.amzOk=true;socAtualiza()},()=>{}));
+}
+function paraSocial(){SOC.unsubs.forEach(u=>{try{u()}catch{}});SOC.unsubs=[];SOC.convs=[];SOC.amz=[];SOC.amzOk=false;paraToque()}
+function socAtualiza(){
+  const b=$('#dmBtn');if(b){b.hidden=!me||S.view==='login'||S.view==='boot';const n=totalSoc();const i=b.querySelector('i');i.textContent=n>9?'9+':n||'';i.hidden=!n}
+  if(S.view==='social')renderSocial();else if(S.view==='dm')renderDM();
+}
+/* --- navegação --- */
+function saiDaMesaPara(){if(S.view==='mesa'&&S.mesa){S.voltaMesa={...S.mesa,_src:S.src,_joined:S.mesa.hostId!==uid};stopSubs();fecharChat();if(call.on&&call.tipo!=='dm')sairCall();S.mesa=null;S.localAberto=null}S.src=null}
+function abrirSocial(tab){if(!me)return;saiDaMesaPara();fechaDM();S.view='social';if(tab)S.socTab=tab;closeSheet();render(true);scrollTo(0,0)}
+function voltarSocial(){fechaDM();if(S.voltaMesa){const m=S.voltaMesa;S.voltaMesa=null;S.view='mesa';return openMesa(m)}goHome()}
+async function abrirDM(outro,nome){
+  if(!me||!db)return toast('Entre na sua conta para conversar.');if(!outro||outro===uid)return;
+  const cid=cidDe(uid,outro);closeSheet();
+  if(!SOC.convs.some(c=>c.id===cid)){try{const s=await db.doc('conversas/'+cid).get();if(!s.exists){const mb=[uid,outro].sort();await db.doc('conversas/'+cid).set({membros:mb,nomes:{[uid]:nick()||'Jogador',[outro]:nome||nomeDe(outro)},ts:Date.now(),criado:Date.now()})}}catch(e){return toast('Não deu para abrir a conversa agora.')}}
+  saiDaMesaPara();fechaDM();S.view='dm';S.dm=cid;S.dmNome=nome||nomeDe(outro);render(true);scrollTo(0,0);
+}
+/* --- tela de conversas e amigos --- */
+function renderSocial(){
+  if(!$('#socW')){
+    app.innerHTML=`<section class="mhead"><div class="wrap"><div class="mtop"><button class="bkh" id="sBk">${ic('volta')}<span>${S.voltaMesa?esc(S.voltaMesa.nome):'Mesas'}</span></button></div>
+    <div class="mtit">${avU(uid,nick(),'xl')}<div><h1>Conversas</h1><span class="msub">Mensagens privadas e amigos, fora das campanhas</span></div></div></div></section>
+    <section class="sec"><div class="wrap" id="socW"><div class="htabs" role="tablist"><button role="tab" data-st="conv">${ic('chat')} Conversas <i class="hb" id="sbC"></i></button><button role="tab" data-st="amg">${ic('jogadores')} Amigos <i class="hb" id="sbA"></i></button></div><div id="socL"></div></div></section>`;
+    $('#sBk').onclick=voltarSocial;app.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{S.socTab=b.dataset.st;renderSocial()});
+  }
+  const t=S.socTab==='amg'?'amg':'conv';
+  app.querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-selected',b.dataset.st===t));
+  const nc=SOC.convs.filter(naoLida).length,na=pedidosAmz().length;$('#sbC').textContent=nc||'';$('#sbC').hidden=!nc;$('#sbA').textContent=na||'';$('#sbA').hidden=!na;
+  const L=$('#socL');const foco=document.activeElement&&L.contains(document.activeElement);if(foco)return;
+  if(t==='conv'){
+    const cs=SOC.convs.filter(c=>c.ultima||c.id===S.dm);
+    L.innerHTML=cs.length?`<div class="dml">${cs.map(c=>{const o=outroDe(c),n=nomeDe(o,(c.nomes||{})[o]),u=c.ultima||{};return`<button class="dmi${naoLida(c)?' nl':''}" data-dc="${esc(o)}" data-dn="${esc(n)}">${avU(o,n)}<span class="dmt"><b>${esc(n)}</b><span class="mu sm">${u.uid===uid?'Você: ':''}${esc(u.txt||'Conversa nova')}</span></span><span class="dmh2"><small class="mu">${u.ts?esc(quando(u.ts)):''}</small>${naoLida(c)?'<i class="dmdot"></i>':''}${c.chamada&&Date.now()-num(c.chamada.ts)<45000?ic('tel','ics ok'):''}</span></button>`}).join('')}</div>`
+      :`<div class="empty">${ic('chat','big')}<b>Nenhuma conversa ainda</b><span>Toque num jogador (aba Jogadores de uma mesa, ou um amigo) e escolha <b>Mandar mensagem</b>.</span></div>`;
+  }else{
+    const rec=pedidosAmz(),env=SOC.amz.filter(a=>a.status==='pendente'&&a.de===uid),am=SOC.amz.filter(a=>a.status==='aceito');
+    const linha=(a,bts)=>{const o=(a.membros||[]).find(x=>x!==uid),n=nomeDe(o,(a.nomes||{})[o]);return`<div class="ami">${avU(o,n)}<button class="amn" data-vp="${esc(o)}" data-vn="${esc(n)}"><b>${esc(n)}</b></button><span class="row" style="gap:6px;flex-wrap:nowrap">${bts(a,o,n)}</span></div>`};
+    L.innerHTML=`${rec.length?`<div class="card amc"><h3>${ic('sino','ics')} Pedidos de amizade <span class="tag a">${rec.length}</span></h3>${rec.map(a=>linha(a,(a)=>`<button class="btn g sm2" data-ar="${esc(a.id)}">Recusar</button><button class="btn p sm2" data-aa="${esc(a.id)}">Aceitar</button>`)).join('')}</div>`:''}
+    <div class="card amc"><h3>Amigos <span class="mu sm">${am.length}</span></h3>${am.length?am.map(a=>linha(a,(a,o,n)=>`<button class="btn p sm2" data-dc="${esc(o)}" data-dn="${esc(n)}">${ic('chat','ics')} Mensagem</button>`)).join(''):'<p class="mu sm">Você ainda não tem amigos aqui. Toque num jogador da sua mesa e escolha <b>Adicionar amigo</b>, ou use o ID abaixo.</p>'}</div>
+    ${env.length?`<div class="card amc"><h3>Pedidos enviados</h3>${env.map(a=>linha(a,(a)=>`<button class="btn g sm2" data-ax="${esc(a.id)}">Cancelar</button>`)).join('')}</div>`:''}
+    <div class="card amc"><h3>Adicionar pelo ID</h3><p class="mu sm" style="margin-top:0">Seu ID de amigo: <code class="myid">${esc(uid)}</code> <button class="btn g sm2" id="cpId">Copiar</button></p>
+    <div class="row" style="gap:8px;flex-wrap:nowrap"><input id="addId" placeholder="Cole o ID de um amigo" autocomplete="off"><button class="btn p" id="addOk">Adicionar</button></div></div>`;
+    const cp=$('#cpId');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(uid);toast('ID copiado.')}catch{toast('Copie à mão: '+uid)}};
+    $('#addOk').onclick=async()=>{const id=$('#addId').value.trim();if(!id)return;if(id===uid)return toast('Esse é o seu ID.');
+      const s=await db.doc('perfis/'+sid(id)).get().catch(()=>null);if(!s||!s.exists)return toast('Nenhum jogador com esse ID.');PERFIS[id]=s.data();await pedirAmizade(id,s.data().nick);$('#addId').value=''};
+  }
+  L.querySelectorAll('[data-dc]').forEach(b=>b.onclick=()=>abrirDM(b.dataset.dc,b.dataset.dn));
+  L.querySelectorAll('[data-vp]').forEach(b=>b.onclick=()=>verPerfil(b.dataset.vp,b.dataset.vn));
+  L.querySelectorAll('[data-aa]').forEach(b=>b.onclick=()=>respondeAmz(b.dataset.aa,true));
+  L.querySelectorAll('[data-ar],[data-ax]').forEach(b=>b.onclick=()=>respondeAmz(b.dataset.ar||b.dataset.ax,false));
+  perfAtualiza();
+}
+async function pedirAmizade(o,n){
+  const a=amizadeCom(o);if(a){if(a.status==='pendente'&&a.para===uid)return respondeAmz(a.id,true);return toast(a.status==='aceito'?'Vocês já são amigos.':'Pedido já enviado.')}
+  const id=cidDe(uid,o);try{await db.doc('amizades/'+id).set({membros:[uid,o].sort(),de:uid,para:o,status:'pendente',nomes:{[uid]:nick()||'Jogador',[o]:n||nomeDe(o)},ts:Date.now()});toast('Pedido de amizade enviado.')}catch(e){toast(errMsg(e))}
+}
+async function respondeAmz(id,ok){
+  const a=SOC.amz.find(x=>x.id===id);if(!a)return;
+  const{id:_i,...r}=a;
+  try{if(ok){await db.doc('amizades/'+id).set({...r,status:'aceito',nomes:{...(a.nomes||{}),[uid]:nick()||'Jogador'},desde:Date.now()});toast('Agora vocês são amigos!')}
+    else{await db.doc('amizades/'+id).delete();toast(a.status==='aceito'?'Amizade desfeita.':'Pedido removido.')}}catch(e){toast(errMsg(e))}
+}
+function verPerfil(u,nome){
+  if(!u)return;const p=perfil(u),n=(p&&p.nick)||nome||'Jogador',eu=u===uid,a=amizadeCom(u);
+  const amB=eu?'':!a?`<button class="btn" id="vpA">${ic('jogadores','ics')} Adicionar amigo</button>`:a.status==='aceito'?`<button class="btn g" id="vpX">Amigos ✓ · desfazer</button>`:a.para===uid?`<button class="btn p" id="vpA">Aceitar pedido de amizade</button>`:`<button class="btn g" id="vpX">Pedido enviado · cancelar</button>`;
+  sheet(`<div class="vpf">${avU(u,n,'xxl')}<h2>${esc(n)}</h2>${p&&p.bio?`<p class="vpb">${esc(p.bio)}</p>`:eu?'<p class="mu sm">Adicione uma foto e uma frase sobre você em Sua conta.</p>':''}</div>
+  ${eu?`<div class="acts" style="justify-content:center"><button class="btn p" id="vpEu">Editar meu perfil</button></div>`:`<div class="vpa"><button class="btn p" id="vpM">${ic('chat','ics')} Mandar mensagem</button><button class="btn" id="vpL">${ic('tel','ics')} Ligar</button>${amB}</div>`}`);
+  const q=s=>$('#shb '+s);
+  if(q('#vpM'))q('#vpM').onclick=()=>abrirDM(u,n);
+  if(q('#vpL'))q('#vpL').onclick=async()=>{await abrirDM(u,n);entrarCall(S.dm)};
+  if(q('#vpA'))q('#vpA').onclick=async()=>{await pedirAmizade(u,n);verPerfil(u,n)};
+  if(q('#vpX'))q('#vpX').onclick=async()=>{await respondeAmz(a.id,false);closeSheet()};
+  if(q('#vpEu'))q('#vpEu').onclick=()=>{closeSheet();$('#cloudSt').click()};
+  if(!p)setTimeout(()=>{if($('#shb .vpf')&&perfil(u))verPerfil(u,nome)},700);
+}
+/* --- conversa privada --- */
+const DM={cid:null,msgs:[],unsub:null,unsubD:null,unsubC:null,dig:[],anexo:null,ultDig:0,lim:100,tick:null};
+function fechaDM(){try{DM.unsub&&DM.unsub()}catch{}try{DM.unsubD&&DM.unsubD()}catch{}if(DM.unsubC&&!(call.on&&call.base==='conversas/'+DM.cid)){try{DM.unsubC()}catch{}}DM.unsubC=null;clearInterval(DM.tick);paraDigDM();DM.cid=null;DM.msgs=[];DM.anexo=null}
+function convAtual(){return SOC.convs.find(c=>c.id===S.dm)||{id:S.dm,membros:String(S.dm||'').split('__'),nomes:{}}}
+function renderDM(){
+  const cid=S.dm;if(!cid)return goHome();const c=convAtual(),o=outroDe(c),n=nomeDe(o,(c.nomes||{})[o]||S.dmNome);
+  if(!$('#dmW')||$('#dmW').dataset.c!==cid){
+    app.innerHTML=`<section class="mhead mini dmhd"><div class="wrap"><div class="mtop"><button class="bkh" id="dBk">${ic('volta')}<span>Conversas</span></button>
+      <span class="row" style="gap:6px"><button class="ib2" id="dCall" aria-label="Ligar" title="Ligar">${ic('tel')}</button><button class="ib2" id="dVid" aria-label="Chamada de vídeo" title="Chamada de vídeo">${ic('cam')}</button></span></div>
+      <button class="dmwho" id="dWho">${avU(o,n,'lg')}<span><h1 id="dNm">${esc(n)}</h1><span class="msub" id="dSt">Conversa privada</span></span></button></div></section>
+    <section class="sec"><div class="wrap" id="dmW" data-c="${esc(cid)}"><section class="card" id="callBox" hidden></section>
+      <section class="card chatw dmc"><div id="dmMsgs" class="msgs"></div>
+      <div id="dmDig" class="digi" aria-live="polite"></div><div id="dmAnx" class="anx" hidden></div>
+      <div id="dmFb" class="fbar" hidden>${FMT.map(([k,,,i,t])=>`<button class="fb" data-dfm="${k}" title="${t}" aria-label="${t}">${i}</button>`).join('')}</div>
+      <div class="comp"><label class="ib" aria-label="Mandar foto"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 15l5-5 5 5 3-3 3 3"/><circle cx="15.5" cy="8.5" r="1.5"/></svg><input type="file" id="dmF" accept="image/*" hidden></label><button class="ib" id="dmL" aria-label="Mandar link de vídeo, GIF ou imagem"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button><button class="ib" id="dmA" aria-label="Formatar texto" aria-pressed="false"><span style="font-family:var(--hd);font-weight:700;font-size:17px">Aa</span></button><textarea id="dmT" rows="1" maxlength="2000" placeholder="Mensagem para ${esc(n)}"></textarea><button class="snd" id="dmS" aria-label="Enviar">${ic('enviar')}</button></div></section></div></section>`;
+    $('#dBk').onclick=()=>{fechaDM();S.view='social';S.socTab='conv';render(true)};
+    $('#dWho').onclick=()=>verPerfil(o,n);$('#dCall').onclick=()=>entrarCall(cid);$('#dVid').onclick=async()=>{await entrarCall(cid);if(call.on&&!call.camT)camToggle()};
+    ligaComposerDM(cid,n);abreDM(cid);
+  }else{const e=$('#dNm');if(e)e.textContent=n}
+  renderCall();renderMsgsDM();marcaLidoDM();perfAtualiza();
+}
+function abreDM(cid){
+  if(DM.cid===cid&&DM.unsub)return;fechaDM();DM.cid=cid;const base='conversas/'+cid;
+  DM.unsub=db.collection(base+'/msgs').orderBy('ts','desc').limit(DM.lim).onSnapshot(q=>{if(DM.cid!==cid)return;DM.msgs=q.docs.map(d=>({...d.data(),id:d.id})).reverse();renderMsgsDM();marcaLidoDM()},()=>{});
+  DM.unsubD=db.collection(base+'/dig').onSnapshot(q=>{if(DM.cid!==cid)return;DM.dig=q.docs.map(d=>d.data());digDM()},()=>{});
+  DM.tick=setInterval(digDM,2000);
+  if(!(call.on&&call.base===base))DM.unsubC=db.collection(base+'/call').onSnapshot(onPresencaDe(base),()=>{});
+}
+function digDM(){const el=$('#dmDig');if(!el)return;const d=DM.dig.find(x=>x&&x.uid!==uid&&Date.now()-num(x.ts)<7000);el.textContent=d?(d.nick||'Alguém')+' está digitando…':'';el.classList.toggle('on',!!d)}
+function digitaDM(){if(!DM.cid||Date.now()-DM.ultDig<3000)return;DM.ultDig=Date.now();db.doc('conversas/'+DM.cid+'/dig/'+sid(uid)).set({uid,nick:nick()||'Jogador',ts:Date.now()}).catch(()=>{})}
+function paraDigDM(){if(!DM.cid||!DM.ultDig)return;DM.ultDig=0;db.doc('conversas/'+DM.cid+'/dig/'+sid(uid)).delete().catch(()=>{})}
+function marcaLidoDM(){const c=SOC.convs.find(x=>x.id===DM.cid);if(!c||document.hidden||S.view!=='dm')return;if(naoLida(c)){c.lido={...(c.lido||{}),[uid]:Date.now()};db.doc('conversas/'+c.id).set({lido:{[uid]:Date.now()}},{merge:true}).catch(()=>{});socAtualiza()}}
+function dmMsgHTML(x,ant){
+  const meu=x.uid===uid,junta=ant&&ant.uid===x.uid&&num(x.ts)-num(ant.ts)<300000;let corpo='';
+  if(x.tipo==='img'){const src=okImg(x.data)?x.data:httpsUrl(x.url)?x.url.trim():'';corpo=src?`<img class="mimg" src="${esc(src)}" alt="" loading="lazy">`:''}
+  else if(x.tipo==='video'){const y=ytId(x.url);if(y)corpo=`<a class="yt" href="https://www.youtube.com/watch?v=${esc(y)}" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/${esc(y)}/hqdefault.jpg" alt=""><span>▶ Assistir no YouTube</span></a>`;else if(httpsUrl(x.url))corpo=`<video class="mimg" src="${esc(x.url.trim())}" controls playsinline preload="metadata"></video>`}
+  else if(x.tipo==='chamada')return`<div class="dmsys">${ic('fone','ics')} ${esc(x.txt||'Chamada')} · ${esc(hora(x.ts))}</div>`;
+  const txt=x.txt?`<div class="mtx">${fmt(x.txt)}</div>`:'';
+  return`<div class="msg ${meu?'eu':''}${junta?' junta':''}" data-mid="${esc(x.id)}"><div class="av">${junta?'':avU(x.uid,x.nick)}</div><div class="mb">${junta?'':`<div class="mh"><b>${esc(nomeDe(x.uid,x.nick))}</b><span class="mu">${esc(hora(x.ts))}</span></div>`}${meu?`<button class="mx" data-dd="${esc(x.id)}" aria-label="Apagar mensagem">×</button>`:''}${txt}${corpo}</div></div>`;
+}
+function renderMsgsDM(){
+  const box=$('#dmMsgs');if(!box)return;const perto=box.scrollHeight-box.scrollTop-box.clientHeight<120;
+  box.innerHTML=DM.msgs.length?DM.msgs.map((x,i)=>dmMsgHTML(x,DM.msgs[i-1])).join(''):`<div class="empty" style="border:0">Diga oi! As mensagens daqui são só entre vocês dois.</div>`;
+  box.querySelectorAll('[data-dd]').forEach(b=>b.onclick=async()=>{if(await ask('Apagar esta mensagem?','Apagar'))db.doc('conversas/'+DM.cid+'/msgs/'+b.dataset.dd).delete().catch(e=>toast(errMsg(e)))});
+  box.querySelectorAll('img.mimg').forEach(i=>i.onclick=()=>sheet(`<img src="${esc(i.src)}" alt="" style="width:100%;border-radius:12px">`));
+  box.querySelectorAll('.spo').forEach(s=>s.onclick=()=>s.classList.add('on'));
+  box.querySelectorAll('.av [data-pf]').forEach(a=>a.onclick=()=>verPerfil(a.dataset.pf));
+  if(perto||!DM.rolou){box.scrollTop=box.scrollHeight;DM.rolou=true}perfAtualiza();
+}
+function anexoDM(){const el=$('#dmAnx');if(!el)return;const a=DM.anexo;if(!a){el.hidden=true;el.innerHTML='';return}
+  const y=a.tipo==='video'&&ytId(a.url);el.hidden=false;el.innerHTML=`${a.data?`<img src="${esc(a.data)}" alt="">`:y?`<img src="https://img.youtube.com/vi/${esc(y)}/default.jpg" alt="">`:a.tipo==='img'?`<img src="${esc(a.url)}" alt="">`:'<span class="vid">▶</span>'}<span class="sm">${a.tipo==='video'?'Vídeo anexado':'Imagem anexada'} · vai junto com o texto</span><button class="mx" id="dAx" aria-label="Tirar anexo">×</button>`;
+  $('#dAx').onclick=()=>{DM.anexo=null;anexoDM()}}
+async function enviaDM(cid,extra){
+  const ts=Date.now(),msg=JSON.parse(JSON.stringify({uid,nick:nick()||'Jogador',ts,tipo:'texto',...extra}));
+  if(JSON.stringify(msg).length>950000){toast('Arquivo grande demais.');return false}
+  try{await db.collection('conversas/'+cid+'/msgs').doc(rid(16)).set(msg);
+    const prev=msg.tipo==='img'?'📷 Foto'+(msg.txt?': '+msg.txt:''):msg.tipo==='video'?'🎬 Vídeo'+(msg.txt?': '+msg.txt:''):String(msg.txt||'').slice(0,120);
+    db.doc('conversas/'+cid).set({ultima:{txt:prev,uid,ts},ts,nomes:{[uid]:nick()||'Jogador'},lido:{[uid]:ts}},{merge:true}).catch(()=>{});return true}
+  catch(e){toast(e&&e.code==='negado'?'Você não pode mandar mensagem nesta conversa.':'Erro ao enviar.');return false}
+}
+function ligaComposerDM(cid,n){
+  const T=$('#dmT');DM.anexo=null;anexoDM();
+  const go=async()=>{const t=T.value.trim(),a=DM.anexo;if(!t&&!a)return;
+    const extra=a?{tipo:a.tipo,data:a.data,url:a.url,txt:t||undefined}:{txt:t};
+    T.value='';T.style.height='';DM.anexo=null;anexoDM();paraDigDM();if(a&&a.data)toast('Enviando…');
+    if(!await enviaDM(cid,extra)){T.value=t;DM.anexo=a;anexoDM()}};
+  $('#dmS').onclick=go;
+  T.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&window.innerWidth>700){e.preventDefault();go()}};
+  T.oninput=()=>{T.style.height='';T.style.height=Math.min(140,T.scrollHeight)+'px';if(T.value.trim())digitaDM()};
+  T.onblur=()=>setTimeout(()=>{if(!T.value.trim())paraDigDM()},300);
+  $('#dmA').onclick=()=>{const fb=$('#dmFb');fb.hidden=!fb.hidden;$('#dmA').setAttribute('aria-pressed',String(!fb.hidden))};
+  document.querySelectorAll('[data-dfm]').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{const f=FMT.find(x=>x[0]===b.dataset.dfm);formata(T,f[1],f[2],['h','h2','p'].includes(f[0]))}});
+  $('#dmF').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+    if(f.type.startsWith('video/'))return toast('Vídeo: mande pelo botão de link (YouTube ou link .mp4).');
+    try{let data;if(f.type==='image/gif'){if(f.size>400000)return toast('GIF grande demais (máx. 400 KB). Use o botão de link.');data=await lerArq(f)}else data=await encolher(f,1000,false,.75);DM.anexo={tipo:'img',data};anexoDM();T.focus()}catch{toast('Não consegui abrir esse arquivo.')}};
+  $('#dmL').onclick=()=>{sheet(`<h2>Mandar por link</h2><p class="mu sm">Vídeo do YouTube, link direto de .mp4, GIF ou imagem (começando com https://).</p><label for="dlU">Link</label><input id="dlU" inputmode="url" placeholder="https://…"><div class="acts"><button class="btn g" data-close>Cancelar</button><button class="btn p" id="dlOk">Anexar</button></div>`);
+    $('#dlOk').onclick=()=>{const u=$('#dlU').value.trim();if(!httpsUrl(u))return toast('O link precisa começar com https://');DM.anexo={tipo:ytId(u)||/\.(mp4|webm|mov)(\?|$)/i.test(u)?'video':'img',url:u};closeSheet();anexoDM();T.focus()}};
+}
+/* --- chamada recebida --- */
+function checaToque(c){
+  const ch=c.chamada,base='conversas/'+c.id;
+  const tocando=ch&&ch.uid!==uid&&Date.now()-num(ch.ts)<45000&&!(call.on&&call.base===base)&&!SOC.recus[c.id+':'+ch.ts];
+  if(tocando&&(!SOC.toque||SOC.toque.cid!==c.id))mostraToque(c,ch);
+  else if(!tocando&&SOC.toque&&SOC.toque.cid===c.id)paraToque();
+}
+function mostraToque(c,ch){
+  paraToque();const o=outroDe(c),n=nomeDe(o,ch.nick);
+  const el=document.createElement('div');el.id='ring';el.setAttribute('role','alertdialog');el.setAttribute('aria-label','Chamada recebida');
+  el.innerHTML=`${avU(o,n,'lg')}<span class="rgt"><b>${esc(n)}</b><small>está te chamando…</small></span><button class="cb sm end" id="rgN" aria-label="Recusar">${ic('desligar')}</button><button class="cb sm rgok" id="rgS" aria-label="Atender">${ic('tel')}</button>`;
+  document.body.appendChild(el);
+  const tk=setInterval(()=>{som('in')},1600);som('in');const fim=setTimeout(paraToque,Math.max(1000,45000-(Date.now()-num(ch.ts))));
+  SOC.toque={cid:c.id,el,tk,fim};
+  el.querySelector('#rgS').onclick=async()=>{paraToque();await abrirDM(o,n);entrarCall(c.id)};
+  el.querySelector('#rgN').onclick=()=>{SOC.recus[c.id+':'+ch.ts]=1;paraToque();db.doc('conversas/'+c.id).set({chamada:null},{merge:true}).catch(()=>{});db.collection('conversas/'+c.id+'/msgs').doc(rid(16)).set({uid,nick:nick()||'Jogador',ts:Date.now(),tipo:'chamada',txt:'Chamada recusada'}).catch(()=>{})};
+  notificar('Chamada de '+n,'Abra o Grimório para atender.');
+}
+function paraToque(){const t=SOC.toque;if(!t)return;clearInterval(t.tk);clearTimeout(t.fim);t.el.remove();SOC.toque=null}
+
 /* ---------- start ---------- */
 S.mesas=Object.values(loc.all().mesas).map(m=>({...m.info,_src:'local'}));
 S.view='boot';render();
 try{api=window.FB.init(window.FIREBASE_CONFIG);db=api.db;cloud='on'}catch(e){api=null;db=null;cloud='off';S.view='home';S.loading=false;render()}
 if(api)api.onUser(async u=>{
   me=u;
-  if(!u){stopSubs();uid=LS.get('rpgf.uid',uid);canWrite=false;S.hosted=new Set();S.view='login';render();return}
+  if(!u){stopSubs();paraSocial();SOC.eu=null;uid=LS.get('rpgf.uid',uid);canWrite=false;S.hosted=new Set();S.view='login';render();return}
   uid=u.uid;canWrite=true;S.hosted=new Set();
   if(!nick()&&u.displayName)LS.set('rpgf.nick',u.displayName);
   await puxaJoined();salvaJoined();
-  S.view='home';S.loading=true;render();refreshHome();
+  S.view='home';S.loading=true;render();refreshHome();iniciaSocial().then(()=>render());
   const cv=new URLSearchParams(location.search).get('c');if(cv&&/^[A-Z0-9]{6}$/i.test(cv)){history.replaceState(null,'',location.pathname);entrar(cv.toUpperCase())}
 });
 }
