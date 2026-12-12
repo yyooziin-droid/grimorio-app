@@ -96,6 +96,24 @@ label{display:block;font-size:14px;color:var(--mu);margin:12px 0 5px}
 .comp{flex-wrap:nowrap}.comp .ib{width:40px;height:40px}
 @media(max-width:600px){.comp{flex-wrap:wrap!important}.comp textarea{order:-1;flex:1 1 100%!important;width:100%}.comp .btn.p{margin-left:auto}}
 </style>
+<style>
+.rico{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+.rico .rimg{display:block;width:100%;max-height:520px;object-fit:contain;border-radius:12px;margin:10px 0;background:var(--pn2);cursor:zoom-in;min-height:60px}
+.rico mark{background:color-mix(in srgb,var(--ac) 35%,transparent);color:inherit;border-radius:4px;padding:0 3px}
+.rico .t1{display:block;font-family:var(--hd);font-size:28px;font-weight:700;line-height:1.15;margin:6px 0}.rico .t2{display:block;font-family:var(--hd);font-size:21px;font-weight:700;line-height:1.2;margin:4px 0}.rico .t3{display:block;font-size:12px;color:var(--mu)}
+hr.sep{border:0;height:2px;background:linear-gradient(90deg,transparent,var(--ac),transparent);margin:18px 0}
+.rbar{flex-wrap:wrap;overflow:visible}.rb{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;cursor:pointer}.rb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+.ent{margin-bottom:12px;scroll-margin-top:70px}
+.sis{position:relative;text-align:start;padding:0;border:1px solid var(--ln);border-radius:16px;overflow:hidden;background:var(--pn);display:flex;flex-direction:column}
+.sis img,.sis .ph{width:100%;height:120px;object-fit:cover;display:block;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 30%,#0c1015),#0c1015)}
+.sis .lb{padding:12px 14px;display:flex;flex-direction:column;gap:4px}.sis h3{font-size:21px}.sis:hover{border-color:var(--ac)}
+.fot{display:block;width:140px;height:140px;border-radius:50%;object-fit:cover;border:3px solid var(--ac);margin:0 auto 12px;cursor:zoom-in}
+.fav{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--pn2);font-family:var(--hd);font-weight:700;color:var(--ac)}
+.chatw.bgc{background:linear-gradient(rgb(12 16 21/.74),rgb(12 16 21/.88)),var(--img) center/cover no-repeat;color:#e8edf2;border-color:#29333e}
+.chatw.bgc .mu{color:#b4c0cc}.chatw.bgc .msg .mb{background:rgb(12 16 21/.5);border-radius:12px;padding:6px 10px}.chatw.bgc .empty{color:#c9d3dc}
+.chatw.bgc .comp{border-color:rgb(255 255 255/.15)}.chatw.bgc .ib,.chatw.bgc .fb{background:rgb(29 37 46/.85);border-color:#3a4652;color:#e8edf2}.chatw.bgc .ib svg{stroke:#e8edf2}
+.chatw.bgc textarea{background:rgb(12 16 21/.75);border-color:#3a4652;color:#e8edf2}.chatw.bgc .anx{background:rgb(29 37 46/.85)}.chatw.bgc .digi{color:#3fd8cb}
+</style>
 </head>
 <body>
 
@@ -216,7 +234,7 @@ function encolher(file,lado,quadrado){return new Promise((res,rej)=>{const im=ne
 
 /* ---------- toast + sheet ---------- */
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3200)}
-function sheet(html){$('#shb').innerHTML=html;$('#sh').classList.add('o');const f=$('#shb input,#shb textarea');if(f&&window.innerWidth>600)f.focus()}
+function sheet(html){$('#shb').innerHTML=html;$('#sh').classList.add('o');$('#sh .pnl').scrollTop=0;const f=$('#shb input,#shb textarea');if(f&&window.innerWidth>600)f.focus()}
 function closeSheet(){$('#sh').classList.remove('o');$('#shb').innerHTML=''}
 function ask(msg,ok='Confirmar'){return new Promise(r=>{sheet(`<h2>Tem certeza?</h2><p>${esc(msg)}</p><div class="acts"><button class="btn g" id="aN">Cancelar</button><button class="btn d" id="aY">${esc(ok)}</button></div>`);$('#aN').onclick=()=>{closeSheet();r(false)};$('#aY').onclick=()=>{closeSheet();r(true)}})}
 document.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeSheet()});
@@ -423,7 +441,7 @@ function renderMesa(force){
     <h1 style="margin-top:10px">${esc(m.nome)}</h1>
     <nav class="tabs">${tabs.map(([k,t])=>`<button data-tab="${k}" aria-current="${S.tab===k}">${t}</button>`).join('')}</nav>
   </div></section><section class="sec"><div class="wrap" id="tb"></div></section>`;
-  app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;S.localAberto=null;render(true);scrollTo(0,0)});
+  app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;S.localAberto=null;S.sisAberto=null;render(true);scrollTo(0,0)});
   ({geral:tabGeral,mesa:tabMesa,locais:tabLocais,arvores:tabArvores,fichas:tabFichas,jogadores:tabJogadores,sistemas:tabSistemas})[S.tab]();
 }
 
@@ -432,7 +450,7 @@ function tabGeral(){
   const m=S.mesa,h=isHost(),me=myFichaId();
   const nos=S.arvores.reduce((s,a)=>s+(a.nos||[]).length,0);
   $('#tb').innerHTML=`
-  <p style="max-width:60ch;margin-top:0">${esc(m.desc||'Sem descrição.')}</p>
+  <div class="rico" style="max-width:70ch;margin-bottom:14px">${rico(m.desc||'Sem descrição.')}</div>
   <div class="stats"><div><b>${S.fichas.length}</b><span class="mu sm">fichas</span></div><div><b>${S.arvores.length}</b><span class="mu sm">árvores · ${nos} habilidades</span></div><div><b>${(m.sistemas||[]).length}</b><span class="mu sm">sistemas</span></div></div>
   ${S.src==='cloud'?`<div class="card" style="margin-top:14px"><span class="mu sm">Código da mesa para os jogadores</span><div class="row" style="justify-content:space-between"><span class="code">${esc(m.codigo)}</span><button class="btn g" id="cp">Copiar</button></div></div>`:`<div class="card mu sm" style="margin-top:14px">Esta mesa está só neste aparelho, então não tem código de convite.</div>`}
   ${!h&&S.fichas.length?`<div class="card" style="margin-top:14px"><label for="meSel" style="margin-top:0">Qual ficha é a sua?</label><select id="meSel"><option value="">— escolher —</option>${S.fichas.map(f=>`<option value="${esc(f.id)}" ${f.id===me?'selected':''}>${esc(f.nome)}</option>`).join('')}</select><p class="mu sm" style="margin-bottom:0">Assim a árvore já abre mostrando o seu progresso.</p></div>`:''}
@@ -444,7 +462,7 @@ function tabGeral(){
   const cp=$('#cp');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(m.codigo);toast('Código copiado.')}catch{toast('Copie à mão: '+m.codigo)}};
   const ms=$('#meSel');if(ms)ms.onchange=()=>{LS.set('rpgf.me.'+m.id,ms.value||null);S.ficha=ms.value||null;toast('Ficha escolhida.')};
   const mn=$('#minha');if(mn)mn.onclick=()=>editFicha(null,true);
-  const en=$('#edN');if(en)en.onclick=editNiveis;
+  hidrata($('#tb'));const en=$('#edN');if(en)en.onclick=editNiveis;
   if(h){$('#edM').onclick=editMesa;$('#dlM').onclick=apagarMesa}
 }
 function editMesa(){
@@ -452,10 +470,11 @@ function editMesa(){
   const rows=()=>at.map((a,i)=>`<div class="ed"><input data-an="${i}" value="${esc(a.nome)}" aria-label="Nome do atributo"><input data-am="${i}" type="number" min="1" value="${esc(a.max)}" aria-label="Máximo"><button class="btn g" data-ad="${i}" aria-label="Remover">×</button></div>`).join('');
   sheet(`<h2>Editar mesa</h2>
   <label for="eN">Nome</label><input id="eN" maxlength="60" value="${esc(m.nome)}">
-  <label for="eD">Descrição</label><textarea id="eD" maxlength="400">${esc(m.desc)}</textarea>
+  <label for="eD">Descrição</label>${ricoBar('eD')}<textarea id="eD" maxlength="6000" style="min-height:120px">${esc(m.desc)}</textarea>
   <div class="two"><div><label for="eP">Pontos por nível</label><input id="eP" type="number" min="0" value="${esc(m.pontosPorNivel??2)}" ${tabNiv(m)?'disabled title="Definido na tabela de níveis"':''}></div><div><label for="eM">Nome dos pontos</label><input id="eM" maxlength="20" value="${esc(m.moeda||'Pontos')}"></div></div>
   <label>Atributos (nome e valor máximo)</label><div id="atL">${rows()}</div><button class="btn g" id="atA">+ Atributo</button>
   <div class="acts"><button class="btn g" data-close>Cancelar</button><button class="btn p" id="eOk">Salvar</button></div>`);
+  ligaRico('eD');
   const sync=()=>{at=at.map((a,i)=>({...a,nome:$(`[data-an="${i}"]`).value,max:num($(`[data-am="${i}"]`).value,100)}))};
   const bind=()=>{document.querySelectorAll('[data-ad]').forEach(b=>b.onclick=()=>{sync();at.splice(+b.dataset.ad,1);$('#atL').innerHTML=rows();bind()})};bind();
   $('#atA').onclick=()=>{sync();at.push({id:rid(6),nome:'',max:100});$('#atL').innerHTML=rows();bind()};
@@ -606,7 +625,7 @@ function tabFichas(){
   ${!h&&S.src==='cloud'&&!lib?`<div class="card" style="margin-bottom:14px;border-color:var(--hot)"><b>Fichas trancadas</b><p class="mu sm" style="margin:4px 0 0">O anfitrião ainda não liberou a criação e a edição de fichas. Assim que ele liberar, o botão aparece aqui.</p></div>`:''}
   <div class="row" style="margin-bottom:14px">${h?'<button class="btn p" id="nF">+ Nova ficha</button><button class="btn" id="dX">Dar XP</button>':''}${h&&S.src==='cloud'?'<button class="btn g" id="imp">Importar por código</button>':''}${podeCriar?'<button class="btn p" id="nMinha">+ Criar minha ficha</button>':''}</div>
   ${minhaPend?`<div class="card" style="margin-bottom:14px;border-color:var(--ac)"><div class="row" style="justify-content:space-between"><h3 style="font-size:19px">${esc(minhaPend.f.nome)}</h3><span class="tag a">Aguardando anfitrião</span></div><p class="mu sm">Sua ficha entra na mesa assim que o anfitrião estiver com o app aberto. Se demorar, mande o código pra ele importar.</p><div class="row"><button class="btn" id="cpF">Copiar código da ficha</button><button class="btn g" id="cxF">Cancelar pedido</button></div></div>`:''}
-  ${S.fichas.length?`<div class="list">${S.fichas.map(f=>`<button class="item" data-f="${esc(f.id)}"><div class="row" style="justify-content:space-between"><h3>${esc(f.nome)}</h3><span class="tag a">Nível ${esc(num(f.nivel,1))}</span></div><span class="mu sm">${esc(f.jogador||'Sem jogador')}${f.id===me?' · sua ficha':''} · ${esc(num(f.pontos))} ${esc(S.mesa.moeda||'Pontos')} · ${(f.skills||[]).length} habilidades</span>${tabNiv(S.mesa)?`<div style="margin-top:8px">${barraXP(f,S.mesa)}</div>`:''}${at.length?`<div style="display:grid;gap:5px;margin-top:10px">${at.slice(0,4).map(x=>{const v=num((f.attrs||{})[x.id]);return`<div class="row sm" style="gap:8px;flex-wrap:nowrap"><span style="width:7.5em;flex:none" class="mu">${esc(x.nome)}</span><div class="bar" style="flex:1"><i style="width:${Math.min(100,v/num(x.max,100)*100)}%"></i></div><b style="width:3em;text-align:end">${esc(v)}</b></div>`}).join('')}</div>`:''}</button>`).join('')}</div>`:`<div class="empty">${h?'Crie fichas ou libere pra os jogadores criarem as deles.':'Nenhuma ficha ainda.'}</div>`}`;
+  ${S.fichas.length?`<div class="list">${S.fichas.map(f=>`<button class="item" data-f="${esc(f.id)}"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span class="row" style="gap:10px;flex-wrap:nowrap">${okImg(f.foto)?`<img class="fav" src="${esc(f.foto)}" alt="">`:`<span class="fav">${esc(sigla(f.nome))}</span>`}<h3>${esc(f.nome)}</h3></span><span class="tag a">Nível ${esc(num(f.nivel,1))}</span></div><span class="mu sm">${esc(f.jogador||'Sem jogador')}${f.id===me?' · sua ficha':''} · ${esc(num(f.pontos))} ${esc(S.mesa.moeda||'Pontos')} · ${(f.skills||[]).length} habilidades</span>${tabNiv(S.mesa)?`<div style="margin-top:8px">${barraXP(f,S.mesa)}</div>`:''}${at.length?`<div style="display:grid;gap:5px;margin-top:10px">${at.slice(0,4).map(x=>{const v=num((f.attrs||{})[x.id]);return`<div class="row sm" style="gap:8px;flex-wrap:nowrap"><span style="width:7.5em;flex:none" class="mu">${esc(x.nome)}</span><div class="bar" style="flex:1"><i style="width:${Math.min(100,v/num(x.max,100)*100)}%"></i></div><b style="width:3em;text-align:end">${esc(v)}</b></div>`}).join('')}</div>`:''}</button>`).join('')}</div>`:`<div class="empty">${h?'Crie fichas ou libere pra os jogadores criarem as deles.':'Nenhuma ficha ainda.'}</div>`}`;
   const on=(id,fn)=>{const e=$('#'+id);if(e)e.onclick=fn};
   on('nF',()=>editFicha(null));on('dX',()=>darXP());on('nMinha',()=>editFicha(null,true));on('imp',importar);on('mdl',editModelo);
   on('lock',async()=>{await put('mesa',{...S.mesa,fichasLiberadas:!lib});toast(lib?'Fichas trancadas.':'Fichas liberadas pros jogadores.')});
@@ -640,15 +659,16 @@ function verFicha(id){
   const f=S.fichas.find(x=>x.id===id);if(!f)return;const h=isHost(),at=S.mesa.atributos||[];
   const skills=S.arvores.map(a=>({a,l:(a.nos||[]).filter(n=>(f.skills||[]).includes(a.id+':'+n.id))})).filter(x=>x.l.length);
   const editPend=pendM().some(o=>o.t==='edit'&&o.f.id===f.id);
-  sheet(`<h2>${esc(f.nome)}</h2><p class="mu sm" style="margin-top:0">${esc(f.jogador||'Sem jogador')} · Nível ${esc(num(f.nivel,1))} · XP ${esc(num(f.xp))}</p>
+  sheet(`${okImg(f.foto)?`<img class="fot" src="${esc(f.foto)}" alt="">`:''}<h2>${esc(f.nome)}</h2><p class="mu sm" style="margin-top:0">${esc(f.jogador||'Sem jogador')} · Nível ${esc(num(f.nivel,1))} · XP ${esc(num(f.xp))}</p>
   <div class="card" style="padding:12px"><span class="mu sm">${esc(S.mesa.moeda||'Pontos')} livres</span><div class="pts">${esc(num(f.pontos))}</div><div style="margin-top:8px">${barraXP(f,S.mesa)}</div></div>
   ${at.length?`<h3 style="margin:16px 0 8px;font-size:18px">Atributos</h3><div style="display:grid;gap:7px">${at.map(x=>{const v=num((f.attrs||{})[x.id]);return`<div class="row sm" style="gap:8px;flex-wrap:nowrap"><span style="width:7.5em;flex:none">${esc(x.nome)}</span><div class="bar" style="flex:1"><i style="width:${Math.min(100,v/num(x.max,100)*100)}%"></i></div><b style="width:4.5em;text-align:end">${esc(v)}/${esc(x.max)}</b></div>`}).join('')}</div>`:''}
   ${camposVer(f)}
   <h3 style="margin:16px 0 8px;font-size:18px">Habilidades</h3>${skills.length?skills.map(s=>`<p class="sm" style="margin:4px 0"><b>${esc(s.a.nome)}:</b> ${s.l.map(n=>esc(n.nome)).join(', ')}</p>`).join(''):'<p class="mu sm">Nenhuma ainda.</p>'}
-  ${f.notas?`<h3 style="margin:16px 0 8px;font-size:18px">Anotações</h3><p class="sm" style="white-space:pre-wrap">${esc(f.notas)}</p>`:''}
+  ${f.notas?`<h3 style="margin:16px 0 8px;font-size:18px">Anotações</h3><div class="rico sm">${rico(f.notas)}</div>`:''}
   ${editPend?'<p class="sm" style="color:var(--ac)">Sua edição foi enviada e entra quando o anfitrião estiver online.</p>':''}
   ${!h&&canPlay(f)&&!liberada()?'<p class="mu sm">Edição trancada pelo anfitrião.</p>':''}
   <div class="acts"><button class="btn" id="vA">Ver na árvore</button>${h?`<button class="btn p" id="dx">Dar XP</button>${nivelMax(S.mesa)&&num(f.nivel,1)>=nivelMax(S.mesa)?'':`<button class="btn" id="lv">Subir de nível (+${esc(ptsDoNivel(S.mesa,num(f.nivel,1)+1))} pts)</button>`}<button class="btn" id="eF">Editar</button><button class="btn d" id="dF">Apagar</button>`:''}${!h&&canPlay(f)&&liberada()?'<button class="btn" id="eF">Editar minha ficha</button>':''}</div>`);
+  hidrata($('#shb'));const fi=$('#shb .fot');if(fi)fi.onclick=()=>sheet(`<img src="${esc(f.foto)}" alt="" style="width:100%;border-radius:12px">`);
   $('#vA').onclick=()=>{S.ficha=f.id;S.tab='arvores';closeSheet();render()};
   const lv=$('#lv');if(lv)lv.onclick=async()=>{lv.disabled=true;const g=sobeNivel(f,S.mesa);if(!g)return;const t=tabNiv(S.mesa);if(t&&num(g.xp)<num(t[g.nivel-1].xp))g.xp=num(t[g.nivel-1].xp);await put('fichas',g);closeSheet();toast(f.nome+' subiu para o nível '+(num(f.nivel,1)+1)+'!')};
   const eF=$('#eF');if(eF)eF.onclick=()=>editFicha(f);const dx=$('#dx');if(dx)dx.onclick=()=>darXP(f.id);
@@ -660,14 +680,17 @@ function editFicha(f,minha){
   const relay=!h&&!canWrite;
   sheet(`<h2>${f?'Editar ficha':minha?'Criar minha ficha':'Nova ficha'}</h2>
   <div class="two"><div><label for="fN">Personagem</label><input id="fN" maxlength="40" value="${esc(f?f.nome:'')}"></div><div><label for="fJ">Jogador</label><input id="fJ" maxlength="40" value="${esc(f?f.jogador:minha?nick():'')}"></div></div>
+  ${pickHTML('Imagem do personagem',f&&f.foto,false)}
   ${h?`<div class="two"><div><label for="fL">Nível</label><input id="fL" type="number" min="1" value="${esc(f?num(f.nivel,1):1)}"></div><div><label for="fX">XP</label><input id="fX" type="number" min="0" value="${esc(f?num(f.xp):0)}"></div></div>
   <label for="fP">${esc(S.mesa.moeda||'Pontos')} livres</label><input id="fP" type="number" min="0" value="${esc(f?num(f.pontos):num(S.mesa.pontosPorNivel,2))}">`:''}
   ${livre&&at.length?`<h3 style="margin:20px 0 0;font-size:18px">Atributos</h3><div class="two">${at.map(x=>`<div><label for="at_${esc(x.id)}">${esc(x.nome)} (máx ${esc(x.max)})</label><input id="at_${esc(x.id)}" data-at="${esc(x.id)}" type="number" min="0" max="${esc(x.max)}" value="${esc(f?num((f.attrs||{})[x.id]):0)}"></div>`).join('')}</div>`:''}
   ${camposHTML(f)}
-  <label for="fO">Anotações / história</label><textarea id="fO" maxlength="${h?2000:600}">${esc(f?f.notas:'')}</textarea>
+  <label for="fO">Anotações / história</label>${ricoBar('fO')}<textarea id="fO" maxlength="${h?8000:4000}" style="min-height:140px">${esc(f?f.notas:'')}</textarea>
   <div class="acts"><button class="btn g" data-close>Cancelar</button><button class="btn p" id="fOk">${relay?'Enviar pro anfitrião':'Salvar'}</button></div>`);
+  ligaRico('fO');const foto=pickBind(f&&f.foto,360,true);
   $('#fOk').onclick=async()=>{const nome=$('#fN').value.trim();if(!nome)return toast('Dê um nome ao personagem.');
     const base=f?{...f}:{id:rid(),nivel:1,xp:0,pontos:num(S.mesa.pontosPorNivel,2),attrs:{},skills:[],criado:Date.now()};
+    const fo=foto();if(fo)base.foto=fo;else if(f&&f.foto)base.foto=null;
     base.nome=nome;base.jogador=$('#fJ').value.trim();base.notas=$('#fO').value.trim();base.campos=lerCampos();
     if(minha&&!f)base.ownerId=uid;
     if(h){base.nivel=Math.max(1,num($('#fL').value,1));base.xp=num($('#fX').value);base.pontos=Math.max(0,num($('#fP').value))}
@@ -977,6 +1000,7 @@ function abrirLocal(lid){
 }
 function cabecalhoLocal(lid){
   const l=localDoc(lid),el=$('#lhead');if(!el)return;const h=isHost();
+  const cw=$('#live .chatw');if(cw){if(okImg(l.capa)){cw.classList.add('bgc');cw.style.setProperty('--img','url("'+l.capa+'")')}else{cw.classList.remove('bgc');cw.style.removeProperty('--img')}}
   el.innerHTML=`${okImg(l.capa)?`<img src="${esc(l.capa)}" alt="">`:''}<div class="lov"><div class="row" style="justify-content:space-between"><button class="btn g sm2" id="lBk">← Locais</button><span class="row" style="gap:6px">${l.musica?`<button class="btn g sm2" id="lMu" aria-pressed="${!mudo()}">${mudo()?'Música: desligada':'Música: tocando'}</button>`:''}${h?'<button class="btn g sm2" id="lEd">Editar</button><button class="btn g sm2" id="lMo">Moderar</button>':''}</span></div><h2>${esc(l.nome)}</h2>${l.desc?`<p>${esc(l.desc)}</p>`:''}${l.bloqueado?'<span class="tag">Só o anfitrião escreve aqui</span>':''}</div>`;
   $('#lBk').onclick=()=>{S.localAberto=null;fecharChat();render(true)};
   const mu=$('#lMu');if(mu)mu.onclick=()=>{LS.set('rpgf.mudo',!mudo());musica(null);musica(l.musica);cabecalhoLocal(lid)};
@@ -1084,35 +1108,96 @@ function darXP(pre){
   };
 }
 
+/* ================= Texto rico: imagens e separadores ================= */
+const imgCache=new Map();
+const lerArq=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
+async function guardaImg(data){
+  const id=rid(12);
+  if(S.src==='local'){const L=loc.all();const M=L.mesas[S.mesa.id];M.imagens=M.imagens||{};M.imagens[id]=data;loc.save(L)}
+  else await db.doc('mesas/'+S.mesa.id+'/imagens/'+id).set({data,uid,ts:Date.now()});
+  imgCache.set(S.mesa.id+'/'+id,data);return id;
+}
+async function pegaImg(id){
+  const k=S.mesa.id+'/'+id;if(imgCache.has(k))return imgCache.get(k);
+  let d=null;
+  if(S.src==='local')d=((loc.all().mesas[S.mesa.id]||{}).imagens||{})[id]||null;
+  else{try{const s=await db.doc('mesas/'+S.mesa.id+'/imagens/'+id).get();if(s.exists)d=s.data().data}catch{}}
+  if(okImg(d)){imgCache.set(k,d);return d}return null;
+}
+function hidrata(root){
+  (root||document).querySelectorAll('img[data-img]:not([src])').forEach(async i=>{
+    const d=await pegaImg(i.dataset.img);
+    if(d){i.src=d;i.onclick=()=>sheet(`<img src="${esc(d)}" alt="" style="width:100%;border-radius:12px">`)}
+    else{const s=document.createElement('span');s.className='mu sm';s.textContent='[imagem não encontrada]';i.replaceWith(s)}
+  });
+}
+function rico(t){
+  let h=fmt(t||'');
+  h=h.replace(/(^|\n)\[img:([A-Za-z0-9_-]{4,40})\](?=\n|$)/g,(m,a,id)=>a+'<img class="rimg" data-img="'+id+'" alt="">')
+     .replace(/(^|\n)-{3,}(?=\n|$)/g,(m,a)=>a+'<hr class="sep">');
+  return h.replace(/\n?(<img class="rimg"[^>]*>|<hr class="sep">)\n?/g,'$1');
+}
+function ricoBar(tid){
+  return`<div class="fbar rbar" data-for="${tid}">${FMT.map(([k,,,ic,t])=>`<button type="button" class="fb" data-rf="${k}" title="${t}" aria-label="${t}">${ic}</button>`).join('')}<label class="fb rb" title="Inserir imagem onde está o cursor"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 15l5-5 5 5 3-3 3 3"/><circle cx="15.5" cy="8.5" r="1.5"/></svg>Imagem<input type="file" accept="image/*" data-rimg hidden></label><button type="button" class="fb rb" data-rsep title="Linha de separação">— Separador</button></div>`;
+}
+function ligaRico(tid){
+  const T=document.getElementById(tid),bar=document.querySelector(`.rbar[data-for="${tid}"]`);if(!T||!bar)return;
+  bar.querySelectorAll('[data-rf]').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{const f=FMT.find(x=>x[0]===b.dataset.rf);formata(T,f[1],f[2],['h','h2','p'].includes(f[0]))}});
+  const ins=s=>{const p=T.selectionStart??T.value.length,v=T.value,pre=v.slice(0,p),pos=v.slice(p);const a=(pre&&!pre.endsWith('\n')?'\n':'')+s+(pos.startsWith('\n')?'':'\n');T.value=pre+a+pos;const c=pre.length+a.length;T.focus();T.setSelectionRange(c,c)};
+  bar.querySelector('[data-rsep]').onmousedown=e=>e.preventDefault();
+  bar.querySelector('[data-rsep]').onclick=()=>ins('---');
+  bar.querySelector('[data-rimg]').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+    try{toast('Enviando imagem…');const d=f.type==='image/gif'&&f.size<=750000?await lerArq(f):await encolher(f,1100,false);const id=await guardaImg(d);ins('[img:'+id+']');toast('Imagem inserida no texto.')}
+    catch{toast('Não deu para enviar a imagem.')}};
+}
+
 /* ----- Sistemas tab ----- */
 function tabSistemas(){
   const h=isHost(),ss=S.mesa.sistemas||[];
-  $('#tb').innerHTML=`<p class="mu" style="margin-top:0;max-width:62ch">Raças, classes, elementos, ranks, mercado, regras… cada sistema é uma seção com suas entradas.</p>
+  if(S.sisAberto){const i=ss.findIndex(s=>s.id===S.sisAberto);if(i>=0)return verSistema(i);S.sisAberto=null}
+  $('#tb').innerHTML=`<p class="mu" style="margin-top:0;max-width:62ch">Raças, classes, elementos, ranks, mercado, regras… Toque num sistema para ler.</p>
   ${h?'<button class="btn p" id="nS" style="margin-bottom:14px">+ Novo sistema</button>':''}
-  ${ss.length?`<div class="list">${ss.map((s,i)=>{const it=(s.itens||[]).filter(x=>h||!x.secreto);return`<div class="card"><div class="row" style="justify-content:space-between"><h3 style="font-size:21px">${esc(s.nome)}</h3>${h?`<div class="row"><button class="btn g" data-si="${i}">+ Entrada</button><button class="btn g" data-se="${i}">Renomear</button><button class="btn g" data-sd="${i}" aria-label="Apagar sistema">Apagar</button></div>`:''}</div>
-    ${it.length?it.map(x=>`<div style="border-top:1px solid var(--ln);padding:12px 0 4px;margin-top:10px"><div class="row" style="justify-content:space-between"><b>${esc(x.titulo)}${x.secreto?' <span class="tag">oculto dos jogadores</span>':''}</b>${h?`<button class="btn g" data-ie="${i}:${esc(x.id)}" style="min-height:36px;padding:4px 12px">Editar</button>`:''}</div><p class="sm" style="white-space:pre-wrap;margin:6px 0 0">${esc(x.texto)}</p></div>`).join(''):'<p class="mu sm">Sem entradas.</p>'}</div>`}).join('')}</div>`:`<div class="empty">${h?'Nenhum sistema. Crie o primeiro (ex.: Raças).':'O anfitrião ainda não criou sistemas.'}</div>`}`;
-  if(!h)return;
+  ${ss.length?`<div class="grid">${ss.map(s=>{const it=(s.itens||[]).filter(x=>h||!x.secreto);const capa=(it.map(x=>(String(x.texto||'').match(/\[img:([A-Za-z0-9_-]{4,40})\]/)||[])[1]).find(Boolean));
+    return`<button class="sis" data-sis="${esc(s.id)}">${capa?`<img data-img="${esc(capa)}" alt="">`:'<div class="ph"></div>'}<div class="lb"><h3>${esc(s.nome)}</h3><span class="mu sm">${it.length} ${it.length===1?'entrada':'entradas'}${it.length?' · '+esc(it.slice(0,3).map(x=>x.titulo).join(', '))+(it.length>3?'…':''):''}</span></div></button>`}).join('')}</div>`:`<div class="empty">${h?'Nenhum sistema. Crie o primeiro (ex.: Raças).':'O anfitrião ainda não criou sistemas.'}</div>`}`;
+  hidrata($('#tb'));
+  document.querySelectorAll('[data-sis]').forEach(b=>b.onclick=()=>{S.sisAberto=b.dataset.sis;render(true);scrollTo(0,0)});
+  const n=$('#nS');if(n)n.onclick=()=>nomeSist(null,async nome=>{const id=rid();await put('mesa',{...S.mesa,sistemas:[...ss,{id,nome,itens:[]}]});S.sisAberto=id;render(true)});
+}
+function verSistema(i){
+  const h=isHost(),ss=S.mesa.sistemas||[],s=ss[i],it=(s.itens||[]).filter(x=>h||!x.secreto);
   const save=nss=>put('mesa',{...S.mesa,sistemas:nss});
-  $('#nS').onclick=()=>nomeSist(null,nome=>save([...ss,{id:rid(),nome,itens:[]}]));
-  document.querySelectorAll('[data-se]').forEach(b=>b.onclick=()=>{const i=+b.dataset.se;nomeSist(ss[i].nome,nome=>save(ss.map((s,j)=>j===i?{...s,nome}:s)))});
-  document.querySelectorAll('[data-sd]').forEach(b=>b.onclick=async()=>{const i=+b.dataset.sd;if(await ask('Apagar o sistema "'+ss[i].nome+'" e suas entradas?','Apagar'))save(ss.filter((_,j)=>j!==i))});
-  document.querySelectorAll('[data-si]').forEach(b=>b.onclick=()=>editItem(+b.dataset.si,null));
-  document.querySelectorAll('[data-ie]').forEach(b=>b.onclick=()=>{const[i,id]=b.dataset.ie.split(':');editItem(+i,id)});
+  $('#tb').innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:10px"><button class="btn g sm2" id="sBk">← Sistemas</button>${h?'<span class="row" style="gap:6px"><button class="btn g sm2" id="sRn">Renomear</button><button class="btn g sm2" id="sDl">Apagar sistema</button></span>':''}</div>
+  <h2 style="font-size:clamp(28px,6vw,42px)">${esc(s.nome)}</h2>
+  ${it.length>1?`<div class="chips" style="margin:12px 0">${it.map(x=>`<button class="chip" data-go="${esc(x.id)}">${esc(x.titulo)}</button>`).join('')}</div>`:''}
+  ${h?'<button class="btn p" id="sAdd" style="margin:10px 0 14px">+ Entrada</button>':'<div style="height:12px"></div>'}
+  ${it.length?it.map(x=>`<article class="card ent" id="e-${esc(x.id)}"><div class="row" style="justify-content:space-between"><h3 style="font-size:23px">${esc(x.titulo)}</h3>${x.secreto?'<span class="tag">oculto dos jogadores</span>':''}</div><div class="rico">${rico(x.texto)}</div>${h?`<div class="row" style="margin-top:12px"><button class="btn g sm2" data-ie="${esc(x.id)}">Editar entrada</button></div>`:''}</article>`).join(''):'<div class="empty">Sem entradas ainda.</div>'}`;
+  hidrata($('#tb'));
+  $('#sBk').onclick=()=>{S.sisAberto=null;render(true);scrollTo(0,0)};
+  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const e=document.getElementById('e-'+b.dataset.go);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})});
+  if(!h)return;
+  $('#sRn').onclick=()=>nomeSist(s.nome,nome=>save(ss.map((q,j)=>j===i?{...q,nome}:q)));
+  $('#sDl').onclick=async()=>{if(await ask('Apagar o sistema "'+s.nome+'" e suas entradas?','Apagar')){S.sisAberto=null;await save(ss.filter((_,j)=>j!==i))}};
+  $('#sAdd').onclick=()=>editItem(i,null);
+  document.querySelectorAll('[data-ie]').forEach(b=>b.onclick=()=>editItem(i,b.dataset.ie));
 }
 function nomeSist(atual,cb){
   sheet(`<h2>${atual?'Renomear sistema':'Novo sistema'}</h2><label for="sN">Nome</label><input id="sN" maxlength="40" value="${esc(atual||'')}" placeholder="Ex.: Elementos"><div class="acts"><button class="btn g" data-close>Cancelar</button><button class="btn p" id="sOk">Salvar</button></div>`);
-  $('#sOk').onclick=async()=>{const n=$('#sN').value.trim();if(!n)return toast('Dê um nome.');await cb(n);closeSheet()};
+  $('#sOk').onclick=async()=>{const n=$('#sN').value.trim();if(!n)return toast('Dê um nome.');closeSheet();await cb(n)};
 }
 function editItem(i,id){
   const ss=S.mesa.sistemas||[],s=ss[i];if(!s)return;const x=id?(s.itens||[]).find(y=>y.id===id):null;
   sheet(`<h2>${x?'Editar entrada':'Nova entrada'} · ${esc(s.nome)}</h2>
   <label for="iT">Título</label><input id="iT" maxlength="60" value="${esc(x?x.titulo:'')}">
-  <label for="iX">Texto</label><textarea id="iX" maxlength="3000" style="min-height:150px">${esc(x?x.texto:'')}</textarea>
+  <label for="iX">Texto</label>${ricoBar('iX')}<textarea id="iX" maxlength="10000" style="min-height:220px">${esc(x?x.texto:'')}</textarea>
+  <p class="mu sm" style="margin:6px 0 0">Coloque o cursor onde quer a imagem ou o separador e toque no botão.</p>
   <label class="ck"><input type="checkbox" id="iS" ${x&&x.secreto?'checked':''}> Esconder dos jogadores na tela</label>
   <div class="acts"><button class="btn g" data-close>Cancelar</button>${x?'<button class="btn d" id="iD">Apagar</button>':''}<button class="btn p" id="iOk">Salvar</button></div>`);
+  ligaRico('iX');
   const save=its=>put('mesa',{...S.mesa,sistemas:ss.map((q,j)=>j===i?{...q,itens:its}:q)});
-  $('#iOk').onclick=async()=>{const t=$('#iT').value.trim();if(!t)return toast('Dê um título.');const o={id:x?x.id:rid(),titulo:t,texto:$('#iX').value.trim(),secreto:$('#iS').checked};await save(x?s.itens.map(y=>y.id===x.id?o:y):[...(s.itens||[]),o]);closeSheet()};
-  const d=$('#iD');if(d)d.onclick=async()=>{await save(s.itens.filter(y=>y.id!==x.id));closeSheet()};
+  $('#iOk').onclick=async()=>{const t=$('#iT').value.trim();if(!t)return toast('Dê um título.');const o={id:x?x.id:rid(),titulo:t,texto:$('#iX').value.trim(),secreto:$('#iS').checked};
+    if(JSON.stringify({...S.mesa,sistemas:ss}).length>900000)return toast('Os sistemas ficaram grandes demais. Divida o texto em mais entradas.');
+    await save(x?s.itens.map(y=>y.id===x.id?o:y):[...(s.itens||[]),o]);closeSheet()};
+  const d=$('#iD');if(d)d.onclick=async()=>{if(!await ask('Apagar a entrada "'+x.titulo+'"?','Apagar'))return;await save(s.itens.filter(y=>y.id!==x.id))};
 }
 
 /* ---------- login / conta ---------- */
