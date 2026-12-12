@@ -28,7 +28,7 @@ function makeDb(fs) {
     return {
       id: r.id, path,
       get: () => getDoc(r).then(wrapDoc).catch(e => { throw mapErr(e); }),
-      set: data => setDoc(r, data).catch(e => { throw mapErr(e); }),
+      set: (data, o) => (o ? setDoc(r, data, o) : setDoc(r, data)).catch(e => { throw mapErr(e); }),
       delete: () => deleteDoc(r).catch(e => { throw mapErr(e); }),
       onSnapshot: (next, err) => onSnapshot(r, s => next(wrapDoc(s)), e => err && err(mapErr(e))),
       collection: sub => colRef(path + '/' + sub)
