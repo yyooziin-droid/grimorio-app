@@ -2626,7 +2626,7 @@ CHAT
 
 FICHAS
 - O anfitrião cria com **+ Nova ficha** e pode escolher o **Dono da ficha**. O jogador só cria a própria (**+ Criar minha ficha**) quando o anfitrião libera: engrenagem da aba Fichas > **Liberar fichas** / **Trancar fichas**. Na mesma engrenagem: **Editar modelo da ficha** (áreas e campos extras: texto, número, lista, barra etc.).
-- Na criação o jogador escolhe a **Classe** numa lista (só as árvores do tipo Classe; não dá para digitar). Depois só o mestre troca.
+- Na criação o jogador escolhe numa lista cada tipo de árvore marcado "na ficha" (ex.: Classe, Raça). Depois só o mestre troca.
 - Ficha mostra foto, nível (ou NEX), pontos livres, barra de XP, classe e poderes, atributos, habilidades, **Inventário** (itens e dinheiro; só o mestre dá) e anotações.
 - Botão de dado ao lado de cada atributo rola no chat conforme o sistema da mesa.
 - Menu **⋮** da ficha (mestre): Subir de nível, **Árvores do personagem**, **Dar habilidade avulsa**, Editar, Apagar. **Dar XP** sobe de nível sozinho quando atinge a tabela.
@@ -2658,6 +2658,127 @@ PROBLEMAS COMUNS
 - "Notificação não chega": ligue em Sua conta > Notificações e permita no celular; com o app totalmente fechado os avisos não chegam.
 - "Microfone na call": permita o microfone no navegador/celular.
 - Atualizar o app: baixe o APK mais novo em github.com/yyooziin-droid/grimorio-app/releases/latest ou use o site.`;
+/* ---------- respostas prontas do Grimório Agent ---------- */
+const FAQ=[
+ {q:'O que é o Grimório?',k:['o que e o grimorio','pra que serve','para que serve','o que da pra fazer','o que esse app','funcoes do app','como funciona o app'],r:`O Grimório organiza campanhas de RPG de qualquer sistema. Dá para:
+- criar mesas e chamar os amigos por código;
+- montar fichas, atributos com fórmulas e árvores de habilidades;
+- jogar com call de voz e vídeo, chat, dados e locais de cena;
+- registrar regras em **Sistemas** e o que aconteceu no **Diário**.
+Funciona no site e no app, com a mesma conta.`},
+ {q:'Como crio uma mesa?',k:['criar mesa','criar uma mesa','criar rpg','criar um rpg','nova mesa','criar campanha','criar uma campanha','comecar campanha','comecar uma campanha','ser mestre'],r:`1. Na tela inicial, toque em **Criar RPG**.
+2. Dê um nome e escolha "Sua campanha será de quê?" (D&D, Ordem Paranormal, Tormenta20, Cthulhu, Vampiro, **Do meu jeito** ou **Em branco**).
+3. Se quiser, escolha um ícone e se a mesa é privada ou **Online**.
+4. Toque em **Criar**. Você vira o **anfitrião** (mestre) e pode editar tudo depois.`},
+ {q:'Como convido meus amigos?',k:['convid','chamar amig','chamar meus amigos','chamar os amigos','link de convite','codigo da mesa','adicionar jogador','colocar jogador','botar jogador'],r:`1. Dentro da mesa, vá na aba **Início**.
+2. No cartão **Convite**, toque em **Copiar código** (6 letras e números) ou **Enviar link**.
+3. Seu amigo toca em **Entrar com código** na tela inicial e cola o código. O link já abre com o código preenchido.`},
+ {q:'Como entro na mesa de alguém?',k:['entrar com codigo','entrar numa mesa','entrar em uma mesa','entrar na mesa','como entro','participar de uma mesa','participar da mesa'],r:`- **Com código:** na tela inicial, toque em **Entrar com código** e digite o código que o mestre te passou.
+- **Sem conhecer ninguém:** abra **Mesas online** na tela inicial e escolha uma com **Entrar** (entrada livre) ou **Pedir para entrar**.`},
+ {q:'Como abro minha mesa para o público?',k:['mesa online','mesas online','abrir online','mesa publica','gente nova','desconhecid','divulgar minha mesa','limite de jogadores','vagas'],r:`1. Dentro da mesa, vá em **Início** > **Abrir online** (ou escolha **Tipo de mesa: Online** ao criar).
+2. Escolha a entrada: **Entrada livre** ou **Pedir para entrar**.
+3. Escolha se terá limite de jogadores (sem limite, ou quantos quiser, sem contar o mestre).
+A mesa aparece em **Mesas online** para todo mundo.`},
+ {q:'Como aceito pedidos para entrar?',k:['pedido para entrar','pedidos para entrar','aceitar jogador','aceitar pedido','recusar pedido','pedir para entrar','pedido de entrada'],r:`Os pedidos aparecem para o mestre em **Início** e em **Jogadores**, com os botões **Aceitar** e **Recusar**. Quem pediu recebe o aviso da resposta.`},
+ {q:'Como tiro alguém da mesa?',k:['expuls','remover jogador','tirar jogador','tirar alguem','tirar um jogador','kick','banir da mesa','remover da mesa'],r:`1. Vá na aba **Jogadores** (no celular fica em **Mais**).
+2. Toque no **⋮** da pessoa e em **Expulsar da mesa**.
+A pessoa sai e não consegue entrar de novo. Para tirar só de um local de cena, use banir/mutar dentro do local.`},
+ {q:'Como saio de uma mesa?',k:['sair da mesa','sair de uma mesa','deixar a mesa','sair dessa mesa','abandonar a mesa'],r:`Na aba **Início** da mesa, desça até o fim e toque em **Sair da mesa**. Sua ficha continua com o mestre.`},
+ {q:'Como apago uma mesa?',k:['apagar mesa','apagar a mesa','excluir mesa','excluir a mesa','deletar mesa','deletar a mesa','apagar campanha','excluir campanha'],r:`Só o dono pode: na aba **Início**, toque no **⋮** > **Apagar mesa**. Isso apaga tudo (fichas, chats, árvores) e não tem volta. Se quiser guardar, faça antes **Exportar backup (.json)** no mesmo menu.`},
+ {q:'Como mudo o nome ou o ícone da mesa?',k:['nome da mesa','mudar nome da mesa','renomear','icone da mesa','icone','editar mesa','descricao da mesa','imagem da mesa','capa da mesa'],r:`Na aba **Início**, toque em **Editar mesa e atributos**. Ali você muda nome, descrição, ícone e os atributos. Só o anfitrião e os coanfitriões conseguem.`},
+ {q:'Como personalizo as cores da campanha?',k:['tema','cores','cor da mesa','personaliz','visual da mesa','visual da campanha','aparencia da campanha','mudar a cor'],r:`Na aba **Início** da mesa, o mestre toca em **Tema da campanha**. Escolha um tema pronto ou mude cada cor (fundo, cartões, texto, cabeçalho…) e toque em **Salvar**. O tema vale para todos os jogadores da mesa.`},
+ {q:'Como deixo o app claro ou escuro?',k:['modo escuro','modo claro','tema escuro','tema claro','pergaminho','taverna','mais claro','mais escuro'],r:`Toque no seu nome no canto superior direito > **Aparência** e escolha **Taverna** (escuro), **Pergaminho** (claro) ou **Do sistema**. Isso muda só para você.`},
+ {q:'Como faço backup ou duplico uma mesa?',k:['backup','exportar','importar','duplicar','copia da mesa','copiar mesa','reaproveitar'],r:`Na aba **Início**, toque no **⋮**:
+- **Exportar backup (.json):** salva tudo num arquivo.
+- **Duplicar como modelo (sem fichas):** cria outra mesa com as mesmas regras, árvores e atributos.
+Para restaurar, use **Importar backup (.json)** na hora de **Criar RPG**.`},
+ {q:'Como coloco alguém para me ajudar a mestrar?',k:['coanfitri','co-mestre','co mestre','ajudante','moderador','dar cargo','admin da mesa','ajudar a mestrar','outro mestre'],r:`Na aba **Jogadores**, toque no **⋮** da pessoa > **Tornar coanfitrião**. Ela pode editar e moderar a mesa, mas não pode apagar a mesa nem mudar cargos.`},
+ {q:'Como libero a criação de fichas?',k:['liberar ficha','liberar as fichas','liberar a criacao','criar ficha','criar minha ficha','criar uma ficha','fazer ficha','fazer minha ficha','nao consigo criar ficha','nao consigo criar minha ficha','trancar ficha'],r:`O mestre abre a aba **Fichas**, toca na engrenagem e escolhe **Liberar fichas**. Aí cada jogador vê **+ Criar minha ficha**. Para impedir mudanças, use **Trancar fichas**.
+O mestre também pode criar a ficha com **+ Nova ficha** e escolher o **Dono da ficha**.`},
+ {q:'Como adiciono campos na ficha?',k:['modelo da ficha','campo','campos','adicionar campo','personalizar ficha','editar a ficha','mudar a ficha','area da ficha'],r:`Na aba **Fichas**, toque na engrenagem > **Editar modelo da ficha**. Crie áreas e campos de texto, texto longo, número, lista de opções, barra (atual/máximo) ou sim/não. Eles aparecem em todas as fichas.`},
+ {q:'Como escolho classe ou raça?',k:['escolher classe','escolher raca','escolher a classe','escolher a raca','trocar classe','trocar de classe','mudar classe','mudar de classe','raca','classe'],r:`Ao criar sua ficha, escolha nas listas (Classe, Raça ou os tipos que o mestre criou). Depois de criada, só o mestre troca: menu **⋮** da ficha > **Árvores do personagem**.`},
+ {q:'Como crio tipos como raça e classe?',k:['tipo de arvore','tipos de arvore','gerenciar tipos','criar tipo','poderes secundarios','origem','criar raca','criar racas'],r:`1. Na aba **Árvores**, crie ou edite uma árvore.
+2. Ao lado de **Tipo**, toque em **Gerenciar tipos**.
+3. Crie os tipos que quiser (Raça, Classe, Origem, Poderes secundários…).
+4. Marque **na ficha** nos que o jogador escolhe ao criar o personagem. Os outros só o mestre entrega.`},
+ {q:'Como crio uma árvore de habilidades?',k:['criar arvore','nova arvore','criar uma arvore','criar habilidade','criar uma habilidade','nova habilidade','arvore de habilidade','requisito','pre-requisito','prerequisito','imagem na arvore','imagem da habilidade','capa da arvore'],r:`1. Na aba **Árvores**, toque em **+ Nova árvore**, dê nome, tipo e capa.
+2. Toque em **+ Habilidade** e preencha nome, imagem, custo, nível mínimo e requisitos.
+3. Para continuar um ramo, toque numa habilidade > **⋮** > **+ Habilidade depois desta**.`},
+ {q:'Como desbloqueio uma habilidade?',k:['desbloque','upar','comprar habilidade','gastar pontos','gastar meus pontos','pontos livres','evoluir'],r:`Na aba **Árvores**, toque numa habilidade disponível e em **Desbloquear**. Ela gasta seus pontos livres. Se estiver com cadeado, falta nível, pontos ou uma habilidade anterior.`},
+ {q:'Como dou um poder para um jogador?',k:['dar poder','dar um poder','dar habilidade','dar uma habilidade','entregar','dar arvore','dar uma arvore','habilidade avulsa','poder pra','poder para'],r:`Na ficha do jogador, toque no **⋮**:
+- **Árvores do personagem:** dá uma árvore inteira (ex.: um poder ou raça).
+- **Dar habilidade avulsa:** entrega uma habilidade sem gastar pontos e sem requisitos.`},
+ {q:'Por que não vejo a árvore?',k:['nao vejo a arvore','nao aparece a arvore','nao aparece arvore','arvore sumiu','nao vejo minha arvore','tudo preto','cadeado','interrogac'],r:`O jogador só vê as árvores que o personagem tem, e dentro delas as habilidades já liberadas e a próxima. O resto fica escuro com cadeado.
+Faça suas escolhas (classe, raça…) na ficha ou peça ao mestre para entregar a árvore.`},
+ {q:'Como crio atributos?',k:['atributo','atributos','sigla','criar atributo','barra de vida','vida','mana','sanidade','forca'],r:`Na aba **Início** > **Editar mesa e atributos** > **Atributos**. Cada um tem nome, **sigla** (ex.: FOR), cor e tipo:
+- **Barra:** atual/máximo, como vida.
+- **Número:** valor fixo.
+- **Calculado:** vem de uma fórmula.`},
+ {q:'Como faço um atributo que depende de outros?',k:['formula','formulas','calcul','depende de outros','porcentagem','modificador','soma de atributos','media'],r:`Use o tipo **Calculado** e escreva a fórmula com as siglas. Exemplos:
+- **(FOR+VEL)/2**
+- **10+CON*NIVEL**
+- **FOR*30%+VEL*70%**
+- **se(FOR>DES,FOR,DES)**
+Funções: piso(), teto(), arred(), min(), max(), abs(), se(). Em "Mostrar ao lado", **X** é o próprio valor (ex.: piso((X-10)/2) para o modificador do D&D). O app avisa se a fórmula tiver erro.`},
+ {q:'Como rolo dados?',k:['dado','dados','rolar','rolagem','d20','d6','d100','/r','2d6'],r:`- No chat, toque no botão de dado e escolha d4 a d100, quantidade e bônus.
+- Ou digite **/r 2d6+3**.
+- Na ficha, o dado ao lado de cada atributo rola conforme o sistema da mesa.`},
+ {q:'Como funcionam os níveis e o XP?',k:['nivel','niveis','xp','experiencia','subir de nivel','nex','tabela de nivel','level'],r:`Na aba **Início** > **Níveis e XP** > **Editar níveis**, monte a tabela (XP de cada nível e pontos ganhos), ou use o gerador. Quando o mestre dá XP, a ficha sobe de nível sozinha ao bater a meta. Também dá para usar **NEX** no lugar de nível.`},
+ {q:'Como funciona a aba Sessão?',k:['sessao','dar xp','npc','npcs','notas secretas','painel do mestre','ajustar vida'],r:`A aba **Sessão** (em **Mais**) é só do mestre:
+- ajusta atributos de todos com − e +;
+- dá XP;
+- cria **NPCs** com nome e imagem;
+- guarda **Notas secretas do mestre**.`},
+ {q:'Como dou itens ou dinheiro?',k:['inventario','item','itens','dinheiro','ouro','moeda','equipamento'],r:`Na ficha do personagem, o mestre usa o **Inventário** para adicionar itens e dinheiro. O jogador vê, mas só o mestre altera.`},
+ {q:'Como entro na call?',k:['call','chamada de voz','canal de voz','entrar na call','voz da mesa','falar com a mesa'],r:`Vá na aba **Mesa** e toque para entrar na call. Os botões embaixo são microfone, câmera, compartilhar tela, ensurdecer, configurações (engrenagem) e o vermelho para sair. Fora da aba aparece a barrinha "Voz conectada".`},
+ {q:'Meu microfone não funciona',k:['microfone','mic','me escuta','me escutam','me ouve','me ouvem','escuta','escutam','ouve','ouvem','nao me escutam','nao me ouvem','nao escuto','nao ouco','audio','eco','ruido','apertar para falar','volume'],r:`1. Permita o microfone no navegador ou no celular, quando ele pedir.
+2. Na call, toque na seta ao lado do microfone e escolha o aparelho certo.
+3. Na engrenagem, veja o nível do microfone, eco, ruído e ganho.
+4. Para ajustar alguém específico, toque nos **⋯** do quadro dela e mude o volume.
+No PC: Ctrl+Shift+M liga e desliga o microfone.`},
+ {q:'Como ligo a câmera ou compartilho a tela?',k:['camera','webcam','compartilhar tela','compartilhar a tela','transmitir','stream'],r:`Na call, toque no botão da câmera (a seta escolhe a câmera e a qualidade) ou no de compartilhar tela. Compartilhar tela só funciona no site pelo computador.`},
+ {q:'Como coloco música na call?',k:['musica','/p','youtube','som ambiente','tocar musica','/pular','/parar','/fila','playlist'],r:`O mestre ou coanfitrião escreve no chat **/p** seguido de um link do YouTube ou de um arquivo de áudio. Se já tiver música tocando, entra na fila.
+Comandos: **/pular**, **/parar**, **/fila**. Cada um pode baixar o volume só pra si dentro da call.
+Para som de fundo de uma cena, use a música ambiente dos **Locais**.`},
+ {q:'Como formato texto ou mando imagem no chat?',k:['formatar','formatacao','negrito','italico','imagem','gif','foto no chat','anexo','anexar','spoiler','mandar imagem','mandar video'],r:`- **Aa** na caixa de texto abre negrito, itálico, sublinhado, riscado, destaque, tamanhos e spoiler.
+- O botão de imagem anexa imagem ou GIF (até 400 KB).
+- Para vídeo, cole um link do YouTube ou de .mp4.`},
+ {q:'Como falo como meu personagem ou um NPC?',k:['falando como','falar como','personagem no chat','npc no chat','como personagem','mandar como npc'],r:`Toque no avatar ao lado da caixa de texto (**Falando como**) e escolha você, seu personagem ou, se for o mestre, um NPC. A mensagem sai com o nome e a foto escolhidos.`},
+ {q:'Como crio um local de cena?',k:['local','locais','cena','criar local','criar um local','fundo do chat','ambiente'],r:`Na aba **Locais**, o mestre cria um chat de cena com nome, descrição, imagem de capa (vira o fundo do chat) e música ambiente. Também dá para fixar, bloquear (só avisos), banir e mutar dentro do local.`},
+ {q:'Não consigo escrever no local',k:['nao consigo escrever','nao consigo mandar mensagem','nao consigo falar no chat','mutad','local bloqueado','fui banido'],r:`O local pode estar **bloqueado** (só avisos do mestre) ou você foi mutado ou banido nele. Fale com o mestre pelo chat geral da aba **Mesa**.`},
+ {q:'Para que serve o Diário?',k:['diario','historico','registro da sessao','resumo da sessao','o que aconteceu'],r:`No **Diário** (em **Mais**), o mestre registra cada sessão com **+ Nova sessão**: título, data, quem participou e o texto. Todos os jogadores podem ler.`},
+ {q:'Para que serve a aba Sistemas?',k:['sistema','sistemas','regras','compendio','lore','magias'],r:`**Sistemas** é o livro de regras da mesa: raças, magias, mercado, lore… Cada sistema é uma página com entradas que aceitam formatação, imagens e separadores. O mestre pode deixar entradas secretas.`},
+ {q:'Como busco algo na mesa?',k:['buscar','pesquisar','procurar','lupa','achar'],r:`Toque na lupa no topo da mesa. Ela busca em sistemas, habilidades, fichas, itens, locais e diário.`},
+ {q:'Como mando mensagem no privado?',k:['privado','mensagem privada','dm','conversa privada','mandar mensagem','chat privado','direct'],r:`Abra o perfil da pessoa (aba **Jogadores**, ou toque na foto dela no chat) e toque em **Mandar mensagem**. Suas conversas ficam no ícone de balão no topo da tela. Dá para mandar texto, foto, vídeo por link e fazer chamada.`},
+ {q:'Como adiciono amigos?',k:['amigo','amigos','adicionar amigo','id de amigo','pedido de amizade','amizade'],r:`- No perfil da pessoa, toque em **Adicionar amigo**.
+- Ou abra o balão no topo > aba **Amigos** e adicione pelo **ID de amigo**. Ali também dá para copiar o seu ID e aceitar pedidos.`},
+ {q:'Como faço uma ligação privada?',k:['ligo pra','ligar pra','ligar para','ligacao pra','ligar','ligacao','chamada de video','chamada privada','telefonar','fazer chamada'],r:`Numa conversa privada, toque no telefone (voz) ou na câmera (vídeo). A outra pessoa vê "está te chamando" e pode **Atender** ou **Recusar**.`},
+ {q:'Como mudo minha foto ou meu nome?',k:['foto de perfil','foto do perfil','minha foto','avatar','mudar meu nome','trocar meu nome','nome de jogador','perfil','sobre voce','apelido','nick'],r:`Toque no seu nome no canto superior direito para abrir **Sua conta**. Ali você muda a **Foto do perfil**, o nome de jogador e o **Sobre você**.`},
+ {q:'Como bloqueio ou denuncio alguém?',k:['bloquear','bloqueio','denunci','report','assedio','ofens','xingou','me xingando','chato'],r:`Abra o perfil da pessoa:
+- **Bloquear:** ela some das suas conversas, as mensagens dela ficam ocultas e você não ouve o áudio dela.
+- **⚑ Denunciar:** escolha o motivo; a denúncia vai para a equipe do Grimório.`},
+ {q:'Como apago minha conta?',k:['apagar conta','apagar minha conta','excluir conta','excluir minha conta','deletar conta','deletar minha conta','cancelar conta'],r:`Em **Sua conta** (seu nome no topo), toque em **Apagar minha conta** e confirme com a senha. Isso apaga seu perfil, amigos, conversas e as mesas que você criou. Não tem volta.`},
+ {q:'Esqueci minha senha',k:['senha','esqueci','recuperar','redefinir','login','entrar na conta','criar conta','cadastro','cadastrar'],r:`Na tela de login, toque em **Esqueci a senha** e digite seu e-mail para receber o link. Para criar uma conta nova, use a mesma tela com e-mail e senha.`},
+ {q:'Como ligo as notificações?',k:['notifica','aviso','avisos','alerta','nao recebo','nao chega'],r:`Em **Sua conta** > **Notificações**, ligue e permita no celular ou navegador. Os avisos chegam com o app aberto ou em segundo plano. Com o app totalmente fechado, não chegam.`},
+ {q:'Como baixo o app?',k:['baixar','apk','instalar','celular','android','iphone','ios','computador','pc','windows','atualizar o app','atualizacao','versao nova','play store'],r:`Na tela inicial, toque em **Baixar app**:
+- **Android:** baixe o APK e permita instalar "desta fonte". Para atualizar, é só baixar o novo e instalar por cima.
+- **Computador:** no Chrome ou Edge, toque em **Instalar no computador**.
+- **iPhone:** no Safari, toque em **Compartilhar** > **Adicionar à Tela de Início**.`},
+ {q:'Achei um bug, o que faço?',k:['bug','erro','travou','trava','problema','fale conosco','suporte','contato','reclamacao','sugestao','nao funciona'],r:`Em **Sua conta** (seu nome no topo), toque em **Fale conosco / reportar erro** e conte o que aconteceu. A mensagem vai direto para a equipe do Grimório.`},
+ {q:'O Grimório é pago?',k:['pago','pagar','gratis','gratuito','preco','quanto custa','custa','assinatura'],r:`Não, o Grimório é gratuito para mestres e jogadores.`},
+ {q:'O que vocês fazem com meus dados?',k:['privacidade','termos','meus dados','lgpd','seguranca dos dados','gravam'],r:`Os detalhes estão em **Sua conta** > **Termos e privacidade**. As calls não são gravadas, e você pode apagar sua conta quando quiser.`}
+];
+const faqNorm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9/?\s-]/g,' ').replace(/\s+/g,' ').trim();
+const FAQ_STOP=new Set('como que o a os as um uma uns umas de do da dos das no na nos nas em pra pro para por eu me meu minha meus minhas mim e se com ao aos faco faz fazer posso pode quero queria tem ter onde qual quais isso esse essa este esta ele ela voce vc app aplicativo ser sou esta estou ta to ja la aqui ai so mais muito tipo coisa jeito algum alguma algo alguem ninguem consigo conseguir preciso dar dou deixo deixar mudar mudo coloco colocar botar boto tem'.split(' '));
+const faqTok=s=>faqNorm(s).split(' ').filter(w=>w&&!FAQ_STOP.has(w)).map(w=>w.length<=3?w:w.slice(0,Math.min(w.length-1,6)));
+const faqBate=(a,b)=>a===b||(a.length>=3&&b.length>=3&&(a.startsWith(b)||b.startsWith(a)));
+FAQ.forEach(f=>{f.kn=f.k.map(k=>({k:faqNorm(k),re:new RegExp('(^|[^a-z0-9])'+faqNorm(k).replace(/[.*+?^${}()|[\]\\/]/g,'\\$&')),w:faqNorm(k).split(' ').length}));f.tk=[...new Set([...f.k.flatMap(faqTok),...faqTok(f.q)])]});
+const FAQ_DF={};FAQ.forEach(f=>f.tk.forEach(t=>FAQ_DF[t]=(FAQ_DF[t]||0)+1));
+const faqIdf=t=>Math.log(1+FAQ.length/(FAQ_DF[t]||1));
+function faqBusca(txt){const t=' '+faqNorm(txt)+' ',qt=[...new Set(faqTok(txt))];
+  return FAQ.map((f,i)=>{let s=0;f.kn.forEach(x=>{if(x.re.test(t))s+=x.w*1.5});
+    qt.forEach(q=>{let b=0;f.tk.forEach(e=>{if(faqBate(q,e))b=Math.max(b,faqIdf(e))});s+=b});
+    if(faqNorm(f.q)===faqNorm(txt))s+=100;return{f,i,s}}).filter(x=>x.s>=4.2).sort((a,b)=>b.s-a.s)}
 const AG={hist:[],conv:null,ocupado:false};
 function agenteContexto(){
   const onde=S.view==='mesa'&&S.mesa?`A pessoa está na mesa "${S.mesa.nome}", aba ${(TABS.find(t=>t[0]===S.tab)||['','?'])[1]}${S.localAberto?' (dentro de um local)':''}, como ${isDono()?'anfitrião (dono)':isHost()?'coanfitrião':'jogador'}. Modelo da mesa: ${S.mesa.modelo||'não informado'}.`:'A pessoa está na tela inicial (lista de mesas).';
@@ -2666,24 +2787,30 @@ function agenteContexto(){
 function agenteLimite(){const k='rpgf.ag.uso',agora=Date.now();const u=LS.get(k,[]).filter(t=>agora-t<3600e3);if(u.length>=25)return false;u.push(agora);LS.set(k,u);return true}
 const agMd=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|\n)\s*[-*] /g,'$1• ').replace(/\n/g,'<br>');
 function agenteRender(){const b=$('#agMs');if(!b)return;
-  b.innerHTML=(AG.hist.length?'':`<div class="agbem"><span class="agav big">${ic('agente')}</span><b>Olá! Eu sou o Grimório Agent.</b><span>Pergunte como fazer qualquer coisa no app: criar mesa, fichas, árvores, fórmulas, chat…</span><div class="chips agsug">${['Como convido meus amigos?','Como libero a criação de fichas?','Como faço um atributo que depende de outros?','Como dou um poder pra um jogador?','Como funciona a aba Sessão?'].map(q=>`<button class="chip" data-agq="${esc(q)}">${esc(q)}</button>`).join('')}</div></div>`)+
-  AG.hist.map(m=>`<div class="agm ${m.eu?'eu':''}">${m.eu?'':`<span class="agav">${ic('agente')}</span>`}<div class="agb">${m.eu?esc(m.t).replace(/\n/g,'<br>'):m.t?agMd(m.t):'<span class="agdig"><i></i><i></i><i></i></span>'}${m.erro?`<span class="agerr">${esc(m.erro)}</span>`:''}</div></div>`).join('');
+  b.innerHTML=(AG.hist.length?'':`<div class="agbem"><span class="agav big">${ic('agente')}</span><b>Olá! Eu sou o Grimório Agent.</b><span>Pergunte como fazer qualquer coisa no app: criar mesa, fichas, árvores, fórmulas, chat…</span><div class="chips agsug">${['Como convido meus amigos?','Como libero a criação de fichas?','Como faço um atributo que depende de outros?','Como dou um poder para um jogador?','Como funciona a aba Sessão?'].map(q=>`<button class="chip" data-agq="${esc(q)}">${esc(q)}</button>`).join('')}</div></div>`)+
+  AG.hist.map(m=>`<div class="agm ${m.eu?'eu':''}">${m.eu?'':`<span class="agav">${ic('agente')}</span>`}<div class="agb">${m.eu?esc(m.t).replace(/\n/g,'<br>'):m.t?agMd(m.t):'<span class="agdig"><i></i><i></i><i></i></span>'}${m.erro?`<span class="agerr">${esc(m.erro)}</span>`:''}${m.rel&&m.rel.length?`<div class="chips agsug" style="margin-top:8px">${m.rel.map(q=>`<button class="chip" data-agq="${esc(q)}">${esc(q)}</button>`).join('')}</div>`:''}</div></div>`).join('');
   b.scrollTop=b.scrollHeight;b.querySelectorAll('[data-agq]').forEach(x=>x.onclick=()=>agentePergunta(x.dataset.agq))}
+const FAQ_TOPICOS=['Como crio uma mesa?','Como convido meus amigos?','Como libero a criação de fichas?','Como crio uma árvore de habilidades?','Meu microfone não funciona','Achei um bug, o que faço?'];
 async function agentePergunta(txt){
   txt=String(txt||'').trim().slice(0,600);if(!txt||AG.ocupado)return;
-  if(!api||!api.ia){AG.hist.push({eu:true,t:txt},{t:'',erro:'O Grimório Agent precisa de internet e da conta conectada.'});return agenteRender()}
-  if(!agenteLimite()){AG.hist.push({eu:true,t:txt},{t:'',erro:'Você fez muitas perguntas na última hora. Espere um pouco e tente de novo.'});return agenteRender()}
+  const T0=$('#agT');if(T0)T0.value='';
+  const ach=faqBusca(txt);
+  if(ach.length){AG.ocupado=true;const r={t:''};AG.hist.push({eu:true,t:txt},r);agenteRender();await new Promise(z=>setTimeout(z,450));
+    r.t=ach[0].f.r;r.rel=ach.slice(1,3).filter(x=>x.s>=ach[0].s*.6&&x.s<100).map(x=>x.f.q);AG.ocupado=false;return agenteRender()}
+  const semIA=r=>{r.t='Não achei uma resposta pronta pra isso. Tente perguntar de outro jeito, escolha um dos assuntos abaixo ou mande sua dúvida em **Sua conta** > **Fale conosco**.';r.erro='';r.rel=FAQ_TOPICOS};
+  if(!api||!api.ia){const r={};semIA(r);AG.hist.push({eu:true,t:txt},r);return agenteRender()}
+  if(!agenteLimite()){const r={};semIA(r);AG.hist.push({eu:true,t:txt},r);return agenteRender()}
   AG.ocupado=true;const r={t:''};AG.hist.push({eu:true,t:txt},r);agenteRender();const T=$('#agT');if(T)T.value='';
   try{
     if(!AG.conv)AG.conv=api.ia(AGENTE_GUIA_FINAL()).conversa([]);
     await AG.conv.enviar(agenteContexto()+'\n'+txt,parcial=>{r.t=parcial;agenteRender()});
-    if(!r.t)r.erro='Não consegui responder agora. Tente reformular.';
-  }catch(e){const m=String(e.message||'');r.erro=/quota|429|exhaust/i.test(m)?'O Agent atingiu o limite gratuito por agora. Tente mais tarde.':/app.?check|attest|403|permission|not been used|disabled/i.test(m)?'O Grimório Agent ainda está sendo ativado. Tente mais tarde.':'Não consegui responder agora (sem conexão?). Tente de novo.';AG.conv=null}
+    if(!r.t)semIA(r);
+  }catch(e){semIA(r);AG.conv=null}
   AG.ocupado=false;agenteRender();
 }
 const AGENTE_GUIA_FINAL=()=>AGENT_GUIA;
 function abrirAgente(){
-  sheet(`<div class="aghd"><span class="agav">${ic('agente')}</span><div><h2 style="margin:0">Grimório Agent</h2><span class="mu sm">Tira dúvidas sobre o app · IA pode errar</span></div></div>
+  sheet(`<div class="aghd"><span class="agav">${ic('agente')}</span><div><h2 style="margin:0">Grimório Agent</h2><span class="mu sm">Tira dúvidas sobre o app</span></div></div>
   <div id="agMs" class="agms"></div>
   <div class="agin"><textarea id="agT" rows="1" maxlength="600" placeholder="Pergunte como fazer algo…"></textarea><button class="snd" id="agS" aria-label="Enviar">${ic('enviar')}</button></div>
   ${AG.hist.length?'<button class="btn g sm2" id="agN" style="margin-top:8px">Nova conversa</button>':''}`);
