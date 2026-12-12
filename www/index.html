@@ -1062,12 +1062,16 @@ function depthMap(nos){
   nos.forEach(n=>f(n.id));return d;
 }
 function descend(nos,id){const out=new Set();let add=true;while(add){add=false;for(const n of nos)if(!out.has(n.id)&&(n.req||[]).some(r=>r===id||out.has(r))){out.add(n.id);add=true}}return out}
+const moedaArv=a=>a&&a.moeda?ganhosM(S.mesa).find(g=>g.id===a.moeda)||null:null;
+const nomeMoedaArv=a=>{const g=moedaArv(a);return g?g.nome:(S.mesa.moeda||'Pontos')};
+const saldoArv=(f,a)=>{const g=moedaArv(a);return g?num(((f&&f.ganhos)||{})[g.id]):num(f&&f.pontos)};
+function gastaArv(f,a,d){const g=moedaArv(a);if(!g)return{...f,pontos:num(f.pontos)-d};return{...f,ganhos:{...(f.ganhos||{}),[g.id]:num((f.ganhos||{})[g.id])-d}}}
 function estado(a,n,f){
   if(!f)return'neutro';const has=f.skills||[];
   if(has.includes(a.id+':'+n.id))return'on';
   if(!(n.req||[]).every(r=>has.includes(a.id+':'+r)))return'off';
   if(num(f.nivel,1)<num(n.nivel,1))return'nivel';
-  return num(f.pontos)>=num(n.custo,1)?'pode':'caro';
+  return saldoArv(f,a)>=num(n.custo,1)?'pode':'caro';
 }
 function tabArvores(){
   const h=isHost();
@@ -1076,14 +1080,14 @@ function tabArvores(){
     if(!fv.length){$('#tb').innerHTML=`<div class="empty">${ic('arvores','big')}<b>Nenhuma árvore ainda</b><span>${arvClasses().length?'Faça suas escolhas na ficha (Editar minha ficha) ou peça ao mestre.':'O mestre ainda não te deu nenhuma árvore.'}</span></div>`;return}}
   const lista=h?S.arvores:arvoresDe(S.fichas.find(x=>x.id===S.ficha));
   const a=lista.find(x=>x.id===S.arv),f=S.fichas.find(x=>x.id===S.ficha);
-  const moeda=S.mesa.moeda||'Pontos';
+  const moeda=nomeMoedaArv(a);
   $('#tb').innerHTML=`
   <div class="chips">${lista.map(x=>`<button class="chip" data-arv="${esc(x.id)}" aria-pressed="${x.id===S.arv}">${esc(x.nome)}${h?`<i class="tpa">${esc(tipoNome(tipoArv(x)).toLowerCase())}</i>`:''}</button>`).join('')}${h?'<button class="chip" id="nArv">+ Nova árvore</button>':''}</div>
   ${h&&a?`<div class="seg" role="tablist"><button data-md="ed" aria-pressed="${!S.ficha}">${ic('engrenagem','ics')} Editar árvore</button><button data-md="pg" aria-pressed="${!!S.ficha}">${ic('fichas','ics')} Ver progresso de uma ficha</button></div>`:''}
   ${!a?`<div class="empty" style="margin-top:14px">${h?'Crie a primeira árvore de habilidades.':'O anfitrião ainda não criou árvores.'}</div>`:`
   <div class="row" style="margin-top:14px;justify-content:space-between">
     <div style="flex:1 1 240px;${h&&!S.ficha?'display:none':''}"><label for="fSel" style="margin-top:0">Ficha</label><select id="fSel"><option value="" ${h?'':'disabled'}>— escolher ficha —</option>${(h?S.fichas:minhasFichas()).map(x=>`<option value="${esc(x.id)}" ${x.id===S.ficha?'selected':''}>${esc(x.nome)} · nv ${esc(x.nivel??1)}</option>`).join('')}</select></div>
-    ${f?`<div style="text-align:end"><span class="mu sm">${esc(moeda)} livres</span><div class="pts" id="ptsN">${esc(num(f.pontos))}</div></div>`:''}
+    ${f?`<div style="text-align:end"><span class="mu sm">${esc(moeda)} livres</span><div class="pts" id="ptsN">${esc(saldoArv(f,a))}</div></div>`:''}
   </div>
   ${okImg(a.capa)?`<img class="cover" src="${esc(a.capa)}" alt="">`:''}
   ${a.desc?`<p class="mu sm" style="margin:10px 0 0;white-space:pre-wrap">${esc(a.desc)}</p>`:''}
@@ -1117,7 +1121,7 @@ function verNo(a,id){
   const nome=r=>{const x=(a.nos||[]).find(y=>y.id===r);return x?x.nome:'?'};
   const msg={on:'Desbloqueada nesta ficha.',pode:'Pronta para desbloquear.',off:'Precisa das habilidades anteriores.',nivel:'Precisa de nível '+num(n.nivel,1)+'.',caro:'Faltam pontos.'}[st]||'';
   sheet(`${okImg(n.img)||n.imgId?`<img ${okImg(n.img)?`src="${esc(n.img)}"`:`data-img="${esc(n.imgId)}"`} alt="" class="noimg">`:''}<h2>${esc(n.nome)}</h2><p style="white-space:pre-wrap">${esc(n.desc||'Sem descrição.')}</p>
-  <div class="row"><span class="tag a">Custo ${esc(num(n.custo,1))}</span><span class="tag">Nível mínimo ${esc(num(n.nivel,1))}</span></div>
+  <div class="row"><span class="tag a">Custo ${esc(num(n.custo,1))} ${esc(nomeMoedaArv(a))}</span><span class="tag">Nível mínimo ${esc(num(n.nivel,1))}</span></div>
   ${(n.req||[]).length?`<p class="sm mu">Requer: ${n.req.map(r=>esc(nome(r))).join(', ')}</p>`:'<p class="sm mu">Habilidade inicial, sem requisito.</p>'}
   ${f?`<p class="sm"><b>${esc(f.nome)}:</b> ${esc(msg)}</p>`:''}
   <div class="acts">
@@ -1128,9 +1132,9 @@ function verNo(a,id){
   </div>
   ${f&&!canPlay(f)&&st==='pode'?'<p class="mu sm">Essa ficha não é sua: só o dono dela ou o anfitrião desbloqueiam.</p>':''}`);
   hidrata($('#shb'));
-  const up=$('#up');if(up)up.onclick=async()=>{up.disabled=true;const nf={...f,skills:[...(f.skills||[]),a.id+':'+n.id],pontos:num(f.pontos)-num(n.custo,1)};if(await put('fichas',nf)){closeSheet();toast(n.nome+' desbloqueada!')}else up.disabled=false};
+  const up=$('#up');if(up)up.onclick=async()=>{up.disabled=true;const nf={...gastaArv(f,a,num(n.custo,1)),skills:[...(f.skills||[]),a.id+':'+n.id]};if(await put('fichas',nf)){closeSheet();toast(n.nome+' desbloqueada!')}else up.disabled=false};
   const tirar=async()=>{const ds=descend(a.nos,n.id);const tira=[n.id,...ds].filter(x=>(f.skills||[]).includes(a.id+':'+x));const dev=tira.reduce((s,x)=>s+num(((a.nos||[]).find(y=>y.id===x)||{}).custo,1),0);
-    await put('fichas',{...f,skills:(f.skills||[]).filter(k=>!tira.map(x=>a.id+':'+x).includes(k)),pontos:num(f.pontos)+dev});closeSheet();toast('Devolvidos '+dev+' pontos.')};
+    await put('fichas',{...gastaArv(f,a,-dev),skills:(f.skills||[]).filter(k=>!tira.map(x=>a.id+':'+x).includes(k))});closeSheet();toast('Devolvidos '+dev+' '+nomeMoedaArv(a)+'.')};
   const ed=$('#ed');if(ed)ed.onclick=()=>editNo(a,n);
   const nm=$('#noMn');if(nm)nm.onclick=()=>abrirMenu(n.nome,[
     ...(f&&st==='on'?[{t:'Remover de '+f.nome+' e devolver pontos',fn:tirar}]:[]),
@@ -1143,12 +1147,15 @@ function editArvore(a,rasc){
   sheet(`<h2>${a?'Editar árvore':'Nova árvore'}</h2>
   <label for="aN">Nome</label><input id="aN" maxlength="40" value="${esc(rasc?rasc.nome:a?a.nome:'')}" placeholder="Ex.: Mago de Fogo, Elfo, Ladino…">
   <label for="aT">Tipo</label><div class="row" style="flex-wrap:nowrap;gap:8px"><select id="aT" style="flex:1">${tiposArv().map(t=>`<option value="${esc(t.id)}" ${t.id===tv?'selected':''}>${esc(t.nome)} ${t.ficha?'(o jogador escolhe na ficha)':'(só o mestre dá)'}</option>`).join('')}</select><button class="btn g sm2" id="aTg" type="button">Gerenciar tipos</button></div>
+  <label for="aMo">Pontos usados para upar</label><div class="row" style="flex-wrap:nowrap;gap:8px"><select id="aMo" style="flex:1"><option value="">${esc(S.mesa.moeda||'Pontos')} (padrão)</option>${ganhosM(S.mesa).map(g=>`<option value="${esc(g.id)}" ${(rasc?rasc.moeda:a&&a.moeda)===g.id?'selected':''}>${esc(g.nome)}</option>`).join('')}</select><button class="btn g sm2" id="aMoN" type="button">Criar pontos</button></div>
+  <p class="mu sm" style="margin:4px 0 0">As habilidades desta árvore vão custar esses pontos. Ex.: "Pontos de raça" só para as árvores de raça.</p>
   <label for="aD">Descrição</label><textarea id="aD" maxlength="3000" style="min-height:120px">${esc(rasc?rasc.desc:a?a.desc:'')}</textarea>
   ${pickHTML('Imagem de capa da árvore',a&&a.capa,true)}
   <div class="acts"><button class="btn g" data-close>Cancelar</button><button class="btn p" id="aOk">Salvar</button></div>`);
   const img=pickBind(a&&a.capa,480,false);
-  $('#aTg').onclick=()=>{const r={nome:$('#aN').value,desc:$('#aD').value,tipo:$('#aT').value};editTipos(()=>editArvore(a&&S.arvores.find(x=>x.id===a.id)||a,{...r,tipo:tiposArv().some(t=>t.id===r.tipo)?r.tipo:tiposArv()[0].id}))};
-  $('#aOk').onclick=async()=>{const nome=$('#aN').value.trim();if(!nome)return toast('Dê um nome à árvore.');const obj=a?{...a,nome,desc:$('#aD').value.trim(),tipo:$('#aT').value}:{id:rid(),nome,desc:$('#aD').value.trim(),tipo:$('#aT').value,nos:[]};if(img())obj.capa=img();else delete obj.capa;S.arv=obj.id;await put('arvores',obj);closeSheet();render()};
+  $('#aMoN').onclick=()=>{const r={nome:$('#aN').value,desc:$('#aD').value,tipo:$('#aT').value,moeda:$('#aMo').value},antes=ganhosM(S.mesa).map(g=>g.id);editGanhos(()=>{const nv=ganhosM(S.mesa).filter(g=>!antes.includes(g.id));if(nv.length)r.moeda=nv[nv.length-1].id;if(r.moeda&&!ganhosM(S.mesa).some(g=>g.id===r.moeda))r.moeda='';editArvore(a&&S.arvores.find(x=>x.id===a.id)||a,r)},true)};
+  $('#aTg').onclick=()=>{const r={nome:$('#aN').value,desc:$('#aD').value,tipo:$('#aT').value,moeda:$('#aMo').value};editTipos(()=>editArvore(a&&S.arvores.find(x=>x.id===a.id)||a,{...r,tipo:tiposArv().some(t=>t.id===r.tipo)?r.tipo:tiposArv()[0].id}))};
+  $('#aOk').onclick=async()=>{const nome=$('#aN').value.trim();if(!nome)return toast('Dê um nome à árvore.');const obj=a?{...a,nome,desc:$('#aD').value.trim(),tipo:$('#aT').value}:{id:rid(),nome,desc:$('#aD').value.trim(),tipo:$('#aT').value,nos:[]};const mo=$('#aMo').value;if(mo)obj.moeda=mo;else delete obj.moeda;if(img())obj.capa=img();else delete obj.capa;S.arv=obj.id;await put('arvores',obj);closeSheet();render()};
 }
 function editNo(a,n,pai){
   const nos=a.nos||[],bloq=n?descend(nos,n.id):new Set();
@@ -2087,13 +2094,13 @@ function distribuirPontos(fid){
     else nf.attrs={...(ff.attrs||{}),[aid]:C2.val(x)+p};
     if(await put('fichas',nf)){toast('+'+p+' em '+x.nome);const i=S.fichas.findIndex(y=>y.id===fid);if(i>=0)S.fichas[i]=nf;distribuirPontos(fid)}else b.disabled=false});
 }
-function editGanhos(){
+function editGanhos(volta,novo){
   const m=S.mesa;let L=JSON.parse(JSON.stringify(ganhosM(m)));const at=(m.atributos||[]).filter(x=>x.tipo!=='calc');
   const draw=()=>{sheet(`<h2>O que ganha por nível</h2><p class="mu sm">Escolha tudo o que o personagem recebe ao subir de nível. Adicione, mude ou tire à vontade.</p>
   <div class="card" style="background:var(--bg);padding:12px"><b>${esc(m.moeda||'Pontos')}</b> <span class="mu sm">(usados para desbloquear habilidades nas árvores)</span><p class="mu sm" style="margin:4px 0 0">${tabNiv(m)?'Definidos por nível na tabela de <b>Níveis e XP</b>. Coloque 0 na tabela se não quiser usar.':'Ganha '+esc(m.pontosPorNivel??2)+' por nível (muda em Editar mesa). Coloque 0 se não quiser usar.'}</p></div>
   <div id="gnL">${L.map((g,i)=>`<div class="card gne" style="padding:12px;margin-top:10px">
     <div class="row" style="flex-wrap:nowrap;gap:8px"><input data-gn="${i}" maxlength="30" value="${esc(g.nome)}" placeholder="Ex.: Pontos de atributo, Talentos, Perícias…" aria-label="Nome" style="flex:1"><button class="btn g sm2" data-gx="${i}" aria-label="Tirar">×</button></div>
-    <label>Tipo</label><select data-gt="${i}"><option value="attr" ${g.tipo==='attr'?'selected':''}>Pontos de atributo (o jogador distribui nos atributos)</option><option value="cont" ${g.tipo!=='attr'?'selected':''}>Contador livre (talentos, perícias, magias… usados na mesa)</option></select>
+    <label>Tipo</label><select data-gt="${i}"><option value="attr" ${g.tipo==='attr'?'selected':''}>Pontos de atributo (o jogador distribui nos atributos)</option><option value="cont" ${g.tipo!=='attr'?'selected':''}>Contador livre (talentos, pontos de raça… gastos em árvores ou na mesa)</option></select>
     <div class="two"><div><label>Ganha</label><input type="number" min="0" data-gq="${i}" value="${esc(num(g.qtd,1))}"></div><div><label>A cada quantos níveis</label><input type="number" min="1" data-gc="${i}" value="${esc(Math.max(1,num(g.cada,1)))}"></div></div>
     <div class="two"><div><label>Começa com</label><input type="number" min="0" data-gi="${i}" value="${esc(num(g.ini))}"></div>${g.tipo==='attr'?`<div><label>Cada ponto aumenta</label><input type="number" min="1" data-gp="${i}" value="${esc(Math.max(1,num(g.passo,1)))}"></div>`:'<div></div>'}</div>
     ${g.tipo==='attr'?`<label>Em quais atributos pode usar</label>${at.length?`<div class="chips" style="flex-wrap:wrap">${at.map(x=>`<label class="ck" style="margin:0 10px 0 0"><input type="checkbox" data-ga="${i}" value="${esc(x.id)}" ${!(g.attrs||[]).length||(g.attrs||[]).includes(x.id)?'checked':''}> ${esc(x.nome)}</label>`).join('')}</div>`:'<p class="mu sm">Crie atributos em Editar mesa e atributos.</p>'}`:''}
@@ -2108,8 +2115,9 @@ function editGanhos(){
     $('#gnB').onclick=()=>{le();if(L.length>=10)return toast('Máximo de 10 ganhos.');L.push({id:rid(),nome:'',tipo:'cont',ini:0,qtd:1,cada:1});draw();const u=$('#shb').querySelectorAll('[data-gn]');u[u.length-1].focus()};
     $('#gnOk').onclick=async()=>{le();for(const g of L){g.nome=g.nome.trim().slice(0,30);if(!g.nome)return toast('Dê nome a todos os ganhos.')}
       const ok=L.map(g=>{const o={id:g.id,nome:g.nome,tipo:g.tipo==='attr'?'attr':'cont',ini:g.ini,qtd:g.qtd,cada:g.cada};if(o.tipo==='attr'){o.passo=Math.max(1,num(g.passo,1));o.attrs=g.attrs||[]}return o});
-      const c={...m};if(ok.length)c.ganhos=ok;else delete c.ganhos;if(await put('mesa',c)){closeSheet();toast('Ganhos por nível salvos.')}};
-  };draw();
+      const c={...m};if(ok.length)c.ganhos=ok;else delete c.ganhos;if(await put('mesa',c)){toast('Ganhos por nível salvos.');if(volta){S.mesa=c;volta()}else closeSheet()}};
+    if(volta){const cc=$('#shb [data-close]');if(cc){cc.removeAttribute('data-close');cc.textContent='Voltar';cc.onclick=()=>volta()}}
+  };if(novo&&!L.some(g=>g.tipo==='cont')){L.push({id:rid(),nome:'',tipo:'cont',ini:0,qtd:1,cada:1})}draw();if(novo){const u=$('#shb').querySelectorAll('[data-gn]');if(u.length)u[u.length-1].focus()}
 }
 
 /* ================= Texto rico: imagens e separadores ================= */
@@ -2747,6 +2755,7 @@ FICHAS
 ÁRVORES DE HABILIDADES
 - Tipos de árvore são livres: o mestre cria quantos quiser (Classe, Raça, Origem, Poderes secundários…) em **Gerenciar tipos**, ao editar o nome e capa de uma árvore. Tipo marcado "na ficha": o jogador escolhe um ao montar o personagem. Os outros só o mestre entrega em **Árvores do personagem** (menu ⋮ da ficha). Padrão: Classe (na ficha) e Poder.
 - O jogador só vê as árvores que possui, e dentro delas só as habilidades já desbloqueadas e a próxima; o resto aparece preto com cadeado e "???". O mestre vê tudo.
+- Cada árvore escolhe os **Pontos usados para upar**: os pontos padrão da mesa ou qualquer ganho criado em **O que ganha por nível** (ex.: "Pontos de raça" só para árvores de raça). Botão **Criar pontos** ao editar a árvore.
 - Mestre: **+ Nova árvore**, **+ Habilidade** (nome, imagem, custo, nível mínimo, requisitos), chave **Editar árvore / Ver progresso de uma ficha**. Toque numa habilidade e **⋮** para editar, criar habilidade depois dela ou apagar.
 - Jogador: toque numa habilidade disponível e **Desbloquear** (gasta pontos).
 
@@ -2818,6 +2827,8 @@ O mestre também pode criar a ficha com **+ Nova ficha** e escolher o **Dono da 
  {q:'Como crio uma árvore de habilidades?',k:['criar arvore','nova arvore','criar uma arvore','criar habilidade','criar uma habilidade','nova habilidade','arvore de habilidade','requisito','pre-requisito','prerequisito','imagem na arvore','imagem da habilidade','capa da arvore'],r:`1. Na aba **Árvores**, toque em **+ Nova árvore**, dê nome, tipo e capa.
 2. Toque em **+ Habilidade** e preencha nome, imagem, custo, nível mínimo e requisitos.
 3. Para continuar um ramo, toque numa habilidade > **⋮** > **+ Habilidade depois desta**.`},
+ {q:'Como uso pontos diferentes em cada árvore?',k:['pontos usados','pontos para upar','pontos pra upar','moeda da arvore','pontos de raca','pontos da arvore','pontos diferentes','outro tipo de ponto'],r:`Ao criar ou editar uma árvore, escolha em **Pontos usados para upar** quais pontos ela gasta: os pontos padrão da mesa ou outro que você criou (ex.: "Pontos de raça").
+Para criar pontos novos, toque em **Criar pontos** ali mesmo (ou em **Início** > **Níveis e XP** > **O que ganha por nível**) e defina quanto o personagem ganha por nível.`},
  {q:'Como desbloqueio uma habilidade?',k:['desbloque','upar','comprar habilidade','gastar pontos','gastar meus pontos','pontos livres','evoluir'],r:`Na aba **Árvores**, toque numa habilidade disponível e em **Desbloquear**. Ela gasta seus pontos livres. Se estiver com cadeado, falta nível, pontos ou uma habilidade anterior.`},
  {q:'Como dou um poder para um jogador?',k:['dar poder','dar um poder','dar habilidade','dar uma habilidade','entregar','dar arvore','dar uma arvore','habilidade avulsa','poder pra','poder para'],r:`Na ficha do jogador, toque no **⋮**:
 - **Árvores do personagem:** dá uma árvore inteira (ex.: um poder ou raça).
