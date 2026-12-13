@@ -1612,7 +1612,7 @@ function peer(id,ofertante){
   if(call.pcs[id])return call.pcs[id];
   const pc=new RTCPeerConnection(ICE);pc._q=[];call.pcs[id]=pc;
   if(ofertante){['audio','video','video'].forEach(k=>pc.addTransceiver(k,{direction:'sendrecv'}));envTracks(pc)}
-  pc.onicecandidate=e=>{if(e.candidate)envia(id,'ice',e.candidate.toJSON())};
+  pc._jnt=true;pc.onicecandidate=e=>{if(e.candidate&&!pc._jnt)envia(id,'ice',e.candidate.toJSON())};
   pc.ontrack=e=>{const k=['a','c','t'][pc.getTransceivers().indexOf(e.transceiver)];if(!k)return;const ms=new MediaStream([e.track]);
     if(k==='a'){let a=call.els[id];if(!a){a=document.createElement('audio');a.autoplay=true;a.setAttribute('playsinline','');document.body.appendChild(a);call.els[id]=a;const o=ccfg().out;if(o&&a.setSinkId)a.setSinkId(o).catch(()=>{})}
       a.srcObject=ms;a.play().catch(()=>{});analisa(id,ms);aplicaSil()}
@@ -1622,11 +1622,14 @@ function peer(id,ofertante){
   return pc;
 }
 async function fluiFila(pc){for(const c of pc._q.splice(0))await pc.addIceCandidate(c).catch(()=>{})}
-async function ligar(id){try{const pc=peer(id,true);const o=await pc.createOffer();await pc.setLocalDescription(o);envia(id,'offer',{type:o.type,sdp:o.sdp})}catch{}}
+/* espera juntar os caminhos de conexão (até 1,5 s) e manda tudo numa gravação só; os que chegarem depois vão avulsos */
+function juntaICE(pc){return new Promise(ok=>{if(pc.iceGatheringState==='complete')return ok();const t=setTimeout(ok,1500);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete'){clearTimeout(t);ok()}})})}
+async function descComICE(pc){pc._jnt=true;await juntaICE(pc);const d=pc.localDescription;pc._jnt=false;return{type:d.type,sdp:d.sdp}}
+async function ligar(id){try{const pc=peer(id,true);const o=await pc.createOffer();await pc.setLocalDescription(o);envia(id,'offer',await descComICE(pc))}catch{}}
 async function sinalRTC(d){
   const s=d.data();if(!s||!call.on)return;
   try{
-    if(s.type==='offer'){if(call.pcs[s.from])fechaPeer(s.from);const pc=peer(s.from,false);await pc.setRemoteDescription(s.data);envTracks(pc);await fluiFila(pc);const a=await pc.createAnswer();await pc.setLocalDescription(a);envia(s.from,'answer',{type:a.type,sdp:a.sdp})}
+    if(s.type==='offer'){if(call.pcs[s.from])fechaPeer(s.from);const pc=peer(s.from,false);await pc.setRemoteDescription(s.data);envTracks(pc);await fluiFila(pc);const a=await pc.createAnswer();await pc.setLocalDescription(a);envia(s.from,'answer',await descComICE(pc))}
     else if(s.type==='answer'){const pc=call.pcs[s.from];if(pc&&pc.signalingState==='have-local-offer'){await pc.setRemoteDescription(s.data);await fluiFila(pc)}}
     else if(s.type==='ice'){const pc=call.pcs[s.from];if(pc){if(pc.remoteDescription)await pc.addIceCandidate(s.data).catch(()=>{});else pc._q.push(s.data)}}
   }catch{}
@@ -2152,15 +2155,23 @@ const lerArq=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r
 async function guardaImg(data){
   const id=rid(12);
   if(S.src==='local'){const L=loc.all();const M=L.mesas[S.mesa.id];M.imagens=M.imagens||{};M.imagens[id]=data;loc.save(L)}
-  else await db.doc('mesas/'+S.mesa.id+'/imagens/'+id).set({data,uid,ts:Date.now()});
+  else{await db.doc('mesas/'+S.mesa.id+'/imagens/'+id).set({data,uid,ts:Date.now()});IDB.set(S.mesa.id+'/'+id,data)}
   imgCache.set(S.mesa.id+'/'+id,data);return id;
 }
-async function pegaImg(id){
-  const k=S.mesa.id+'/'+id;if(imgCache.has(k))return imgCache.get(k);
-  let d=null;
-  if(S.src==='local')d=((loc.all().mesas[S.mesa.id]||{}).imagens||{})[id]||null;
-  else{try{const s=await db.doc('mesas/'+S.mesa.id+'/imagens/'+id).get();if(s.exists)d=s.data().data}catch{}}
-  if(okImg(d)){imgCache.set(k,d);return d}return null;
+/* imagens não mudam depois de enviadas (cada envio ganha um id novo): guardamos no aparelho e nunca lemos de novo do servidor */
+const IDB={db:null,abre(){if(this.db)return this.db;this.db=new Promise(ok=>{try{const r=indexedDB.open('grimorio-img',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null)}catch{ok(null)}});return this.db},
+  async get(k){const d=await this.abre();if(!d)return null;return new Promise(ok=>{try{const q=d.transaction('img').objectStore('img').get(k);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)}catch{ok(null)}})},
+  async set(k,v){const d=await this.abre();if(!d)return;try{d.transaction('img','readwrite').objectStore('img').put(v,k)}catch{}}};
+const imgVoo=new Map();
+function pegaImg(id){
+  const k=S.mesa.id+'/'+id;if(imgCache.has(k))return Promise.resolve(imgCache.get(k));
+  if(imgVoo.has(k))return imgVoo.get(k);
+  const src=S.src,mid=S.mesa.id;
+  const pr=(async()=>{let d=null;
+    if(src==='local')d=((loc.all().mesas[mid]||{}).imagens||{})[id]||null;
+    else{d=await IDB.get(k);if(!okImg(d)){d=null;try{const s=await db.doc('mesas/'+mid+'/imagens/'+id).get();if(s.exists){d=s.data().data;if(okImg(d))IDB.set(k,d)}}catch{}}}
+    imgVoo.delete(k);if(okImg(d)){imgCache.set(k,d);return d}return null})();
+  imgVoo.set(k,pr);return pr;
 }
 function hidrata(root){
   (root||document).querySelectorAll('img[data-img]:not([src])').forEach(async i=>{
@@ -2405,6 +2416,11 @@ function vigiaFicha(){
     S.fprev[f.id]=n}
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&chat)marcaLido(chat.lid);atualizaBadges()});
+/* aba esquecida em segundo plano: depois de 20 min desliga a sincronização (para de gastar leituras com o que ninguém está vendo) e religa ao voltar; nunca durante uma call */
+const PAUSA={t:null,off:false};
+document.addEventListener('visibilitychange',()=>{if(!api||!api.rede)return;
+  if(document.hidden){clearTimeout(PAUSA.t);PAUSA.t=setTimeout(()=>{if(document.hidden&&!call.on){PAUSA.off=true;api.rede(false)}},20*60000)}
+  else{clearTimeout(PAUSA.t);if(PAUSA.off){PAUSA.off=false;api.rede(true);setTimeout(()=>{try{anunciar(true)}catch{}},1500)}}});
 
 /* ---------- cabeçalho some ao rolar ---------- */
 let ultY=0;addEventListener('scroll',()=>{const y=scrollY;if(y>ultY+10&&y>90)document.body.classList.add('hdOff');else if(y<ultY-10||y<40)document.body.classList.remove('hdOff');ultY=y},{passive:true});
