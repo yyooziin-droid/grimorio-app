@@ -8,7 +8,7 @@ import {
   EmailAuthProvider, reauthenticateWithCredential, deleteUser
 } from 'firebase/auth';
 import {
-  initializeFirestore, persistentLocalCache, doc as fdoc, collection as fcol,
+  initializeFirestore, persistentLocalCache, persistentMultipleTabManager, enableNetwork, disableNetwork, doc as fdoc, collection as fcol,
   getDoc, getDocs, setDoc, deleteDoc, onSnapshot, query, where, orderBy as forder, limit as flimit
 } from 'firebase/firestore';
 import { getAI, getGenerativeModel, GoogleAIBackend } from 'firebase/ai';
@@ -53,7 +53,7 @@ window.FB = {
     let ai = null;
     const auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] });
     let fs;
-    try { fs = initializeFirestore(app, { localCache: persistentLocalCache() }); }
+    try { fs = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) }); }
     catch { fs = initializeFirestore(app, {}); }
     const db = makeDb(fs);
     const err = e => {
@@ -73,6 +73,7 @@ window.FB = {
     };
     return {
       db,
+      rede: on => (on ? enableNetwork(fs) : disableNetwork(fs)).catch(() => {}),
       onUser: cb => onAuthStateChanged(auth, cb),
       entrar: (e, s) => signInWithEmailAndPassword(auth, e, s).catch(x => { throw err(x); }),
       cadastrar: async (e, s, nome) => {
