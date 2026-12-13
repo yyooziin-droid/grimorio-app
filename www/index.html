@@ -1188,12 +1188,13 @@ function editNo(a,n,pai){
   ${(()=>{const anc=n?(()=>{const o=new Set(),go=id=>{const x=nos.find(y=>y.id===id);(x&&x.req||[]).forEach(r=>{if(!o.has(r)){o.add(r);go(r)}})};go(n.id);return o})():new Set(req);const ex=nos.filter(x=>(!n||x.id!==n.id)&&!bloq.has(x.id)&&!anc.has(x.id));const pc=n?parceiros(a,n).map(x=>x.id):[];
     return ex.length?`<label>⑂ Caminho exclusivo (opcional)</label><p class="mu sm" style="margin:0 0 4px">Escolher esta habilidade fecha as marcadas, e o que vem depois delas, para sempre nessa ficha. Vale nos dois sentidos.</p>${ex.map(x=>`<label class="ck"><input type="checkbox" value="${esc(x.id)}" data-ex ${pc.includes(x.id)?'checked':''}>${esc(x.nome)}</label>`).join('')}`:''})()}
   <div class="acts"><button class="btn g" data-close>Cancelar</button><button class="btn p" id="kOk">Salvar</button></div>`);
-  const img=pickBind(n&&n.img,96,true);
+  const img=pickBind(n&&(okImg(n.img)?n.img:imgCache.get(S.mesa.id+'/'+n.imgId)),96,true,n&&!okImg(n.img)&&n.imgId);
   document.querySelectorAll('[data-rq]').forEach(c=>c.addEventListener('change',()=>{$('#kMo').hidden=document.querySelectorAll('[data-rq]:checked').length<2}));
   $('#kOk').onclick=async()=>{const nome=$('#kN').value.trim();if(!nome)return toast('Dê um nome à habilidade.');
     const obj={id:n?n.id:rid(8),nome,desc:$('#kD').value.trim(),custo:Math.max(0,num($('#kC').value,1)),nivel:Math.max(1,num($('#kL').value,1)),sig:$('#kS').value.trim().toUpperCase()||sigla(nome),req:[...document.querySelectorAll('[data-rq]:checked')].map(c=>c.value)};
     const im=img();
-    if(im){if(n&&(im===n.img||im===imgCache.get(S.mesa.id+'/'+n.imgId))){if(n.img)obj.img=n.img;else obj.imgId=n.imgId}else if(S.src==='cloud'){try{obj.imgId=await guardaImg(im)}catch{return toast('Não deu para enviar a imagem.')}}else obj.img=im}
+    if(n&&!img.mudou()){if(okImg(n.img))obj.img=n.img;else if(n.imgId)obj.imgId=n.imgId}
+    else if(im){if(n&&(im===n.img||im===imgCache.get(S.mesa.id+'/'+n.imgId))){if(n.img)obj.img=n.img;else obj.imgId=n.imgId}else if(S.src==='cloud'){try{obj.imgId=await guardaImg(im)}catch{return toast('Não deu para enviar a imagem.')}}else obj.img=im}
     const exs=[...document.querySelectorAll('[data-ex]:checked')].map(c=>c.value);if(exs.length)obj.excl=exs;
     const mo=document.querySelector('[name=kMo]:checked');if(obj.req.length>1&&mo&&mo.value==='uma')obj.reqModo='uma';
     let nn=n?nos.map(x=>x.id===n.id?obj:x):[...nos,obj];
@@ -1204,11 +1205,12 @@ function editNo(a,n,pai){
 function pickHTML(rot,atual,larga){
   return `<label>${esc(rot)}</label><div class="imgpick"><img id="pkV" class="${larga?'w':''}" alt="" ${okImg(atual)?`src="${esc(atual)}"`:'hidden'}><label class="btn g" style="margin:0;display:inline-flex;align-items:center;color:var(--ink)">Escolher imagem<input type="file" id="pkF" accept="image/*" hidden></label><button class="btn g" id="pkX" ${okImg(atual)?'':'hidden'}>Tirar imagem</button></div>`;
 }
-function pickBind(atual,lado,quad){
-  let v=okImg(atual)?atual:null;const V=$('#pkV'),X=$('#pkX');
-  $('#pkF').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{v=await encolher(f,lado,quad);V.src=v;V.hidden=false;X.hidden=false}catch{toast('Não consegui abrir essa imagem.')}};
-  X.onclick=()=>{v=null;V.hidden=true;X.hidden=true};
-  return()=>v;
+function pickBind(atual,lado,quad,imgId){
+  let v=okImg(atual)?atual:null,mudou=false;const V=$('#pkV'),X=$('#pkX');
+  if(!v&&imgId&&S.mesa)pegaImg(imgId).then(d=>{if(!mudou&&okImg(d)&&document.body.contains(V)){v=d;V.src=d;V.hidden=false;X.hidden=false}}).catch(()=>{});
+  $('#pkF').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{v=await encolher(f,lado,quad);mudou=true;V.src=v;V.hidden=false;X.hidden=false}catch{toast('Não consegui abrir essa imagem.')}};
+  X.onclick=()=>{v=null;mudou=true;V.hidden=true;X.hidden=true};
+  const fn=()=>v;fn.mudou=()=>mudou;return fn;
 }
 
 /* ----- Jogadores tab ----- */
@@ -2348,12 +2350,12 @@ function editInv(f,x){
   <label for="iD">Descrição / efeito</label><textarea id="iD" maxlength="400">${esc(x?x.desc||'':'')}</textarea>
   ${pickHTML('Imagem do item',x&&x.imgId?imgCache.get(S.mesa.id+'/'+x.imgId):null,false)}
   <div class="acts"><button class="btn g" id="iX">Voltar</button>${x?'<button class="btn d" id="iDl">Tirar item</button>':''}<button class="btn p" id="iOk">Salvar</button></div>`);
-  const img=pickBind(x&&x.imgId?imgCache.get(S.mesa.id+'/'+x.imgId):null,240,true);
+  const img=pickBind(x&&x.imgId?imgCache.get(S.mesa.id+'/'+x.imgId):null,240,true,x&&x.imgId);
   $('#iX').onclick=()=>verFicha(f.id);
   const dl=$('#iDl');if(dl)dl.onclick=async()=>{if(await put('fichas',{...f,inv:(f.inv||[]).filter(y=>y.id!==x.id)}))verFicha(f.id)};
   $('#iOk').onclick=async()=>{const nome=$('#iN').value.trim();if(!nome)return toast('Dê um nome ao item.');
     const o={id:x?x.id:rid(8),nome,qtd:Math.max(0,num($('#iQ').value,1)),desc:$('#iD').value.trim()};
-    const im=img();if(im){if(x&&x.imgId&&im===imgCache.get(S.mesa.id+'/'+x.imgId))o.imgId=x.imgId;else{try{o.imgId=await guardaImg(im)}catch{return toast('Não deu para enviar a imagem.')}}}
+    const im=img();if(x&&x.imgId&&!img.mudou())o.imgId=x.imgId;else if(im){if(x&&x.imgId&&im===imgCache.get(S.mesa.id+'/'+x.imgId))o.imgId=x.imgId;else{try{o.imgId=await guardaImg(im)}catch{return toast('Não deu para enviar a imagem.')}}}
     const inv=x?(f.inv||[]).map(y=>y.id===x.id?o:y):[...(f.inv||[]),o];
     if(await put('fichas',{...f,inv}))verFicha(f.id)};
 }
@@ -2511,10 +2513,10 @@ function editNpc(n){
   sheet(`<h2>${n?'Editar NPC':'Novo NPC'}</h2><label for="npN">Nome</label><input id="npN" maxlength="40" value="${esc(n?n.nome:'')}" placeholder="Ex.: Taverneiro Bruk">
   ${pickHTML('Imagem do NPC',n&&n.imgId?imgCache.get(S.mesa.id+'/'+n.imgId):null,false)}
   <div class="acts"><button class="btn g" data-close>Cancelar</button>${n?'<button class="btn d" id="npX">Apagar NPC</button>':''}<button class="btn p" id="npOk">Salvar</button></div>`);
-  const img=pickBind(n&&n.imgId?imgCache.get(S.mesa.id+'/'+n.imgId):null,240,true);const npcs=S.mesa.npcs||[];
+  const img=pickBind(n&&n.imgId?imgCache.get(S.mesa.id+'/'+n.imgId):null,240,true,n&&n.imgId);const npcs=S.mesa.npcs||[];
   const x=$('#npX');if(x)x.onclick=async()=>{if(await put('mesa',{...S.mesa,npcs:npcs.filter(y=>y.id!==n.id)}))closeSheet()};
   $('#npOk').onclick=async()=>{const nome=$('#npN').value.trim();if(!nome)return toast('Dê um nome ao NPC.');const o={id:n?n.id:rid(8),nome};
-    const im=img();if(im){if(n&&n.imgId&&im===imgCache.get(S.mesa.id+'/'+n.imgId))o.imgId=n.imgId;else{try{o.imgId=await guardaImg(im)}catch{return toast('Não deu para enviar a imagem.')}}}
+    const im=img();if(n&&n.imgId&&!img.mudou())o.imgId=n.imgId;else if(im){if(n&&n.imgId&&im===imgCache.get(S.mesa.id+'/'+n.imgId))o.imgId=n.imgId;else{try{o.imgId=await guardaImg(im)}catch{return toast('Não deu para enviar a imagem.')}}}
     if(await put('mesa',{...S.mesa,npcs:n?npcs.map(y=>y.id===n.id?o:y):[...npcs,o]}))closeSheet()};
 }
 
